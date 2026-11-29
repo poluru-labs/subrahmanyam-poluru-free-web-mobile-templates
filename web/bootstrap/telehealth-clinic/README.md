@@ -2,6 +2,11 @@
 
 A comprehensive, responsive healthcare and telemedicine web template built with Bootstrap 5, featuring interactive appointment scheduling, doctor profiles, patient services, live symptom triage, insurance verification, virtual consultation room simulator, and interactive FAQs.
 
+## Screenshot
+
+![telehealth-clinic full page preview](assets/images/bootstrap-telehealth-clinic-full-page.png)
+
+
 ## 🌟 Key Features
 
 - **Brand Styling**: Custom medical-grade theme with primary brand color `#780C28` (Crimson Burgundy).
@@ -58,4 +63,3 @@ telehealth-clinic/
 ## 📄 License
 
 Free for Personal and Commercial Use. Author: **Subrahmanyam Poluru** (https://polurus.com)
-
