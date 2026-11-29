@@ -2,6 +2,11 @@
 
 A responsive, standalone **insurance claims portal** for tracking claims, filing new ones, and browsing member guides.
 
+## Screenshot
+
+![insurance-claims-portal full page preview](assets/images/tailwind-insurance-claims-portal-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
