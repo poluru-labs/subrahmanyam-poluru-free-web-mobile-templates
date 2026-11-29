@@ -2,6 +2,11 @@
 
 Light-themed survey builder template with form preview, question palette, and response table (demo data).
 
+## Screenshot
+
+![survey-form-builder full page preview](assets/images/tailwind-survey-form-builder-full-page.png)
+
+
 ## Brand
 
 - Primary: `#EB455F`
