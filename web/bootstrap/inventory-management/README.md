@@ -2,6 +2,11 @@
 
 A clean **inventory website** for stock, vendors, purchase orders, and warehouses. Built as a Harbor Goods ops desk: Austin DC, Hyderabad DC, and London Bond.
 
+## Screenshot
+
+![inventory-management full page preview](assets/images/bootstrap-inventory-management-full-page.png)
+
+
 **Product:** Baystock  
 **Brand:** `#1B6B43`  
 **Prefix:** `inv-*`  
