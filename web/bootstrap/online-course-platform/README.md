@@ -2,6 +2,11 @@
 
 A polished, responsive **e-learning landing page** with a course catalog, instructor profiles, learning paths, and pricing. Built for online schools, cohort products, and education brands.
 
+## Screenshot
+
+![online-course-platform full page preview](assets/images/bootstrap-online-course-platform-full-page.png)
+
+
 **School:** Helio  
 **Brand:** `#F5AD18`  
 **Prefix:** `hl-*`
