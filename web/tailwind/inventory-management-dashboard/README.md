@@ -2,6 +2,11 @@
 
 A responsive, standalone **inventory management dashboard** for SKUs, warehouses, stock health, and alerts.
 
+## Screenshot
+
+![inventory-management-dashboard full page preview](assets/images/tailwind-inventory-management-dashboard-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
