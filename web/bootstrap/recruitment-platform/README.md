@@ -2,6 +2,11 @@
 
 Single-page recruitment product site for **Harbor Companies**. Brand color **#30497D**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![recruitment-platform full page preview](assets/images/bootstrap-recruitment-platform-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile menu
