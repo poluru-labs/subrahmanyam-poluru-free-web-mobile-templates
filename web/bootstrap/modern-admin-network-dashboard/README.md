@@ -6,8 +6,7 @@ Admins and operators share the same platform views for threats, traffic, endpoin
 
 ## Screenshot
 
-<img width="3361" height="3017" alt="image" src="https://github.com/user-attachments/assets/693dafee-e78a-4310-a9a2-c88ebf7a5e0a" />
-
+![modern-admin-network-dashboard full page preview](assets/images/bootstrap-modern-admin-network-dashboard-full-page.png)
 
 ## Features
 
