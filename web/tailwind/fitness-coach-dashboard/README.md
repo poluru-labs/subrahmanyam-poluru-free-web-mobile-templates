@@ -2,6 +2,11 @@
 
 A clean, responsive **trainer dashboard** for client workouts, nutrition plans, progress charts, and sessions. Built for coaching desks, studio floors, and private-practice demos.
 
+## Screenshot
+
+![fitness-coach-dashboard full page preview](assets/images/tailwind-fitness-coach-dashboard-full-page.png)
+
+
 **Desk:** Stride · Poluru Strength  
 **Brand:** `#05339C`  
 **Prefix:** `st-*`  
