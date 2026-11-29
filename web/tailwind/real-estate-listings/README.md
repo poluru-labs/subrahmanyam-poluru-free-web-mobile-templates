@@ -2,6 +2,11 @@
 
 Light-themed property listings template with buy/rent filters, neighborhood guides, and demo tour requests.
 
+## Screenshot
+
+![real-estate-listings full page preview](assets/images/tailwind-real-estate-listings-full-page.png)
+
+
 ## Brand
 
 - Primary: `#8FD14F`
