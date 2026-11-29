@@ -2,6 +2,11 @@
 
 Fictional online learning demo: course filters, saved list, and local enroll requests.
 
+## Screenshot
+
+![video-course-marketplace full page preview](assets/images/tailwind-video-course-marketplace-full-page.png)
+
+
 **Brand:** `#1E3E62` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
