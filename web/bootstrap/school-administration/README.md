@@ -2,6 +2,11 @@
 
 A responsive **Bootstrap 5** education management dashboard for principals and registrars: students, teachers, classes, attendance, and reports. Built with **Bootstrap Icons**, **Open Sans**, and **Roboto**.
 
+## Screenshot
+
+![school-administration full page preview](assets/images/bootstrap-school-administration-full-page.png)
+
+
 **School:** Ashbury Academy  
 **Brand:** `#FB6C00`  
 **Prefix:** `sa-*`  
