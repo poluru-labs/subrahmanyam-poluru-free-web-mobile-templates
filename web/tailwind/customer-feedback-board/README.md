@@ -2,6 +2,11 @@
 
 Fictional product feedback demo: idea filters, saved items, votes, and local submissions.
 
+## Screenshot
+
+![customer-feedback-board full page preview](assets/images/tailwind-customer-feedback-board-full-page.png)
+
+
 **Brand:** `#492828` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
