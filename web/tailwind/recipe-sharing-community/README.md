@@ -2,6 +2,11 @@
 
 Clean, gradient-free recipe community on a light background. Brand color **#CA6180**. Fonts: Roboto (headings), Lato (UI), Open Sans (body).
 
+## Screenshot
+
+![recipe-sharing-community full page preview](assets/images/tailwind-recipe-sharing-community-full-page.png)
+
+
 ## Preview
 
 From the repository root:
