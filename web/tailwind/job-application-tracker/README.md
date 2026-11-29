@@ -2,6 +2,11 @@
 
 A responsive job-application tracker. Filter a sample board, move a role between stages, and add a follow-up that stays in the browser.
 
+## Screenshot
+
+![job-application-tracker full page preview](assets/images/tailwind-job-application-tracker-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder.
