@@ -2,6 +2,11 @@
 
 Single-page invoice product site for **Harbor Freelancers**. Brand color **#363199**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![invoice-generator-saas full page preview](assets/images/tailwind-invoice-generator-saas-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile menu
