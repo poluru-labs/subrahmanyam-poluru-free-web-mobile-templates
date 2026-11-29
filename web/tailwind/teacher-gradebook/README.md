@@ -2,6 +2,11 @@
 
 A clean, responsive **teacher gradebook** for managing classes, scores, attendance, and report cards. Built for faculty desks, SIS demos, and school portals.
 
+## Screenshot
+
+![teacher-gradebook full page preview](assets/images/tailwind-teacher-gradebook-full-page.png)
+
+
 **Desk:** Ledger · Ashbury Academy  
 **Brand:** `#0F3040`  
 **Prefix:** `gb-*`  
