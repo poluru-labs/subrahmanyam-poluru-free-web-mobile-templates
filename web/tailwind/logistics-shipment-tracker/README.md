@@ -2,6 +2,11 @@
 
 Clean, light-themed logistics portal template for tracking shipments, reviewing hub metrics, and booking demo loads.
 
+## Screenshot
+
+![logistics-shipment-tracker full page preview](assets/images/tailwind-logistics-shipment-tracker-full-page.png)
+
+
 ## Brand
 
 - Primary: `#0046FF`
