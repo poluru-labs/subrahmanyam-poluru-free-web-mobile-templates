@@ -2,6 +2,11 @@
 
 Single-page marketing and ops demo for a fictional logistics control tower (**Harbor Freight Network**).
 
+## Screenshot
+
+![logistics-tracking full page preview](assets/images/bootstrap-logistics-tracking-full-page.png)
+
+
 - **Stack:** Bootstrap 5.3, Bootstrap Icons, vanilla JS
 - **Fonts:** Roboto (display), Lato (UI), Open Sans (body) via Google Fonts
 - **Brand:** `#C4DFDF` with teal ink `#2A5C5C` for contrast (no gradients)
