@@ -2,6 +2,11 @@
 
 A standalone responsive Bootstrap 5 website implemented from `prompt.md`.
 
+## Screenshot
+
+![financial-advisor full page preview](assets/images/bootstrap-financial-advisor-full-page.png)
+
+
 ## Run
 
 From the parent `codex-bootstrap` directory:
