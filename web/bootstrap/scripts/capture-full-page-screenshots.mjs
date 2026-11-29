@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const BOOTSTRAP_ROOT = path.resolve(__dirname, '..')
 const MIME = {
