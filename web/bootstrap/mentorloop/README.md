@@ -2,6 +2,11 @@
 
 A clean, responsive **Bootstrap 5** template for matching mentors and mentees, scheduling sessions, and collecting outcomes. Built with **Bootstrap Icons**, **Outfit** (Google Fonts), and lightweight vanilla JS.
 
+## Screenshot
+
+![mentorloop full page preview](assets/images/bootstrap-mentorloop-full-page.png)
+
+
 ## Brand Colors
 
 | Token | Value | Use |
