@@ -2,6 +2,11 @@
 
 Fictional Austin general contractor demo: services, project board with filters, shortlist, and local quote requests.
 
+## Screenshot
+
+![construction-contractor full page preview](assets/images/bootstrap-construction-contractor-full-page.png)
+
+
 **Brand:** `#D92C54` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
