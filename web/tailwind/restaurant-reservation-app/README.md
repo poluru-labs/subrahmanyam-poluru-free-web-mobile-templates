@@ -2,6 +2,11 @@
 
 Light-themed restaurant discovery and table booking template with demo reservations stored locally.
 
+## Screenshot
+
+![restaurant-reservation-app full page preview](assets/images/tailwind-restaurant-reservation-app-full-page.png)
+
+
 ## Brand
 
 - Primary: `#DC0083`
