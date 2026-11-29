@@ -2,6 +2,11 @@
 
 Responsive school parent dashboard built with **React**, **Vite**, **Tailwind CSS**, **Google Fonts** (DM Sans + Playfair Display), and **Bootstrap Icons**.
 
+## Screenshot
+
+![school-parent-dashboard full page preview](assets/images/tailwind-school-parent-dashboard-full-page.png)
+
+
 Primary brand color: `#760031`.
 
 ## Setup
