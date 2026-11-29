@@ -4,8 +4,7 @@ A focused sales workspace with a searchable pipeline, deal tracking, and CSV exp
 
 ## Screenshot
 
-<img width="3360" height="3748" alt="crm-sales-dashboard" src="https://github.com/user-attachments/assets/e22f9706-c531-47d0-9d0a-eb99d2409fba" />
-
+![crm-sales-dashboard full page preview](assets/images/bootstrap-crm-sales-dashboard-full-page.png)
 
 ## Run
 
