@@ -2,6 +2,11 @@
 
 Light-themed podcast discovery template with browse, episodes, curated lists, and a fixed demo player.
 
+## Screenshot
+
+![podcast-discovery-app full page preview](assets/images/tailwind-podcast-discovery-app-full-page.png)
+
+
 ## Brand
 
 - Primary: `#273F4F`
