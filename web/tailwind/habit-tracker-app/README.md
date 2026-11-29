@@ -2,6 +2,11 @@
 
 Single-page habit tracker product site for **Harbor Households**. Brand color **#B8892D**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![habit-tracker-app full page preview](assets/images/tailwind-habit-tracker-app-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile menu
