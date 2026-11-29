@@ -2,6 +2,11 @@
 
 A responsive, standalone **ecommerce seller dashboard** for tracking sales, orders, products, and customers.
 
+## Screenshot
+
+![ecommerce-seller-dashboard full page preview](assets/images/tailwind-ecommerce-seller-dashboard-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
