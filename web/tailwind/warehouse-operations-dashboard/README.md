@@ -2,6 +2,11 @@
 
 A responsive, standalone **warehouse operations dashboard** with inventory, orders, pick-wave kanban, throughput chart, alerts, and shift safety checklist.
 
+## Screenshot
+
+![warehouse-operations-dashboard full page preview](assets/images/tailwind-warehouse-operations-dashboard-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from `codeex-themes/warehouse-operations-dashboard` and visit `http://localhost:8080/`.
