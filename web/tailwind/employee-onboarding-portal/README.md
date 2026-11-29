@@ -2,6 +2,11 @@
 
 A responsive, standalone **employee onboarding portal** with checklists, resources, team contacts, and a first-30-days timeline.
 
+## Screenshot
+
+![employee-onboarding-portal full page preview](assets/images/tailwind-employee-onboarding-portal-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
