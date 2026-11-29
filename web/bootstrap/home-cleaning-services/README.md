@@ -2,6 +2,11 @@
 
 Fictional Austin cleaning demo: service filters, saved plan, and local booking requests.
 
+## Screenshot
+
+![home-cleaning-services full page preview](assets/images/bootstrap-home-cleaning-services-full-page.png)
+
+
 **Brand:** `#FEFAF3` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
