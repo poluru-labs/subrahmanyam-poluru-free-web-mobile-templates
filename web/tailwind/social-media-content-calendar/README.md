@@ -2,6 +2,11 @@
 
 Sidebar workspace for scheduling posts, viewing the week, and managing channel content—demo data only.
 
+## Screenshot
+
+![social-media-content-calendar full page preview](assets/images/tailwind-social-media-content-calendar-full-page.png)
+
+
 ## Brand
 
 - Primary: `#FE0000`
