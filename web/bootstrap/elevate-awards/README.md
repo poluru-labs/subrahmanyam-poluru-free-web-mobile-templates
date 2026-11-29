@@ -7,8 +7,7 @@ This is a premium public-facing awards platform page—not a generic admin dashb
 
 ## Screenshot
 
-
-<img width="2512" height="9950" alt="image" src="https://github.com/user-attachments/assets/a5877fe6-d16b-46b2-a32c-e79b07cf04e5" />
+![elevate-awards full page preview](assets/images/bootstrap-elevate-awards-full-page.png)
 
 ## Brand Colors
 
