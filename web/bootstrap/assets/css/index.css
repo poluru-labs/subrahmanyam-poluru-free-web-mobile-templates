@@ -221,6 +221,29 @@ body {
   background: rgba(255, 90, 31, 0.02);
 }
 
+.template-preview {
+  display: block;
+  width: 140px;
+  line-height: 0;
+}
+
+.template-preview img {
+  width: 140px;
+  height: auto;
+  max-height: 96px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--brand-border);
+  border-radius: 10px;
+  box-shadow: var(--brand-card-shadow);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.template-preview:hover img {
+  transform: translateY(-2px);
+  box-shadow: var(--brand-card-hover);
+}
+
 .template-name {
   display: flex;
   align-items: center;
