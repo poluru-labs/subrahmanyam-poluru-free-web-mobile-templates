@@ -2,6 +2,11 @@
 
 A responsive, standalone **volunteer coordination platform** template with opportunities, shift calendar, team roster, onboarding checklist, and demo signups.
 
+## Screenshot
+
+![volunteer-coordination-platform full page preview](assets/images/tailwind-volunteer-coordination-platform-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from `codeex-themes/volunteer-coordination-platform` and visit `http://localhost:8080/`.
