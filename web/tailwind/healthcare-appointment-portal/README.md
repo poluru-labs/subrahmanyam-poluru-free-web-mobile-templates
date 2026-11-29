@@ -2,6 +2,11 @@
 
 A responsive, standalone **healthcare appointment portal** for finding providers, viewing locations, and demo booking flows.
 
+## Screenshot
+
+![healthcare-appointment-portal full page preview](assets/images/tailwind-healthcare-appointment-portal-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
