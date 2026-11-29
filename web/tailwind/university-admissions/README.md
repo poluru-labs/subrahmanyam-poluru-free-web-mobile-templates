@@ -2,6 +2,11 @@
 
 A clean, responsive **admissions portal** for tracking applications, uploading documents, and reading status timelines. Built for university desks, counselor demos, and applicant portals.
 
+## Screenshot
+
+![university-admissions full page preview](assets/images/tailwind-university-admissions-full-page.png)
+
+
 **Desk:** Harborwell University  
 **Brand:** `#05339C`  
 **Prefix:** `hw-*`  
