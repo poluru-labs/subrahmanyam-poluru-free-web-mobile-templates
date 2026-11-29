@@ -2,6 +2,11 @@
 
 Clean, gradient-free service site on a light background. Brand color **#34A99D**.
 
+## Screenshot
+
+![auto-repair-service full page preview](assets/images/bootstrap-auto-repair-service-full-page.png)
+
+
 ## Fonts
 
 - **Roboto** — headings
