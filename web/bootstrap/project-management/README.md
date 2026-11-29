@@ -2,6 +2,11 @@
 
 Single-page project management product site for **Harbor Labs**. Brand color **#030164**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![project-management full page preview](assets/images/bootstrap-project-management-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile collapse
