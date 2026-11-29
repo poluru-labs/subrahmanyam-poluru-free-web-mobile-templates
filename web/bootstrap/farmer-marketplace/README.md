@@ -2,6 +2,11 @@
 
 Fictional Austin farm stand demo: produce filters, local basket, and demo pickup requests.
 
+## Screenshot
+
+![farmer-marketplace full page preview](assets/images/bootstrap-farmer-marketplace-full-page.png)
+
+
 **Brand:** `#27391C` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
