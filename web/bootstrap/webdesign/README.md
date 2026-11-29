@@ -2,6 +2,11 @@
 
 A modern, responsive web design services template built with Bootstrap 5 and CSS animations.
 
+## Screenshot
+
+![webdesign full page preview](assets/images/bootstrap-webdesign-full-page.png)
+
+
 <img width="3360" height="8442" alt="web-mart-layout" src="https://github.com/user-attachments/assets/7f5b37c7-da11-4f9c-b34a-536429a9e79e" />
 
 
