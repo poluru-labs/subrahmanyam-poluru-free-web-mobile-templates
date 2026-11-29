@@ -2,6 +2,11 @@
 
 A clean, light **legal services website** with a mega menu, an animated hero, practice areas, attorney profiles, and a consultation form. Built for counsel practices, boutique firms, and professional-services landing pages.
 
+## Screenshot
+
+![legal-services full page preview](assets/images/bootstrap-legal-services-full-page.png)
+
+
 **Firm:** Meridian Hale  
 **Brand:** `#C62828`  
 **Prefix:** `mh-*`
