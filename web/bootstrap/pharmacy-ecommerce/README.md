@@ -2,6 +2,11 @@
 
 Single-page pharmacy storefront demo for **Harbor Health**. Brand color **#BC0202**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![pharmacy-ecommerce full page preview](assets/images/bootstrap-pharmacy-ecommerce-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with cart badge (demo count in `localStorage`)
