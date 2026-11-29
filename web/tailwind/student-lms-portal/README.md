@@ -2,6 +2,11 @@
 
 A clean, responsive **learning management dashboard** with courses, assignments, grades, and progress tracking. Built for student portals, cohort campuses, and online schools.
 
+## Screenshot
+
+![student-lms-portal full page preview](assets/images/tailwind-student-lms-portal-full-page.png)
+
+
 **Desk:** Quill · Alder Hall  
 **Brand:** `#FF467A`  
 **Prefix:** `ql-*`  
