@@ -2,6 +2,11 @@
 
 Clean, gradient-free landing page for a fictional trainer booking app. Brand color **#007DCC**.
 
+## Screenshot
+
+![personal-trainer-booking full page preview](assets/images/tailwind-personal-trainer-booking-full-page.png)
+
+
 ## Fonts
 
 - **Roboto** — headings  
