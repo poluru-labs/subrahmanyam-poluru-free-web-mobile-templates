@@ -2,6 +2,11 @@
 
 A responsive, standalone **developer documentation portal** template with guides, API reference, SDK cards, and changelog.
 
+## Screenshot
+
+![developer-documentation-portal full page preview](assets/images/tailwind-developer-documentation-portal-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
