@@ -6,8 +6,7 @@ Premium SaaS presentation—not a generic admin shell. No heavy chart libraries;
 
 ## Screenshot
 
-<img width="2631" height="9495" alt="image" src="https://github.com/user-attachments/assets/a5fbbf55-ca25-4c95-91be-50f055f4ac3e" />
-
+![founder-metrics-dashboard-app full page preview](assets/images/bootstrap-founder-metrics-dashboard-app-full-page.png)
 
 ## Brand Colors
 
