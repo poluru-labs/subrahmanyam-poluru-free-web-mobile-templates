@@ -2,6 +2,11 @@
 
 A responsive, standalone **legal case management** dashboard for matters, clients, deadlines, and a demo kanban board.
 
+## Screenshot
+
+![legal-case-management full page preview](assets/images/tailwind-legal-case-management-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
