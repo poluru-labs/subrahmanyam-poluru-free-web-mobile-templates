@@ -2,6 +2,11 @@
 
 Clean, gradient-free booking site on a light background. Brand color **#34A99D**.
 
+## Screenshot
+
+![beauty-salon-booking full page preview](assets/images/bootstrap-beauty-salon-booking-full-page.png)
+
+
 ## Fonts
 
 - **Roboto** — headings
