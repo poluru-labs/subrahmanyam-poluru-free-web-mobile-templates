@@ -2,6 +2,11 @@
 
 Single-page landing for fictional **Harbor Labs** cohorts and career programs.
 
+## Screenshot
+
+![coding-bootcamp-landing full page preview](assets/images/tailwind-coding-bootcamp-landing-full-page.png)
+
+
 - **Stack:** Tailwind CSS v4 (browser), Bootstrap Icons, vanilla JS
 - **Fonts:** Roboto (display), Lato (UI), Open Sans (body) via Google Fonts
 - **Brand:** `#FFD369` with ink `#1A1814` (no gradients)
