@@ -2,6 +2,11 @@
 
 A responsive **Bootstrap 5** gym operations dashboard for club managers: members, trainers, classes, front-desk check-in, and memberships. Built with **Bootstrap Icons**, **Barlow** (Google Fonts), and lightweight vanilla JS.
 
+## Screenshot
+
+![gym-dashboard full page preview](assets/images/bootstrap-gym-dashboard-full-page.png)
+
+
 ## Brand Colors
 
 | Token | Value | Use |
