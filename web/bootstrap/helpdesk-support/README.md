@@ -2,6 +2,11 @@
 
 A responsive customer support dashboard built with Bootstrap 5, Bootstrap Icons, Chart.js, Roboto, and Open Sans. All custom CSS classes use the `hlp-dsk-` prefix. Solid colors only.
 
+## Screenshot
+
+![helpdesk-support full page preview](assets/images/bootstrap-helpdesk-support-full-page.png)
+
+
 ## Run
 
 No build step is required. From this folder’s parent directory:
