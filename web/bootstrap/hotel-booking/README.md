@@ -2,6 +2,11 @@
 
 A polished, responsive **hotel and resort website** with room listings, availability search, amenities, and reservations. Built for boutique hotels, coastal resorts, and hospitality brands.
 
+## Screenshot
+
+![hotel-booking full page preview](assets/images/bootstrap-hotel-booking-full-page.png)
+
+
 **Property:** Flare  
 **Brand:** `#F62440`  
 **Prefix:** `fl-*`
