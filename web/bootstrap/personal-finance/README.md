@@ -2,6 +2,11 @@
 
 Single-page marketing and product demo for fictional **Harbor Households** money management.
 
+## Screenshot
+
+![personal-finance full page preview](assets/images/bootstrap-personal-finance-full-page.png)
+
+
 - **Stack:** Bootstrap 5.3, Bootstrap Icons, vanilla JS
 - **Fonts:** Roboto (display), Lato (UI), Open Sans (body) via Google Fonts
 - **Brand:** `#9A3F3F` (no gradients)
