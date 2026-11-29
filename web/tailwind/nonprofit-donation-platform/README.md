@@ -2,6 +2,11 @@
 
 Light-themed donation portal for browsing campaigns, tracking impact, and saving demo pledges locally.
 
+## Screenshot
+
+![nonprofit-donation-platform full page preview](assets/images/tailwind-nonprofit-donation-platform-full-page.png)
+
+
 ## Brand
 
 - Primary: `#309898`
