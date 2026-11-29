@@ -5,6 +5,11 @@
 [![License](https://img.shields.io/badge/license-Free-green.svg)](LICENSE)
 [![CSS](https://img.shields.io/badge/CSS-Enhanced-orange.svg)](#css-architecture)
 
+## Screenshot
+
+![it-consulting full page preview](assets/images/bootstrap-it-consulting-full-page.png)
+
+
 A modern, responsive Bootstrap 5 consulting template perfect for consulting firms, business services, and professional agencies. Features optimized CSS with em units, shorthand properties, and comprehensive documentation.
 
 <img width="1733" height="4150" alt="it-consulting-web-template" src="https://github.com/user-attachments/assets/c101a662-c992-4395-8f30-35734a0b8ba0" />
