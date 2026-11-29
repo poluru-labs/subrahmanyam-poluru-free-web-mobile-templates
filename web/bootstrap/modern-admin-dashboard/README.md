@@ -4,8 +4,7 @@ A responsive ecommerce admin dashboard built with **Bootstrap 5**, **Bootstrap I
 
 ## Screenshot
 
-<img width="3361" height="3007" alt="image" src="https://github.com/user-attachments/assets/f882b820-c193-443a-95a5-77a56008dce0" />
-
+![modern-admin-dashboard full page preview](assets/images/bootstrap-modern-admin-dashboard-full-page.png)
 
 ## Features
 
