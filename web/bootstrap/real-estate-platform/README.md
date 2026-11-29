@@ -2,6 +2,11 @@
 
 A polished, responsive **property marketplace** with search filters, listing cards, agent profiles, and inquiry forms. Built for brokerages, indie shops, and listing sites.
 
+## Screenshot
+
+![real-estate-platform full page preview](assets/images/bootstrap-real-estate-platform-full-page.png)
+
+
 **Marketplace:** Lotline  
 **Brand:** `#44ACFF`  
 **Prefix:** `ll-*`
