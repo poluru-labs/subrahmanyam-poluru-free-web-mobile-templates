@@ -2,6 +2,11 @@
 
 Clean, gradient-free property portal on a light background. Brand color **#C2D099**. Fonts: Roboto (headings), Lato (UI), Open Sans (body).
 
+## Screenshot
+
+![property-management-portal full page preview](assets/images/tailwind-property-management-portal-full-page.png)
+
+
 ## Preview
 
 From the repository root:
