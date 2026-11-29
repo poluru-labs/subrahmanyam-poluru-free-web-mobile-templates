@@ -4,8 +4,7 @@ An energetic conference website with a personal agenda, speaker profiles, and de
 
 ## Screenshot
 
-<img width="3360" height="7932" alt="event-conference" src="https://github.com/user-attachments/assets/e4e53312-e8dc-4651-8c5f-c2ef210c9ae5" />
-
+![event-conference full page preview](assets/images/bootstrap-event-conference-full-page.png)
 
 ## Run
 
