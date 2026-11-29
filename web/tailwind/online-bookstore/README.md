@@ -2,6 +2,11 @@
 
 Clean, gradient-free landing page for a fictional online bookstore. Brand color **#007DCC**.
 
+## Screenshot
+
+![online-bookstore full page preview](assets/images/tailwind-online-bookstore-full-page.png)
+
+
 ## Fonts
 
 - **Roboto** — headings  
