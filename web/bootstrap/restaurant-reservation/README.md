@@ -2,6 +2,11 @@
 
 A polished, responsive **restaurant website and table reservation template** for restaurants, cafes, bistros, and hospitality brands. It presents the dining experience through a curated menu, chef profiles, upcoming events, guest reviews, and a clear reservation journey.
 
+## Screenshot
+
+![restaurant-reservation full page preview](assets/images/bootstrap-restaurant-reservation-full-page.png)
+
+
 **Restaurant:** Laurel  
 **Brand:** `#659287`  
 **Prefix:** `lr-*`
