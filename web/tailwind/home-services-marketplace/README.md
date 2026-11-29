@@ -2,6 +2,11 @@
 
 A responsive, standalone **home services marketplace** for browsing categories, booking local pros, and demo signup flows.
 
+## Screenshot
+
+![home-services-marketplace full page preview](assets/images/tailwind-home-services-marketplace-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
