@@ -2,6 +2,11 @@
 
 Fictional Austin forum demo: topic filters, saved threads, and local draft posts.
 
+## Screenshot
+
+![community-discussion-forum full page preview](assets/images/tailwind-community-discussion-forum-full-page.png)
+
+
 **Brand:** `#281C59` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
