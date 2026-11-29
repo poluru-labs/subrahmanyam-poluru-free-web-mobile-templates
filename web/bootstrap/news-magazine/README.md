@@ -2,6 +2,11 @@
 
 Single-page news magazine demo for fictional **Harbor Media**.
 
+## Screenshot
+
+![news-magazine full page preview](assets/images/bootstrap-news-magazine-full-page.png)
+
+
 - **Stack:** Bootstrap 5.3, Bootstrap Icons, vanilla JS
 - **Fonts:** Roboto (display), Lato (UI), Open Sans (body) via Google Fonts
 - **Brand:** `#0C7B93` (no gradients)
