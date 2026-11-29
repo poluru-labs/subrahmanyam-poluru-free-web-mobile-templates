@@ -2,6 +2,11 @@
 
 Single-page meal planning product site for **Harbor Households**. Brand color **#FF0000**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![meal-planner-dashboard full page preview](assets/images/tailwind-meal-planner-dashboard-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile menu
