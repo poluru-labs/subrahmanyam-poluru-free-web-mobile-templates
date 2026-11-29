@@ -2,6 +2,11 @@
 
 Single-page food delivery product site for **Harbor City**. Brand color **#8E1EA2**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
+## Screenshot
+
+![food-delivery-app-ui full page preview](assets/images/tailwind-food-delivery-app-ui-full-page.png)
+
+
 ## Features
 
 - Sticky navigation with mobile menu and cart badge (`localStorage` count)
