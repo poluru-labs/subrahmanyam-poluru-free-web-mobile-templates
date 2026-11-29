@@ -2,6 +2,11 @@
 
 A modern, responsive chat messages interface built with Bootstrap 5, Bootstrap Icons, and professionally organized custom CSS. Features a clean design with sidebar navigation, member list, and real-time messaging interface. All content uses Lorem Ipsum text for template demonstration purposes.
 
+## Screenshot
+
+![teams-chat full page preview](assets/images/bootstrap-teams-chat-full-page.png)
+
+
 <img width="1723" height="919" alt="teams-chat-free-template" src="https://github.com/user-attachments/assets/288d4af2-7419-4ffe-a750-86a63c110780" />
 
 ## 🚀 Features
@@ -79,7 +84,7 @@ bootstrap/teams-chat/
 - **JavaScript (ES6+)**: Interactive functionality and DOM manipulation
 - **Bootstrap 5.3.0**: UI framework for responsive layout and components
 - **Bootstrap Icons 1.11.0**: Icon library for consistent iconography
-- **Polurus API Images**: Consistent branding with `https://api.polurus.com/images/polurus.png`
+- **Local demo images**: Member avatars under `assets/images/` (see `assets/images/CREDITS.md`)
 
 ## 🚦 Getting Started
 
@@ -214,7 +219,7 @@ The application includes Lorem Ipsum chat data for demonstration. Replace with y
 this.chatData = {
     elon: {
         name: 'Elon Musk',
-        avatar: 'https://api.polurus.com/images/polurus.png',
+        avatar: 'assets/images/avatar-elon.jpg',
         status: 'Active now',
         messages: [
             {
@@ -273,7 +278,7 @@ Created as part of the FTL (Free Template Library) collection.
 
 - [Bootstrap](https://getbootstrap.com/) for the excellent CSS framework
 - [Bootstrap Icons](https://icons.getbootstrap.com/) for the comprehensive icon set
-- [Polurus API](https://api.polurus.com/) for consistent branding images
+- Stock portraits in `assets/images/` (shared Unsplash set; see `CREDITS.md`)
 - Lorem Ipsum generators for template content
 - Modern web standards and accessibility guidelines
 - CSS architecture best practices for maintainable code

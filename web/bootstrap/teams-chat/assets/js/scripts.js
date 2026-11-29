@@ -1,5 +1,50 @@
 // FTL Chat Messages - JavaScript Functionality
 
+const FTL_AVATARS = {
+    elon: 'assets/images/avatar-elon.jpg',
+    tim: 'assets/images/avatar-tim.jpg',
+    satya: 'assets/images/avatar-satya.jpg',
+    sundar: 'assets/images/avatar-sundar.jpg',
+    jensen: 'assets/images/avatar-jensen.jpg',
+    andy: 'assets/images/avatar-andy.jpg',
+    mark: 'assets/images/avatar-mark.jpg',
+    jamie: 'assets/images/avatar-jamie.jpg',
+    warren: 'assets/images/avatar-warren.jpg',
+    reed: 'assets/images/avatar-reed.jpg',
+    mary: 'assets/images/avatar-mary.jpg',
+    bernard: 'assets/images/avatar-bernard.jpg',
+    susan: 'assets/images/avatar-susan.jpg',
+    team: 'assets/images/avatar-team.jpg',
+};
+
+function ftlAvatar(chatId) {
+    return FTL_AVATARS[chatId] || FTL_AVATARS.elon;
+}
+
+function ftlSampleThread(name, chatId, snippet) {
+    const avatar = ftlAvatar(chatId);
+    return {
+        name,
+        avatar,
+        status: 'Active recently',
+        messages: [
+            {
+                type: 'received',
+                text: snippet,
+                time: '1:05 PM',
+                sender: name,
+                avatar,
+            },
+            {
+                type: 'sent',
+                text: 'Thanks — noted for the demo thread.',
+                time: '1:06 PM',
+                sender: 'You',
+            },
+        ],
+    };
+}
+
 class FTLChatApp {
     constructor() {
         this.currentChat = 'elon';
@@ -371,11 +416,11 @@ class FTLChatApp {
     }
 
     initializeChatData() {
-        // This would typically come from an API
+        const elonAvatar = ftlAvatar('elon');
         this.chatData = {
             elon: {
                 name: 'Elon Musk',
-                avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face',
+                avatar: elonAvatar,
                 status: 'Active now',
                 messages: [
                     {
@@ -383,39 +428,39 @@ class FTLChatApp {
                         text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
                         time: '2:30 PM',
                         sender: 'Elon Musk',
-                        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face'
+                        avatar: elonAvatar,
                     },
                     {
                         type: 'sent',
                         text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
                         time: '2:32 PM',
-                        sender: 'You'
+                        sender: 'You',
                     },
                     {
                         type: 'received',
                         text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
                         time: '2:35 PM',
                         sender: 'Elon Musk',
-                        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face'
+                        avatar: elonAvatar,
                     },
                     {
                         type: 'sent',
                         text: "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.",
                         time: '2:36 PM',
-                        sender: 'You'
+                        sender: 'You',
                     },
                     {
                         type: 'received',
                         text: "Accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
                         time: '2:37 PM',
                         sender: 'Elon Musk',
-                        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face'
-                    }
-                ]
+                        avatar: elonAvatar,
+                    },
+                ],
             },
             tim: {
                 name: 'Tim Cook',
-                avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face',
+                avatar: ftlAvatar('tim'),
                 status: 'Active 5 minutes ago',
                 messages: [
                     {
@@ -423,67 +468,74 @@ class FTLChatApp {
                         text: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.",
                         time: '1:15 PM',
                         sender: 'Tim Cook',
-                        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face'
+                        avatar: ftlAvatar('tim'),
                     },
                     {
                         type: 'sent',
                         text: "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit voluptate velit esse.",
                         time: '1:18 PM',
-                        sender: 'You'
-                    }
-                ]
-            },
-            satya: {
-                name: 'Satya Nadella',
-                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face',
-                status: 'Active now',
-                messages: [
-                    {
-                        type: 'received',
-                        text: "Cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
-                        time: '12:45 PM',
-                        sender: 'Satya Nadella',
-                        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face'
+                        sender: 'You',
                     },
-                    {
-                        type: 'sent',
-                        text: "Id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem.",
-                        time: '12:47 PM',
-                        sender: 'You'
-                    }
-                ]
+                ],
             },
-            sundar: {
-                name: 'Sundar Pichai',
-                avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face',
-                status: 'Active 2 hours ago',
-                messages: [
-                    {
-                        type: 'received',
-                        text: "Aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem.",
-                        time: '11:30 AM',
-                        sender: 'Sundar Pichai',
-                        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face'
-                    }
-                ]
-            },
-            jensen: {
-                name: 'Jensen Huang',
-                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face',
-                status: 'Active now',
-                messages: [
-                    {
-                        type: 'received',
-                        text: "Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-                        time: '10:15 AM',
-                        sender: 'Jensen Huang',
-                        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face'
-                    }
-                ]
-            },
+            satya: ftlSampleThread(
+                'Satya Nadella',
+                'satya',
+                'Cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.',
+            ),
+            sundar: ftlSampleThread(
+                'Sundar Pichai',
+                'sundar',
+                'Aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.',
+            ),
+            jensen: ftlSampleThread(
+                'Jensen Huang',
+                'jensen',
+                'Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.',
+            ),
+            andy: ftlSampleThread(
+                'Andy Jassy',
+                'andy',
+                'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.',
+            ),
+            mark: ftlSampleThread(
+                'Mark Zuckerberg',
+                'mark',
+                'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit.',
+            ),
+            jamie: ftlSampleThread(
+                'Jamie Dimon',
+                'jamie',
+                'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.',
+            ),
+            warren: ftlSampleThread(
+                'Warren Buffett',
+                'warren',
+                'Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.',
+            ),
+            reed: ftlSampleThread(
+                'Reed Hastings',
+                'reed',
+                'Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus.',
+            ),
+            mary: ftlSampleThread(
+                'Mary Barra',
+                'mary',
+                'Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit.',
+            ),
+            bernard: ftlSampleThread(
+                'Bernard Arnault',
+                'bernard',
+                'Quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.',
+            ),
+            susan: ftlSampleThread(
+                'Susan Wojcicki',
+                'susan',
+                'Omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis.',
+            ),
             team: {
                 name: 'Fortune 500 CEOs',
-                avatar: '',
+                avatar: ftlAvatar('team'),
                 status: '15 members online',
                 messages: [
                     {
@@ -491,17 +543,17 @@ class FTLChatApp {
                         text: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.",
                         time: '3 days ago',
                         sender: 'Marc Benioff',
-                        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face'
+                        avatar: ftlAvatar('satya'),
                     },
                     {
                         type: 'received',
                         text: "Incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam.",
                         time: '3 days ago',
                         sender: 'Elon Musk',
-                        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face'
-                    }
-                ]
-            }
+                        avatar: elonAvatar,
+                    },
+                ],
+            },
         };
     }
 
