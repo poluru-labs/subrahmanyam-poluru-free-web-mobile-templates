@@ -2,6 +2,11 @@
 
 Fictional Austin wedding planning demo: celebration filters, saved looks, and local inquiry requests.
 
+## Screenshot
+
+![wedding-planner-website full page preview](assets/images/tailwind-wedding-planner-website-full-page.png)
+
+
 **Brand:** `#DDC57A` · **Fonts:** Roboto, Lato, Open Sans
 
 ## Preview
