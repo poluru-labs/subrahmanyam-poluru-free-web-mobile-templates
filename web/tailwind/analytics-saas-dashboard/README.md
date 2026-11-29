@@ -2,6 +2,11 @@
 
 A responsive **analytics desk** for reports, saved filters, workspace drill-downs, and CSV exports. Built for SaaS finance reviews, board packs, and warehouse demos.
 
+## Screenshot
+
+![analytics-saas-dashboard full page preview](assets/images/tailwind-analytics-saas-dashboard-full-page.png)
+
+
 **Desk:** Gridline · Harbor North  
 **Brand:** `#C45C26`  
 **Prefix:** `gl-*`  
