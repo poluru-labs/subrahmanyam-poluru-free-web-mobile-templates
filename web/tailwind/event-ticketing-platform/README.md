@@ -2,6 +2,11 @@
 
 A responsive, standalone **event ticketing platform** template for browsing events, venues, and a demo cart flow.
 
+## Screenshot
+
+![event-ticketing-platform full page preview](assets/images/tailwind-event-ticketing-platform-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
