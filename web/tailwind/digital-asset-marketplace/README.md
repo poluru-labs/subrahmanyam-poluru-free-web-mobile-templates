@@ -2,6 +2,11 @@
 
 A responsive, standalone **digital asset marketplace** template for browsing UI kits, icons, templates, and illustrations.
 
+## Screenshot
+
+![digital-asset-marketplace full page preview](assets/images/tailwind-digital-asset-marketplace-full-page.png)
+
+
 ## Preview
 
 Open `index.html` directly, or run `python3 -m http.server 8080` from this folder and visit `http://localhost:8080/`.
