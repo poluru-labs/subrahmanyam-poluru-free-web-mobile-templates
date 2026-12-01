@@ -1,28 +1,27 @@
-# Subra & Co.
+# Threadline — AI Chat Workspace
 
-A responsive, standalone wedding planner website template.
+A responsive, standalone AI chat workspace template (Threadline).
 
 ## Screenshot
 
 ![ai-chat-workspace full page preview](assets/images/tailwind-ai-chat-workspace-full-page.png)
 
-
 ## Preview
 
-Open `index.html` directly, or run `python3 -m http.server 8080` from the collection root and visit `http://localhost:8080/wedding-planner-website/`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/ai-chat-workspace/`.
 
 ## Customize
 
 - `index.html`: content, brand colors, sample people, and page structure.
-- `assets/css/style.css`: responsive layouts; Google Fonts Roboto and Open Sans.
+- `assets/css/style.css`: responsive layouts; Google Fonts Lato, Open Sans, and Roboto.
 - `assets/js/script.js`: accessible dialogs and relevant template interactions.
-- Brand color: `#8c655f`. Supporting color: `#f7eeea`.
+- Brand color: `#DF301C`. Supporting neutrals in `style.css`.
 
-Each folder is self-contained and can be copied independently. No install or build is needed. Fonts load from Google Fonts; photography loads from Unsplash. Internet access is needed for those assets. Layouts use CSS, with no runtime framework or CDN JavaScript dependency.
+Each folder is self-contained and can be copied independently. No install or build is needed. Fonts load from Google Fonts. Internet access is needed for those assets.
 
 ## Demo behavior
 
-All people, metrics, products, and examples are fictional. Forms explicitly save demo requests only in this browser and do not send email, book appointments, or take payments. Favorites, shopping checks, habit checks, journal entries, and reply drafts use localStorage where relevant. Invoice totals are calculated live and can be printed to PDF. Reports download as CSV. The music template plays a quiet synthesized ambient preview, not licensed tracks. Other changes last for the current visit. There is no backend, authentication, payment processor, or live data feed.
+All people, metrics, and examples are fictional. Forms and chat actions are demo-only in the browser — no backend, authentication, or live AI API.
 
 ## Attribution
 
