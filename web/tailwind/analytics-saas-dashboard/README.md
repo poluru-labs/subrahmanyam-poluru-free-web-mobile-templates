@@ -6,14 +6,6 @@ A responsive **analytics desk** for reports, saved filters, workspace drill-down
 
 ![analytics-saas-dashboard full page preview](assets/images/tailwind-analytics-saas-dashboard-full-page.png)
 
-
-**Desk:** Gridline · Harbor North  
-**Brand:** `#C45C26`  
-**Prefix:** `gl-*`  
-**Analyst:** Meera Poluru, Harbor & Co.
-
-Built with **HTML, CSS, JavaScript, Tailwind CSS (browser v4), Bootstrap Icons**, Roboto, and Open Sans.
-
 ## Template Overview
 
 | Property | Value |
