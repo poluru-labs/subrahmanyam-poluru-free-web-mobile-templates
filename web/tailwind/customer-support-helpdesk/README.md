@@ -6,7 +6,6 @@ Single-page helpdesk product site for **Harbor SaaS**. Brand color **#DE7272**, 
 
 ![customer-support-helpdesk full page preview](assets/images/tailwind-customer-support-helpdesk-full-page.png)
 
-
 ## Features
 
 - Sticky navigation with mobile menu

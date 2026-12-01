@@ -6,18 +6,9 @@ Fictional product feedback demo: idea filters, saved items, votes, and local sub
 
 ![customer-feedback-board full page preview](assets/images/tailwind-customer-feedback-board-full-page.png)
 
-
-**Brand:** `#492828` · **Fonts:** Roboto, Lato, Open Sans
-
 ## Preview
 
-From the repository root:
-
-```bash
-python3 -m http.server 8776
-```
-
-Open: `http://127.0.0.1:8776/web/tailwind/customer-feedback-board/`
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/customer-feedback-board/`.
 
 ## Author
 
