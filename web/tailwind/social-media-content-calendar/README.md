@@ -6,7 +6,6 @@ Sidebar workspace for scheduling posts, viewing the week, and managing channel c
 
 ![social-media-content-calendar full page preview](assets/images/tailwind-social-media-content-calendar-full-page.png)
 
-
 ## Brand
 
 - Primary: `#FE0000`
@@ -15,13 +14,7 @@ Sidebar workspace for scheduling posts, viewing the week, and managing channel c
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/social-media-content-calendar/`.
 
 ## Features
 

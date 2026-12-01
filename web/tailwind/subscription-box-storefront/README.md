@@ -6,7 +6,6 @@ Clean, gradient-free landing page for a fictional subscription box shop. Brand c
 
 ![subscription-box-storefront full page preview](assets/images/tailwind-subscription-box-storefront-full-page.png)
 
-
 ## Fonts
 
 - **Roboto** — headings  

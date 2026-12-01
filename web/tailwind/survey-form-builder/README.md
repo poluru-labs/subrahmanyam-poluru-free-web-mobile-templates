@@ -6,7 +6,6 @@ Light-themed survey builder template with form preview, question palette, and re
 
 ![survey-form-builder full page preview](assets/images/tailwind-survey-form-builder-full-page.png)
 
-
 ## Brand
 
 - Primary: `#EB455F`
@@ -15,13 +14,7 @@ Light-themed survey builder template with form preview, question palette, and re
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/survey-form-builder/`.
 
 ## Features
 
