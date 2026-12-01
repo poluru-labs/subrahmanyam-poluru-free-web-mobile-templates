@@ -6,10 +6,9 @@ A responsive, standalone freelancer invoicing template.
 
 ![freelancer-invoicing full page preview](assets/images/tailwind-freelancer-invoicing-full-page.png)
 
-
 ## Preview
 
-Open `index.html` directly, or run `python3 -m http.server 8080` from the collection root and visit `http://localhost:8080/freelancer-invoicing/`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/freelancer-invoicing/`.
 
 ## Customize
 
