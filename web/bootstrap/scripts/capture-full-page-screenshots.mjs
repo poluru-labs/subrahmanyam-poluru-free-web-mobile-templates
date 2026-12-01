@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Serves web/bootstrap and saves a full-page PNG per template under assets/images/.
- * Usage: node scripts/capture-full-page-screenshots.mjs [--port=8765] [--only=slug]
+ * Serves web/tailwind and saves a full-page PNG per template under assets/images/.
+ * Usage: node scripts/capture-full-page-screenshots.mjs [--port=8774] [--only=slug]
  */
 import { mkdir } from 'node:fs/promises'
 import http from 'node:http'
@@ -12,7 +12,7 @@ import { chromium } from 'playwright'
 
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const BOOTSTRAP_ROOT = path.resolve(__dirname, '..')
+const BOOTSTRAP_ROOT = path.resolve(__dirname, '../../tailwind')
 const MIME = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -30,7 +30,7 @@ const MIME = {
 
 function parseArgs() {
   const only = process.argv.find((a) => a.startsWith('--only='))?.split('=')[1]
-  const port = Number(process.argv.find((a) => a.startsWith('--port='))?.split('=')[1] ?? 8765)
+  const port = Number(process.argv.find((a) => a.startsWith('--port='))?.split('=')[1] ?? 8774)
   return { only, port }
 }
 
@@ -178,7 +178,7 @@ async function main() {
   for (const slug of slugs) {
     const outDir = path.join(BOOTSTRAP_ROOT, slug, 'assets', 'images')
     await mkdir(outDir, { recursive: true })
-    const filename = `bootstrap-${slug}-full-page.png`
+    const filename = `tailwind-${slug}-full-page.png`
     const outPath = path.join(outDir, filename)
     const url = `http://127.0.0.1:${port}/${slug}/`
 
