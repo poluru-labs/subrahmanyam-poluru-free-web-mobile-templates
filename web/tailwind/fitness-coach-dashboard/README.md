@@ -6,14 +6,6 @@ A clean, responsive **trainer dashboard** for client workouts, nutrition plans, 
 
 ![fitness-coach-dashboard full page preview](assets/images/tailwind-fitness-coach-dashboard-full-page.png)
 
-
-**Desk:** Stride · Poluru Strength  
-**Brand:** `#05339C`  
-**Prefix:** `st-*`  
-**Coach:** Subbu Poluru, Head coach
-
-Built with **HTML, CSS, JavaScript, Tailwind CSS (browser v4), Bootstrap Icons**, Roboto, and Open Sans.
-
 ## Template Overview
 
 | Property | Value |
