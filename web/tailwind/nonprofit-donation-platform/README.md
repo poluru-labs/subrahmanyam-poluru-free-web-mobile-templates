@@ -6,7 +6,6 @@ Light-themed donation portal for browsing campaigns, tracking impact, and saving
 
 ![nonprofit-donation-platform full page preview](assets/images/tailwind-nonprofit-donation-platform-full-page.png)
 
-
 ## Brand
 
 - Primary: `#309898`
@@ -15,13 +14,7 @@ Light-themed donation portal for browsing campaigns, tracking impact, and saving
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/nonprofit-donation-platform/`.
 
 ## Features
 

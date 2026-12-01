@@ -6,7 +6,6 @@ Clean, gradient-free landing page for a fictional trainer booking app. Brand col
 
 ![personal-trainer-booking full page preview](assets/images/tailwind-personal-trainer-booking-full-page.png)
 
-
 ## Fonts
 
 - **Roboto** — headings  

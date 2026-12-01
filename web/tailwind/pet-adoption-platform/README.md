@@ -6,7 +6,6 @@ Clean, gradient-free landing page for a fictional pet adoption app. Brand color 
 
 ![pet-adoption-platform full page preview](assets/images/tailwind-pet-adoption-platform-full-page.png)
 
-
 ## Fonts
 
 - **Roboto** — headings

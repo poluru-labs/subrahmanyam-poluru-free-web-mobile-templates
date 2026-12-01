@@ -6,7 +6,6 @@ Single-page music streaming product site for **Harbor Audio**. Brand color **#FF
 
 ![music-streaming-ui full page preview](assets/images/tailwind-music-streaming-ui-full-page.png)
 
-
 ## Features
 
 - Sticky navigation with mobile menu
