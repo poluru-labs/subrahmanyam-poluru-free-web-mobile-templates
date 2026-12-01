@@ -6,14 +6,6 @@ A clean, responsive **teacher gradebook** for managing classes, scores, attendan
 
 ![teacher-gradebook full page preview](assets/images/tailwind-teacher-gradebook-full-page.png)
 
-
-**Desk:** Ledger · Ashbury Academy  
-**Brand:** `#0F3040`  
-**Prefix:** `gb-*`  
-**Teacher:** Kavya Poluru, English
-
-Built with **HTML, CSS, JavaScript, Tailwind CSS (browser v4), Bootstrap Icons**, Roboto, and Open Sans.
-
 ## Template Overview
 
 | Property | Value |

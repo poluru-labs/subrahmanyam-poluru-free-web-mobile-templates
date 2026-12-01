@@ -6,10 +6,9 @@ A responsive, standalone **travel itinerary planner** website template with trip
 
 ![travel-itinerary-planner full page preview](assets/images/tailwind-travel-itinerary-planner-full-page.png)
 
-
 ## Preview
 
-Open `index.html` directly, or run `python3 -m http.server 8080` from `codeex-themes/travel-itinerary-planner` and visit `http://localhost:8080/`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/travel-itinerary-planner/`.
 
 ## Customize
 

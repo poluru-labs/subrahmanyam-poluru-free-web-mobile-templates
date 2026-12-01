@@ -6,14 +6,6 @@ A clean, responsive **admissions portal** for tracking applications, uploading d
 
 ![university-admissions full page preview](assets/images/tailwind-university-admissions-full-page.png)
 
-
-**Desk:** Harborwell University  
-**Brand:** `#05339C`  
-**Prefix:** `hw-*`  
-**Applicant:** Leela Poluru, Fall 2027
-
-Built with **HTML, CSS, JavaScript, Tailwind CSS (browser v4), Bootstrap Icons**, Roboto, and Open Sans.
-
 ## Template Overview
 
 | Property | Value |
