@@ -6,10 +6,9 @@ A responsive, standalone **warehouse operations dashboard** with inventory, orde
 
 ![warehouse-operations-dashboard full page preview](assets/images/tailwind-warehouse-operations-dashboard-full-page.png)
 
-
 ## Preview
 
-Open `index.html` directly, or run `python3 -m http.server 8080` from `codeex-themes/warehouse-operations-dashboard` and visit `http://localhost:8080/`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/warehouse-operations-dashboard/`.
 
 ## Customize
 
