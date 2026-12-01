@@ -9,7 +9,7 @@ Maintained by [Subrahmanyam Poluru](https://polurus.com) · Poluru Labs. Source:
 | Folder | Stack | Templates | Notes |
 | --- | --- | ---: | --- |
 | [`web/bootstrap/`](web/bootstrap/) | HTML, Bootstrap 5, Chart.js | 50 | No build step; gallery at [web/bootstrap/index.html](web/bootstrap/index.html) |
-| [`web/tailwind/`](web/tailwind/) | HTML, Tailwind v4 browser build | 49 | Mostly static; `school-parent-dashboard` is React + Vite |
+| [`web/tailwind/`](web/tailwind/) | HTML, Tailwind v4 browser build | 49 | Gallery at [web/tailwind/index.html](web/tailwind/index.html); `school-parent-dashboard` is Vite |
 | [`web/react/`](web/react/) | React, Vite | 41 | AI and enterprise apps; many include `mock-data/` |
 | [`web/vue/`](web/vue/) | Vue 3, Vite | 50 | `ai-*` product workspace shells |
 | [`web/angular/`](web/angular/) | Angular | 50 | AI-focused standalone apps |
