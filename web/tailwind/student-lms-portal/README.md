@@ -6,14 +6,6 @@ A clean, responsive **learning management dashboard** with courses, assignments,
 
 ![student-lms-portal full page preview](assets/images/tailwind-student-lms-portal-full-page.png)
 
-
-**Desk:** Quill · Alder Hall  
-**Brand:** `#FF467A`  
-**Prefix:** `ql-*`  
-**Student:** Leela Poluru, Year 2 · Product design
-
-Built with **HTML, CSS, JavaScript, Tailwind CSS (browser v4), Bootstrap Icons**, Roboto, and Open Sans.
-
 ## Template Overview
 
 | Property | Value |

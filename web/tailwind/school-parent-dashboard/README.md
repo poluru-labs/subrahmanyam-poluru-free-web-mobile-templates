@@ -6,9 +6,6 @@ Responsive school parent dashboard built with **React**, **Vite**, **Tailwind CS
 
 ![school-parent-dashboard full page preview](assets/images/tailwind-school-parent-dashboard-full-page.png)
 
-
-Primary brand color: `#760031`.
-
 ## Setup
 
 ```bash
