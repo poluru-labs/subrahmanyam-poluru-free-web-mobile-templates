@@ -6,7 +6,6 @@ Light-themed property listings template with buy/rent filters, neighborhood guid
 
 ![real-estate-listings full page preview](assets/images/tailwind-real-estate-listings-full-page.png)
 
-
 ## Brand
 
 - Primary: `#8FD14F`
@@ -16,13 +15,7 @@ Light-themed property listings template with buy/rent filters, neighborhood guid
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/real-estate-listings/`.
 
 ## Features
 

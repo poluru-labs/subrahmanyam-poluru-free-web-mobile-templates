@@ -6,16 +6,9 @@ Clean, gradient-free property portal on a light background. Brand color **#C2D09
 
 ![property-management-portal full page preview](assets/images/tailwind-property-management-portal-full-page.png)
 
-
 ## Preview
 
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://127.0.0.1:8080/web/tailwind/property-management-portal/`
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/property-management-portal/`.
 
 ## Customize
 
