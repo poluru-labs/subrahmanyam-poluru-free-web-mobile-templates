@@ -6,12 +6,6 @@ Single-page marketplace demo for fictional **Harbor Mobility** hosts and airport
 
 ![car-rental-marketplace full page preview](assets/images/tailwind-car-rental-marketplace-full-page.png)
 
-
-- **Stack:** Tailwind CSS v4 (browser), Bootstrap Icons, vanilla JS
-- **Fonts:** Roboto (display), Lato (UI labels), Open Sans (body) via Google Fonts
-- **Brand:** `#F4CE14` with ink `#1A1810` for readable buttons and text (no gradients)
-- **Prefix:** `cr-*` in supplemental CSS
-
 ## Run locally
 
 From the repository root:
