@@ -6,7 +6,6 @@ Single-page habit tracker product site for **Harbor Households**. Brand color **
 
 ![habit-tracker-app full page preview](assets/images/tailwind-habit-tracker-app-full-page.png)
 
-
 ## Features
 
 - Sticky navigation with mobile menu
