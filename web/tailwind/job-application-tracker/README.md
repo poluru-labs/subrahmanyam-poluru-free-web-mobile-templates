@@ -6,10 +6,9 @@ A responsive job-application tracker. Filter a sample board, move a role between
 
 ![job-application-tracker full page preview](assets/images/tailwind-job-application-tracker-full-page.png)
 
-
 ## Preview
 
-Open `index.html` directly, or run `python3 -m http.server 8080` from this folder.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/job-application-tracker/`.
 
 ## Customize
 

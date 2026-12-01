@@ -6,7 +6,6 @@ Single-page meal planning product site for **Harbor Households**. Brand color **
 
 ![meal-planner-dashboard full page preview](assets/images/tailwind-meal-planner-dashboard-full-page.png)
 
-
 ## Features
 
 - Sticky navigation with mobile menu

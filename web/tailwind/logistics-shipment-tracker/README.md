@@ -6,7 +6,6 @@ Clean, light-themed logistics portal template for tracking shipments, reviewing 
 
 ![logistics-shipment-tracker full page preview](assets/images/tailwind-logistics-shipment-tracker-full-page.png)
 
-
 ## Brand
 
 - Primary: `#0046FF`
@@ -15,13 +14,7 @@ Clean, light-themed logistics portal template for tracking shipments, reviewing 
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/logistics-shipment-tracker/`.
 
 ## Features
 
