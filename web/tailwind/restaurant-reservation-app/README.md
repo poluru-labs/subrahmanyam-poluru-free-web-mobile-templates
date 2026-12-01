@@ -6,7 +6,6 @@ Light-themed restaurant discovery and table booking template with demo reservati
 
 ![restaurant-reservation-app full page preview](assets/images/tailwind-restaurant-reservation-app-full-page.png)
 
-
 ## Brand
 
 - Primary: `#DC0083`
@@ -15,13 +14,7 @@ Light-themed restaurant discovery and table booking template with demo reservati
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/restaurant-reservation-app/`.
 
 ## Features
 

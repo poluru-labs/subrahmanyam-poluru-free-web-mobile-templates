@@ -6,16 +6,9 @@ Clean, gradient-free recipe community on a light background. Brand color **#CA61
 
 ![recipe-sharing-community full page preview](assets/images/tailwind-recipe-sharing-community-full-page.png)
 
-
 ## Preview
 
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://127.0.0.1:8080/web/tailwind/recipe-sharing-community/`
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/recipe-sharing-community/`.
 
 ## Customize
 

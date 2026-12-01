@@ -6,7 +6,6 @@ Light-themed podcast discovery template with browse, episodes, curated lists, an
 
 ![podcast-discovery-app full page preview](assets/images/tailwind-podcast-discovery-app-full-page.png)
 
-
 ## Brand
 
 - Primary: `#273F4F`
@@ -15,13 +14,7 @@ Light-themed podcast discovery template with browse, episodes, curated lists, an
 
 ## Preview
 
-Open `index.html` in a browser, or serve the folder locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/podcast-discovery-app/`.
 
 ## Features
 
