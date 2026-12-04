@@ -8,8 +8,7 @@ Local-service page on a light background. Brand color **#34A99D**. Hairline rule
 
 ## Fonts
 
-- **Source Serif 4** — headings and the wordmark
-- **Source Sans 3** — interface and body
+- **Roboto** — headings, wordmark, interface, and body
 
 ## Features
 

@@ -13,8 +13,8 @@
   --ar-inverse: #d7e2e0;
   --ar-radius: 4px;
   --ar-nav-h: 4rem;
-  --ar-font: "Source Sans 3", "Segoe UI", sans-serif;
-  --ar-display: "Source Serif 4", Georgia, serif;
+  --ar-font: "Roboto", sans-serif;
+  --ar-display: "Roboto", sans-serif;
 }
 
 html {
