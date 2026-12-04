@@ -1,21 +1,20 @@
-/**
- * Bayline Auto — Auto repair service
- */
+/* Everyday Auto — service filters and demo visits stored on this device. */
 (function () {
   "use strict";
 
-  document.documentElement.classList.add("js");
+  var storageKey = "bayline:visits";
+  var toast = document.getElementById("arToast");
+  var toastTimer = 0;
+  var visits = [];
+  var filter = "all";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  var storageKey = "bayline:visits";
-  var toastEl = document.getElementById("arToast");
-  var toastTimer;
-  var visits = [];
-
   try {
-    visits = JSON.parse(localStorage.getItem(storageKey) || "[]") || [];
+    var stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    visits = Array.isArray(stored) ? stored : [];
   } catch {
     visits = [];
   }
@@ -25,10 +24,11 @@
     var bodyEl = document.getElementById("arToastBody");
     if (titleEl) titleEl.textContent = title;
     if (bodyEl) bodyEl.textContent = body;
-    toastEl?.classList.add("is-visible");
+    if (!toast) return;
+    toast.classList.add("is-visible");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () {
-      toastEl?.classList.remove("is-visible");
+      toast.classList.remove("is-visible");
     }, 3200);
   }
 
@@ -41,24 +41,18 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function todayISO() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1).padStart(2, "0");
+    var day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
   }
-
-  var nav = document.querySelector(".ar-nav");
-  function onScroll() {
-    if (!nav) return;
-    nav.classList.toggle("is-stuck", window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 
   var collapseEl = document.getElementById("mainNav");
   var toggler = document.querySelector(".ar-toggler");
   var togglerIcon = toggler ? toggler.querySelector("i") : null;
-  if (collapseEl && togglerIcon) {
+
+  if (collapseEl && toggler && togglerIcon) {
     collapseEl.addEventListener("shown.bs.collapse", function () {
       togglerIcon.classList.replace("bi-list", "bi-x-lg");
       toggler.setAttribute("aria-label", "Close menu");
@@ -77,53 +71,60 @@
     });
   });
 
-  var filter = "all";
   var cards = Array.prototype.slice.call(document.querySelectorAll(".ar-service"));
   var searchInput = document.getElementById("arSearch");
+  var countEl = document.getElementById("arServiceCount");
+  var emptyEl = document.getElementById("arEmpty");
 
   function applyFilter() {
-    var query = (searchInput && searchInput.value ? searchInput.value : "").trim().toLowerCase();
+    var query = searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : "";
     var visible = 0;
+
     cards.forEach(function (card) {
       var category = card.getAttribute("data-category") || "";
       var categoryOk = filter === "all" || category === filter;
-      var hay = (card.getAttribute("data-search") || "") + " " + card.textContent;
-      var queryOk = !query || hay.toLowerCase().indexOf(query) !== -1;
-      var show = categoryOk && queryOk;
+      var haystack = ((card.getAttribute("data-search") || "") + " " + card.textContent).toLowerCase();
+      var show = categoryOk && (!query || haystack.indexOf(query) !== -1);
       card.classList.toggle("is-hidden", !show);
       if (show) visible += 1;
     });
-    var count = document.getElementById("arServiceCount");
-    var empty = document.getElementById("arEmpty");
-    if (count) count.textContent = visible + " service" + (visible === 1 ? "" : "s");
-    if (empty) empty.hidden = visible > 0;
+
+    if (countEl) countEl.textContent = visible + (visible === 1 ? " service" : " services");
+    if (emptyEl) emptyEl.hidden = visible > 0;
   }
 
-  document.querySelectorAll("[data-ar-filter]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      filter = btn.getAttribute("data-ar-filter") || "all";
+  document.querySelectorAll("[data-ar-filter]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      filter = button.getAttribute("data-ar-filter") || "all";
       document.querySelectorAll("[data-ar-filter]").forEach(function (chip) {
-        chip.classList.toggle("is-active", chip === btn);
-        chip.setAttribute("aria-pressed", chip === btn ? "true" : "false");
+        var active = chip === button;
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-pressed", active ? "true" : "false");
       });
       applyFilter();
     });
   });
 
-  searchInput?.addEventListener("input", applyFilter);
+  if (searchInput) searchInput.addEventListener("input", applyFilter);
 
   var serviceSelect = document.getElementById("arService");
   var dateInput = document.getElementById("arDate");
-  if (dateInput) {
-    dateInput.min = new Date().toLocaleDateString("en-CA");
+
+  function setEarliestDate() {
+    if (dateInput) dateInput.min = todayISO();
   }
 
-  document.querySelectorAll("[data-ar-book]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-ar-book") || "";
-      var name = btn.getAttribute("data-ar-name") || "this service";
+  setEarliestDate();
+
+  document.querySelectorAll("[data-ar-book]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-ar-book") || "";
+      var name = button.getAttribute("data-ar-name") || "this service";
       if (serviceSelect) serviceSelect.value = id;
-      document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      var booking = document.getElementById("book");
+      if (booking) {
+        booking.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
       showToast("Service selected", name + " is ready to book.");
     });
   });
@@ -137,97 +138,99 @@
     var list = document.getElementById("arVisitList");
     var empty = document.getElementById("arVisitEmpty");
     if (!list) return;
+
+    list.replaceChildren();
     if (!visits.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       updateVisitCount();
       return;
     }
+
     if (empty) empty.hidden = true;
-    list.innerHTML = visits
-      .slice()
-      .reverse()
-      .map(function (item) {
-        return (
-          '<li><div class="ar-appt-top"><strong>' +
-          esc(item.service) +
-          '</strong><button class="ar-linkish" type="button" data-ar-remove="' +
-          esc(item.id) +
-          '">Remove</button></div><p class="mb-0">' +
-          esc(item.vehicle) +
-          " · " +
-          esc(item.when) +
-          " · " +
-          esc(item.name) +
-          "</p></li>"
-        );
-      })
-      .join("");
+
+    visits.slice().reverse().forEach(function (item) {
+      var li = document.createElement("li");
+      var top = document.createElement("div");
+      top.className = "ar-appt-top";
+
+      var title = document.createElement("strong");
+      title.textContent = item.service || "";
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "ar-linkish";
+      remove.setAttribute("data-ar-remove", item.id || "");
+      remove.append("Remove");
+      var hiddenName = document.createElement("span");
+      hiddenName.className = "visually-hidden";
+      hiddenName.textContent = " " + (item.service || "visit");
+      remove.append(hiddenName);
+
+      var meta = document.createElement("p");
+      meta.className = "mb-0";
+      meta.textContent = [item.vehicle, item.when, item.name].filter(Boolean).join(" · ");
+
+      top.append(title, remove);
+      li.append(top, meta);
+      list.append(li);
+    });
+
     updateVisitCount();
   }
 
-  document.getElementById("arVisitList")?.addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-ar-remove]");
-    if (!btn) return;
-    var id = btn.getAttribute("data-ar-remove");
-    visits = visits.filter(function (item) {
-      return item.id !== id;
+  var visitList = document.getElementById("arVisitList");
+  if (visitList) {
+    visitList.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-ar-remove]");
+      if (!button) return;
+      var id = button.getAttribute("data-ar-remove");
+      visits = visits.filter(function (item) {
+        return item.id !== id;
+      });
+      writeVisits();
+      renderVisits();
+      showToast("Removed", "That demo visit left this browser.");
     });
-    writeVisits();
-    renderVisits();
-    showToast("Removed", "That demo visit left this browser.");
-  });
+  }
 
-  document.getElementById("arBookForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var form = event.target;
-    var data = new FormData(form);
-    var serviceId = String(data.get("service") || "");
-    var option = serviceSelect?.querySelector('option[value="' + serviceId + '"]');
-    var record = {
-      id: String(Date.now()),
-      service: option ? option.textContent : serviceId,
-      vehicle: String(data.get("vehicle") || "").trim(),
-      when: String(data.get("date") || ""),
-      name: String(data.get("name") || "").trim()
-    };
-    visits.push(record);
-    if (!writeVisits()) {
-      showToast("Not stored", "Browser storage is unavailable. Nothing was sent.");
-      return;
-    }
-    form.reset();
-    if (serviceSelect) serviceSelect.value = serviceId;
-    if (dateInput) dateInput.min = new Date().toLocaleDateString("en-CA");
-    renderVisits();
-    showToast("Visit saved", "Demo only. The shop was not contacted.");
-  });
+  var bookForm = document.getElementById("arBookForm");
+  if (bookForm) {
+    bookForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(bookForm);
+      var serviceId = String(data.get("service") || "");
+      var option = serviceSelect
+        ? serviceSelect.querySelector('option[value="' + CSS.escape(serviceId) + '"]')
+        : null;
 
-  document.getElementById("arContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed to the shop.");
-  });
+      visits.push({
+        id: String(Date.now()),
+        service: option ? option.textContent : serviceId,
+        vehicle: String(data.get("vehicle") || "").trim(),
+        when: String(data.get("date") || ""),
+        name: String(data.get("name") || "").trim()
+      });
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".ar-reveal").forEach(function (el) {
-      observer.observe(el);
+      if (!writeVisits()) {
+        visits.pop();
+        showToast("Not stored", "Browser storage is unavailable. Nothing was sent.");
+        return;
+      }
+
+      bookForm.reset();
+      if (serviceSelect) serviceSelect.value = serviceId;
+      setEarliestDate();
+      renderVisits();
+      showToast("Visit saved", "Demo only. The shop was not contacted.");
     });
-  } else {
-    document.querySelectorAll(".ar-reveal").forEach(function (el) {
-      el.classList.add("is-in");
+  }
+
+  var contactForm = document.getElementById("arContactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      contactForm.reset();
+      showToast("Note saved", "Demo only. Nothing was emailed to the shop.");
     });
   }
 
