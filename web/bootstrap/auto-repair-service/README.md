@@ -1,17 +1,15 @@
-# Bayline Auto — Auto repair service (Bootstrap 5)
+# Everyday Auto — Auto repair service (Bootstrap 5)
 
-Clean, gradient-free service site on a light background. Brand color **#34A99D**.
+Local-service page on a light background. Brand color **#34A99D**. Hairline rules, a 4px radius, and a shadow on the filled buttons.
 
 ## Screenshot
 
 ![auto-repair-service full page preview](assets/images/bootstrap-auto-repair-service-full-page.png)
 
-
 ## Fonts
 
-- **Roboto** — headings
-- **Lato** — UI / labels
-- **Open Sans** — body
+- **Source Serif 4** — headings and the wordmark
+- **Source Sans 3** — interface and body
 
 ## Features
 
