@@ -11,7 +11,7 @@ export function AppLayout() {
       <aside className={styles.sidebar} aria-label="Primary">
         <div className={styles.brand}>
           <span className={styles.brandMark}>{env.appName}</span>
-          <span className={styles.brandTag}>Label datasets faster with assistive suggestions and QA.</span>
+          <span className={styles.brandTag}>{env.appTagline}</span>
         </div>
 
         <nav className={styles.nav}>
