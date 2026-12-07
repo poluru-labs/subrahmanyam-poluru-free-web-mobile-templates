@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { env, ROUTES } from '@/core'
+import { ROUTES } from '@/core'
 import { MessageInput } from '@/features/chat/components/MessageInput'
 import { MessageList } from '@/features/chat/components/MessageList'
 import { useChat } from '@/features/chat/hooks/useChat'
@@ -14,20 +14,18 @@ export function ChatPage() {
       <header className={styles.header}>
         <h1 className={styles.title}>Assist chat</h1>
         <p className={styles.subtitle}>
-          Model: {env.aiDefaultModel} · Streaming{' '}
-          {env.aiStreamingEnabled ? 'enabled' : 'disabled'}
+          Draft replies and triage tickets with an optional agent context.
         </p>
         {activeAgent ? (
           <p className={styles.agentBanner}>
-            Active agent: <strong>{activeAgent.name}</strong> (prompt v
+            Active agent: <strong>{activeAgent.name}</strong> (v
             {activeAgent.promptVersion}) ·{' '}
             <Link to={ROUTES.agents}>Change agent</Link>
           </p>
         ) : (
           <p className={styles.agentBanner}>
             No agent selected —{' '}
-            <Link to={ROUTES.agents}>pick a support agent</Link> for tailored mock
-            responses.
+            <Link to={ROUTES.agents}>choose a support agent</Link> to scope replies.
           </p>
         )}
       </header>
