@@ -122,11 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       doctorCards.forEach(card => {
         const specialty = card.getAttribute('data-specialty');
-        if (filterValue === 'all' || specialty === filterValue) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
+        card.hidden = !(filterValue === 'all' || specialty === filterValue);
       });
     });
   });
@@ -356,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const stepContent = document.getElementById(`wizardStep${i}`);
       const indicator = document.getElementById(`stepIndicator${i}`);
       if (stepContent) {
-        stepContent.style.display = (i === step) ? 'block' : 'none';
+        stepContent.hidden = i !== step;
       }
       if (indicator) {
         if (i < step) {
@@ -372,7 +368,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (btnPrev) {
-      btnPrev.style.display = (step === 1) ? 'none' : 'inline-flex';
+      btnPrev.hidden = step === 1;
     }
 
     if (btnNext) {
@@ -472,7 +468,7 @@ document.addEventListener('DOMContentLoaded', function () {
         checkInsuranceBtn.innerHTML = '<i class="bi bi-search me-1"></i> Verify Coverage';
 
         if (insuranceResult) {
-          insuranceResult.style.display = 'block';
+          insuranceResult.hidden = false;
           insuranceResult.className = 'alert alert-success mt-3 mb-0';
           insuranceResult.textContent = `${provider || 'This plan'} is in network for a video visit. Demo copay: $10. Member ${memberId}.`;
         }
@@ -499,16 +495,16 @@ document.addEventListener('DOMContentLoaded', function () {
       const matchesQuery = (!query || text.includes(query));
 
       if (matchesCat && matchesQuery) {
-        item.style.display = 'block';
+        item.hidden = false;
         matchCount++;
       } else {
-        item.style.display = 'none';
+        item.hidden = true;
       }
     });
 
     const noResults = document.getElementById('faqNoResults');
     if (noResults) {
-      noResults.style.display = (matchCount === 0) ? 'block' : 'none';
+      noResults.hidden = matchCount !== 0;
     }
   }
 
