@@ -1,7 +1,3 @@
-/**
- * Vespera — Travel tour agency
- * Destination search, package filters, itinerary tabs, booking form, newsletter
- */
 (function () {
   "use strict";
 
