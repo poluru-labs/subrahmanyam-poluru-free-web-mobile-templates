@@ -77,6 +77,20 @@
   opacity: 0.72;
 }
 
+.ftl-quote-initial {
+  width: 48px;
+  height: 48px;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ftl-primary);
+  color: #fff;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
 /* ===============================================
    1. BASE STYLES
    =============================================== */
