@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$69',
       feeInsurance: '$15 Copay',
       languages: 'English, Telugu, Hindi',
-      education: 'Harvard Medical School (MD), Stanford Cardiology Fellowship',
-      bio: 'Dr. Subrahmanyam Poluru is a renowned cardiologist and internal medicine specialist with over 18 years of clinical experience. He leads the PoluruCare clinical protocol board, specializing in remote cardiovascular monitoring, hypertension management, and preventative metabolic wellness.',
+      education: 'Internal medicine, then a cardiology fellowship',
+      bio: 'Dr. Subrahmanyam Poluru reads home blood-pressure logs, adjusts long-term meds, and sends the prescription to the pharmacy on file.',
       availableStatus: 'Online Now · Instant Visit',
       avatarIcon: 'bi-person-badge-fill',
       isOnline: true
@@ -40,8 +40,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$49',
       feeInsurance: '$10 Copay',
       languages: 'English, Spanish',
-      education: 'Johns Hopkins School of Medicine, Boston Children’s Residency',
-      bio: 'Dr. Subbu Poluru specializes in pediatric acute care, developmental screenings, childhood allergies, and virtual family medicine consultations. Known for his compassionate approach with kids and parents.',
+      education: 'Pediatrics residency, then clinic work',
+      bio: 'Dr. Subbu Poluru sees fevers, ear pain, rashes, and the “should we go in?” calls parents make at night.',
       availableStatus: 'Available Today at 2:00 PM',
       avatarIcon: 'bi-person-heart',
       isOnline: true
@@ -58,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$89',
       feeInsurance: '$20 Copay',
       languages: 'English',
-      education: 'Columbia University College of Physicians, NYU Psychiatry',
-      bio: 'Dr. Subra Poluru provides evidence-based tele-psychiatry, anxiety & depression therapy, ADHD management, and cognitive wellness plans in a confidential, supportive virtual setting.',
+      education: 'Psychiatry training, outpatient practice',
+      bio: 'Dr. Subra Poluru does follow-up psychiatry: mood, sleep, anxiety, and medication checks. Sessions run 45 minutes.',
       availableStatus: 'Online Now · Slot in 15m',
       avatarIcon: 'bi-heart-pulse-fill',
       isOnline: true
@@ -76,8 +76,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$59',
       feeInsurance: '$15 Copay',
       languages: 'English, Hindi',
-      education: 'Yale School of Medicine, UCSF Dermatology Department',
-      bio: 'Dr. Priya Subbu Poluru is an expert in teledermatology, offering photo triage and live video evaluations for acne, psoriasis, eczema, atypical mole checks, and personalized topical prescriptions.',
+      education: 'Dermatology, photo and video visits',
+      bio: 'Dr. Priya Subbu Poluru reviews photos of rashes, acne, and spots, then decides if a live video visit is needed.',
       availableStatus: 'Available Tomorrow 9:30 AM',
       avatarIcon: 'bi-stars',
       isOnline: false
@@ -94,8 +94,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$49',
       feeInsurance: '$10 Copay',
       languages: 'English, Telugu',
-      education: 'UCLA David Geffen School of Medicine, Mayo Clinic Fellow',
-      bio: 'Dr. Ananya Poluru provides comprehensive primary care, annual health check-ins, routine lab result consultations, preventative health screenings, and women’s reproductive wellness.',
+      education: 'Primary care and women’s health',
+      bio: 'Dr. Ananya Poluru handles refills, lab follow-ups, and routine primary-care questions that do not need an office visit.',
       availableStatus: 'Online Now · Instant Visit',
       avatarIcon: 'bi-hospital-fill',
       isOnline: true
@@ -112,8 +112,8 @@ document.addEventListener('DOMContentLoaded', function () {
       fee: '$49',
       feeInsurance: '$10 Copay',
       languages: 'English, Spanish',
-      education: 'Northwestern University Feinberg School, Emory Emergency Med',
-      bio: 'Dr. Arvind Subra leads rapid response virtual triage for acute flu, respiratory symptoms, urinary tract infections, sinus flare-ups, and urgent digital prescription renewals.',
+      education: 'Urgent care and respiratory visits',
+      bio: 'Dr. Arvind Subra takes the short queue: cough, sinus pain, urinary symptoms, and same-day refills.',
       availableStatus: 'Online Now · 5 min wait',
       avatarIcon: 'bi-activity',
       isOnline: true
@@ -589,6 +589,14 @@ document.addEventListener('DOMContentLoaded', function () {
       showToast(isCamOff ? 'Camera turned off' : 'Camera turned on', 'info');
     });
   }
+
+  document.getElementById('videoChatBtn')?.addEventListener('click', function () {
+    showToast('Note sent to the doctor on this visit.', 'info');
+  });
+
+  document.getElementById('portalForgotBtn')?.addEventListener('click', function () {
+    showToast('Reset link sent to the email on the account.', 'info');
+  });
 
   if (videoModalEl) {
     videoModalEl.addEventListener('show.bs.modal', function () {
