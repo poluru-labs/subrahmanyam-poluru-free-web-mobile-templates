@@ -1,21 +1,4 @@
-/* ===============================================
-   TABLE OF CONTENTS
-   ===============================================
-   1. Base Styles
-   2. Typography
-   3. Layout Components
-   4. Hero Section & Animations
-   5. Navigation
-   6. Sections
-   7. Footer
-   8. Buttons
-   9. Utility Classes
-  10. New Features (Stats, Team, FAQ, Newsletter, Toasts)
-   =============================================== */
 
-/* ===============================================
-   CSS CUSTOM PROPERTIES (ROOT VARIABLES)
-   =============================================== */
 :root {
   /* Primary Brand Colors */
   --ftl-primary: #00334e;
@@ -33,14 +16,13 @@
   --ftl-white: #fff;
   --ftl-black: #000;
 
-  /* Hero Bubble Colors */
-  --ftl-bubble-1: #ffb3ba; /* Pink */
-  --ftl-bubble-2: #bae1ff; /* Blue */
-  --ftl-bubble-3: #baffc9; /* Green */
-  --ftl-bubble-4: #ffffba; /* Yellow */
-  --ftl-bubble-5: #ffdfba; /* Orange */
-  --ftl-bubble-6: #bdb2ff; /* Purple */
-  --ftl-bubble-7: #ffd6e0; /* Light Pink */
+  --ftl-bubble-1: #ffb3ba;
+  --ftl-bubble-2: #bae1ff;
+  --ftl-bubble-3: #baffc9;
+  --ftl-bubble-4: #ffffba;
+  --ftl-bubble-5: #ffdfba;
+  --ftl-bubble-6: #bdb2ff;
+  --ftl-bubble-7: #ffd6e0;
 
   /* Shadow & Effect Colors */
   --ftl-shadow-light: rgba(0, 51, 78, 0.08);
@@ -77,6 +59,40 @@
   opacity: 0.72;
 }
 
+.ftl-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.ftl-hero-stage,
+.ftl-hero-slide {
+  position: relative;
+  min-height: 400px;
+}
+
+#heroCarousel {
+  position: relative;
+  z-index: 1;
+}
+
+.ftl-stack-icons {
+  font-size: 2.5rem;
+}
+
+.ftl-stack-icons .bi-bootstrap-fill { color: #7952b3; }
+.ftl-stack-icons .bi-filetype-html { color: #e34c26; }
+.ftl-stack-icons .bi-filetype-css { color: #264de4; }
+.ftl-stack-icons .bi-filetype-js { color: #f7df1e; }
+.ftl-stack-icons .bi-react { color: #61dafb; }
+
+.ftl-footer-logo {
+  font-size: 2rem;
+}
+
+.ftl-footer-rule {
+  border-color: var(--ftl-footer-border);
+}
+
 .ftl-quote-initial {
   width: 48px;
   height: 48px;
@@ -91,9 +107,6 @@
   flex: 0 0 auto;
 }
 
-/* ===============================================
-   1. BASE STYLES
-   =============================================== */
 html {
   scroll-behavior: smooth;
 }
@@ -107,9 +120,6 @@ body {
   overflow-x: clip;
 }
 
-/* ===============================================
-   2. TYPOGRAPHY
-   =============================================== */
 body,
 h1,
 h2,
@@ -137,16 +147,10 @@ h6,
   font-size: 2.5rem;
 }
 
-/* ===============================================
-   3. LAYOUT COMPONENTS
-   =============================================== */
 .ftl-section {
   padding: 3.75em 0;
 }
 
-/* ===============================================
-   4. HERO SECTION & ANIMATIONS
-   =============================================== */
 .ftl-hero-bubbles {
   bottom: 0;
   height: 100%;
@@ -244,9 +248,6 @@ h6,
   }
 }
 
-/* ===============================================
-   5. NAVIGATION
-   =============================================== */
 .ftl-sticky-header {
   background: var(--ftl-white) !important;
   box-shadow: 0 0.125em 0.5em var(--ftl-shadow-dark);
@@ -256,14 +257,8 @@ h6,
   z-index: 1030;
 }
 
-/* ===============================================
-   6. SECTIONS
-   =============================================== */
 /* Section styles can be added here as needed */
 
-/* ===============================================
-   7. FOOTER
-   =============================================== */
 .ftl-footer {
   background: linear-gradient(
     90deg,
@@ -309,9 +304,6 @@ h6,
   padding: 1rem 0 0;
 }
 
-/* ===============================================
-   8. BUTTONS
-   =============================================== */
 .ftl-gradient-btn {
   background: var(--ftl-secondary);
   border: none;
@@ -325,9 +317,6 @@ h6,
   color: var(--ftl-white);
 }
 
-/* ===============================================
-   9. UTILITY CLASSES
-   =============================================== */
 .ftl-bg-primary {
   background-color: var(--ftl-primary) !important;
 }
@@ -344,9 +333,6 @@ h6,
   color: var(--ftl-secondary) !important;
 }
 
-/* ===============================================
-   10. NEW FEATURES
-   =============================================== */
 .ftl-skip-link {
   background: var(--ftl-primary);
   color: var(--ftl-white);
