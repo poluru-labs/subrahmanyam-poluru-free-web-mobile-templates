@@ -157,10 +157,10 @@
   }
 
   bindDemoForm(document.getElementById("contactForm"), function () {
-    showToast("Message sent", "Thanks — we will get back to you shortly.");
+    showToast("Message received", "We reply on weekdays. This form does not send mail yet.");
   });
 
   bindDemoForm(document.getElementById("newsletterForm"), function () {
-    showToast("Subscribed", "You are on the list for monthly design tips.");
+    showToast("Noted", "This inbox is stored only in the demo. Nothing was emailed.");
   });
 })();
