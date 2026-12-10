@@ -1,14 +1,4 @@
-/**
- * PoluruCare — Modern Telehealth Clinic Platform
- * Author: Subrahmanyam Poluru
- * Website: https://polurus.com
- * Brand Color: #780C28
- */
-
 document.addEventListener('DOMContentLoaded', function () {
-  'use strict';
-
-  // --- Doctors Data ---
   const doctors = [
     {
       id: 'doc-subrahmanyam',
@@ -120,8 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   ];
 
-  // --- Doctor Specialty Filter ---
-  const filterButtons = document.querySelectorAll('.th-filter-btn');
+  const filterButtons = document.querySelectorAll('#doctors .th-filter-btn[data-filter]');
   const doctorCards = document.querySelectorAll('.th-doctor-card-item');
 
   filterButtons.forEach(button => {
@@ -134,8 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
       doctorCards.forEach(card => {
         const specialty = card.getAttribute('data-specialty');
         if (filterValue === 'all' || specialty === filterValue) {
-          card.style.display = 'block';
-          card.classList.add('animate__animated', 'animate__fadeIn');
+          card.style.display = '';
         } else {
           card.style.display = 'none';
         }
@@ -143,7 +131,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // --- Doctor Bio Modal ---
   const doctorModalEl = document.getElementById('doctorBioModal');
   let doctorModalInstance = null;
   if (doctorModalEl) {
@@ -179,7 +166,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // --- Preselect Doctor in Booking Wizard ---
   document.addEventListener('click', function (e) {
     const bookDoctorBtn = e.target.closest('.js-book-doctor-direct');
     if (bookDoctorBtn) {
@@ -191,13 +177,11 @@ document.addEventListener('DOMContentLoaded', function () {
         doctorModalInstance.hide();
       }
 
-      // Scroll to booking section
       const bookSection = document.getElementById('schedule');
       if (bookSection) {
         bookSection.scrollIntoView({ behavior: 'smooth' });
       }
 
-      // Pre-select doctor in select dropdown
       const selectDoc = document.getElementById('wizardDoctorSelect');
       if (selectDoc && doc) {
         selectDoc.value = doc.id;
@@ -206,7 +190,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // --- Interactive Symptom Triage Tool ---
   const symptomChips = document.querySelectorAll('.th-symptom-chip');
   const triageResultBox = document.getElementById('triageResultBox');
   const triageSpecialist = document.getElementById('triageSpecialist');
@@ -293,7 +276,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --- Appointment Booking Wizard Logic ---
   let currentStep = 1;
   const totalSteps = 3;
 
@@ -301,7 +283,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnPrev = document.getElementById('wizardPrevBtn');
   const wizardForm = document.getElementById('telehealthWizardForm');
 
-  // Time slot buttons
   const timeSlotBtns = document.querySelectorAll('.th-time-slot-btn');
   let selectedTimeSlot = '02:30 PM (Today)';
 
@@ -314,13 +295,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Wizard Select elements
   const wizardSpecialty = document.getElementById('wizardSpecialtySelect');
   const wizardDoctor = document.getElementById('wizardDoctorSelect');
   const wizardVisitType = document.getElementById('wizardVisitType');
   const wizardDateInput = document.getElementById('wizardDateInput');
 
-  // Set default date to today
   if (wizardDateInput) {
     const today = new Date().toISOString().split('T')[0];
     wizardDateInput.value = today;
@@ -416,7 +395,6 @@ document.addEventListener('DOMContentLoaded', function () {
         showStep(currentStep);
         updateWizardSummary();
       } else if (currentStep === 2) {
-        // Validation for step 2
         const pName = document.getElementById('patientFullName');
         const pEmail = document.getElementById('patientEmail');
         const pPhone = document.getElementById('patientPhone');
@@ -441,7 +419,6 @@ document.addEventListener('DOMContentLoaded', function () {
         showStep(currentStep);
         updateWizardSummary();
       } else if (currentStep === 3) {
-        // Complete booking
         const bookingRef = 'POLURU-' + Math.floor(100000 + Math.random() * 900000);
         const pName = document.getElementById('patientFullName')?.value || 'Subbu K.';
         const docId = wizardDoctor ? wizardDoctor.value : 'doc-subrahmanyam';
@@ -459,7 +436,6 @@ document.addEventListener('DOMContentLoaded', function () {
           confirmModal.show();
         }
 
-        // Reset wizard
         currentStep = 1;
         showStep(currentStep);
         if (wizardForm) wizardForm.reset();
@@ -476,7 +452,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --- Insurance Checker Simulator ---
   const checkInsuranceBtn = document.getElementById('checkInsuranceBtn');
   const insuranceResult = document.getElementById('insuranceCheckResult');
   if (checkInsuranceBtn) {
@@ -498,22 +473,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (insuranceResult) {
           insuranceResult.style.display = 'block';
-          insuranceResult.className = 'alert alert-success mt-3';
-          insuranceResult.innerHTML = `
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <i class="bi bi-check-circle-fill fs-5 text-success"></i>
-              <strong>In-Network Coverage Confirmed!</strong>
-            </div>
-            <p class="mb-1 text-muted small">
-              Your <strong>${provider || 'Plan'}</strong> plan qualifies for 100% covered virtual urgent care visits with a standard <strong>$10.00 copay</strong>. E-prescriptions sent with $0 copay tier.
-            </p>
-          `;
+          insuranceResult.className = 'alert alert-success mt-3 mb-0';
+          insuranceResult.textContent = `${provider || 'This plan'} is in network for a video visit. Demo copay: $10. Member ${memberId}.`;
         }
       }, 900);
     });
   }
 
-  // --- FAQs Live Search & Category Filter ---
   const faqSearchInput = document.getElementById('faqSearchInput');
   const faqCategoryBtns = document.querySelectorAll('.th-faq-cat-btn');
   const faqAccordionItems = document.querySelectorAll('.th-faq-item');
@@ -558,7 +524,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // --- Video Room Simulator Modal Interactivity ---
   const videoModalEl = document.getElementById('videoRoomModal');
   const muteMicBtn = document.getElementById('videoMuteMicBtn');
   const muteCamBtn = document.getElementById('videoMuteCamBtn');
@@ -606,7 +571,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --- Patient Portal Mock Login Form ---
   const portalLoginForm = document.getElementById('portalLoginForm');
   if (portalLoginForm) {
     portalLoginForm.addEventListener('submit', function (e) {
@@ -632,7 +596,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --- Navbar Scroll Shadow ---
   const navbar = document.getElementById('mainNavbar');
   window.addEventListener('scroll', function () {
     if (window.scrollY > 20) {
@@ -642,7 +605,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // --- Toast Notification Helper ---
   function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
     if (!container) {
@@ -659,15 +621,18 @@ document.addEventListener('DOMContentLoaded', function () {
     toastEl.setAttribute('aria-live', 'assertive');
     toastEl.setAttribute('aria-atomic', 'true');
 
-    toastEl.innerHTML = `
-      <div class="d-flex">
-        <div class="toast-body d-flex align-items-center gap-2">
-          <i class="bi ${type === 'success' ? 'bi-check-circle-fill text-success' : 'bi-info-circle-fill text-warning'}"></i>
-          <span>${message}</span>
-        </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-      </div>
-    `;
+    const row = document.createElement('div');
+    row.className = 'd-flex';
+    const body = document.createElement('div');
+    body.className = 'toast-body';
+    body.textContent = message;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'btn-close btn-close-white me-2 m-auto';
+    close.setAttribute('data-bs-dismiss', 'toast');
+    close.setAttribute('aria-label', 'Close');
+    row.append(body, close);
+    toastEl.append(row);
 
     container.appendChild(toastEl);
     const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
@@ -678,6 +643,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Initial Summary Setup
   updateWizardSummary();
 });
