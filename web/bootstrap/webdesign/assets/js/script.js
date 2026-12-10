@@ -1,13 +1,4 @@
 (function () {
-  "use strict";
-
-  if (typeof AOS !== "undefined") {
-    AOS.init({
-      duration: 900,
-      once: true,
-    });
-  }
-
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
