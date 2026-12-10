@@ -32,6 +32,37 @@ html {
   scroll-behavior: smooth;
 }
 
+.wpw-skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  background: var(--wpw-ink);
+  color: #fff;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wpw-skip:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+.wpw-form-note {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--wpw-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--wpw-font-body);
