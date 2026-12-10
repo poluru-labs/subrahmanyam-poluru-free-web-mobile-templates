@@ -20,6 +20,7 @@
   <link href="assets/css/style.css" rel="stylesheet" />
 </head>
 <body>
+  <a class="wpw-skip" href="#top">Skip to content</a>
 
   <header class="wpw-header fixed-top">
     <nav class="navbar navbar-expand-lg wpw-navbar" aria-label="Primary">
@@ -424,22 +425,23 @@
               <p class="wpw-cta-lead mb-0">Send the date and the city. A lead planner replies within two business days with which package fits.</p>
             </div>
             <div class="col-lg-6">
-              <form class="wpw-form" action="#" method="get" novalidate>
+              <form class="wpw-form" novalidate>
                 <div class="row g-3">
                   <div class="col-sm-6">
                     <label class="form-label" for="wpwNames">Your names</label>
-                    <input class="form-control wpw-input" type="text" id="wpwNames" name="names" placeholder="Alex &amp; Sam" autocomplete="name" />
+                    <input class="form-control wpw-input" type="text" id="wpwNames" name="names" placeholder="Alex and Sam" autocomplete="name" required />
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="wpwDate">Wedding date</label>
-                    <input class="form-control wpw-input" type="text" id="wpwDate" name="date" placeholder="Month / year" />
+                    <input class="form-control wpw-input" type="text" id="wpwDate" name="date" placeholder="Month and year" required />
                   </div>
                   <div class="col-12">
                     <label class="form-label" for="wpwEmail">Email</label>
-                    <input class="form-control wpw-input" type="email" id="wpwEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                    <input class="form-control wpw-input" type="email" id="wpwEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
                   </div>
                   <div class="col-12">
                     <button class="btn wpw-btn wpw-btn-primary w-100" type="submit">Request consult</button>
+                    <p class="wpw-form-note" id="wpwFormNote" role="status"></p>
                   </div>
                 </div>
               </form>
