@@ -30,8 +30,6 @@
   function updateNavbar() {
     navbar?.classList.toggle("vs-navbar-scrolled", window.scrollY > 24);
   }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
 
   const navCollapseEl = document.getElementById("vsNav");
   const navCollapse = navCollapseEl
@@ -70,15 +68,18 @@
       link.classList.toggle("active", href === `#${current}`);
     });
   }
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
   const backTop = document.getElementById("vsBackTop");
   function updateBackTop() {
     backTop?.classList.toggle("is-visible", window.scrollY > 500);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+
+  function onScroll() {
+    updateNavbar();
+    setActiveNav();
+    updateBackTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
@@ -345,7 +346,7 @@
     form.classList.remove("was-validated");
     const guestsEl = document.getElementById("vsBookTravelers");
     if (guestsEl) guestsEl.value = "2";
-    showToast("Seat requested", "Demo confirmation — connect this form to your booking desk.");
+    showToast("Seat requested", "Saved in this browser only. Wire the form to the desk before you publish.");
   });
 
   document.getElementById("vsNewsForm")?.addEventListener("submit", (event) => {
@@ -356,7 +357,7 @@
       return;
     }
     email.value = "";
-    showToast("You’re on the list", "Departure notes will land in this inbox (demo).");
+    showToast("Noted", "This address stays in the form. Nothing was emailed.");
   });
 
   const weekday = new Date().getDay();
