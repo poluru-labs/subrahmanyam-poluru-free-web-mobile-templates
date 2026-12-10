@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Vespera — Travel tour agency
-   Prefix: vs-*
-   Primary: #612D53
-   ========================================================================== */
+/* Vespera tours. Prefix vs-*. Primary #612D53. */
 
 :root {
   --vs-font: "Manrope", system-ui, sans-serif;
@@ -71,7 +67,6 @@ a:hover {
   color: #fff;
 }
 
-/* Navbar ------------------------------------------------------------------ */
 
 .vs-navbar {
   background: rgba(247, 242, 244, 0.94);
@@ -138,7 +133,6 @@ a:hover {
   background: var(--vs-primary-soft);
 }
 
-/* Buttons ----------------------------------------------------------------- */
 
 .vs-btn-primary {
   --bs-btn-bg: var(--vs-primary);
@@ -176,7 +170,6 @@ a:hover {
   border-radius: 10px;
 }
 
-/* Hero -------------------------------------------------------------------- */
 
 .vs-hero {
   padding: 3.75rem 0 2.5rem;
@@ -324,7 +317,6 @@ a:hover {
   border-radius: 8px;
 }
 
-/* Sections ---------------------------------------------------------------- */
 
 .vs-section {
   padding: 4.5rem 0;
@@ -436,7 +428,6 @@ a:hover {
   margin-bottom: 0.45rem;
 }
 
-/* Destinations ------------------------------------------------------------ */
 
 .vs-place {
   width: 100%;
@@ -484,7 +475,6 @@ a:hover {
 .vs-place-iceland { background: linear-gradient(160deg, #6a8aa0 0%, #3a5568 55%, #1a2830 100%); }
 .vs-place-kerala { background: linear-gradient(160deg, #4a8a72 0%, #2e5548 55%, #1a2e28 100%); }
 
-/* Packages ---------------------------------------------------------------- */
 
 .vs-filter-chips {
   display: flex;
@@ -738,7 +728,6 @@ a:hover {
   font-weight: 600;
 }
 
-/* Itineraries ------------------------------------------------------------- */
 
 .vs-itinerary {
   display: none;
@@ -812,7 +801,6 @@ a:hover {
   font-size: 0.92rem;
 }
 
-/* Book -------------------------------------------------------------------- */
 
 .vs-book-panel {
   background: var(--vs-night);
@@ -893,6 +881,7 @@ a:hover {
 }
 
 .vs-map {
+  font-style: normal;
   min-height: 22rem;
   border-radius: var(--vs-radius);
   border: 1px solid var(--vs-border);
@@ -941,7 +930,6 @@ a:hover {
   color: var(--vs-primary-deep);
 }
 
-/* Footer ------------------------------------------------------------------ */
 
 .vs-footer {
   background: var(--vs-night);
