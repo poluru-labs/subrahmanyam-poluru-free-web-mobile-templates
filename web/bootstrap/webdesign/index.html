@@ -37,8 +37,8 @@
 
     <div class="ftl-main-content">
     <main id="main">
-    <section class="ftl-section text-white p-0 bg-light" style="position:relative;overflow:hidden;">
-        <div style="position:relative;min-height:400px;">
+    <section class="ftl-section ftl-hero text-white p-0 bg-light">
+        <div class="ftl-hero-stage">
             <div class="ftl-hero-bubbles">
                 <span class="bubble1"></span>
                 <span class="bubble2"></span>
@@ -48,7 +48,7 @@
                 <span class="bubble6"></span>
                 <span class="bubble7"></span>
             </div>
-            <div id="heroCarousel" class="carousel slide carousel-fade position-relative" data-bs-ride="carousel" style="z-index:1;">
+            <div id="heroCarousel" class="carousel slide carousel-fade position-relative" data-bs-ride="carousel">
             <div class="carousel-indicators">
                 <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
                 <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -56,13 +56,13 @@
             </div>
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <div class="container py-5 text-center d-flex flex-column align-items-center justify-content-center min-vh-50" style="min-height:400px;">
-                        <div class="mb-3">
-                            <i class="bi bi-bootstrap-fill" style="font-size:2.5rem;color:#7952b3;"></i>
-                            <i class="bi bi-filetype-html" style="font-size:2.5rem;color:#e34c26;"></i>
-                            <i class="bi bi-filetype-css" style="font-size:2.5rem;color:#264de4;"></i>
-                            <i class="bi bi-filetype-js" style="font-size:2.5rem;color:#f7df1e;"></i>
-                            <i class="bi bi-react" style="font-size:2.5rem;color:#61dafb;"></i>
+                    <div class="container ftl-hero-slide py-5 text-center d-flex flex-column align-items-center justify-content-center">
+                        <div class="ftl-stack-icons mb-3">
+                            <i class="bi bi-bootstrap-fill"></i>
+                            <i class="bi bi-filetype-html"></i>
+                            <i class="bi bi-filetype-css"></i>
+                            <i class="bi bi-filetype-js"></i>
+                            <i class="bi bi-react"></i>
                         </div>
                         <h1 class="display-4 fw-bold mb-3 ftl-text-primary">Sites for shops that still answer the phone</h1>
                         <p class="lead mb-4 ftl-text-secondary">Web Mart designs and builds the page, then hands you the files.</p>
@@ -70,14 +70,14 @@
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <div class="container py-5 text-center d-flex flex-column align-items-center justify-content-center min-vh-50" style="min-height:400px;">
+                    <div class="container ftl-hero-slide py-5 text-center d-flex flex-column align-items-center justify-content-center">
                         <h1 class="display-4 fw-bold mb-3 ftl-text-primary">A page that lists the work, not a slogan</h1>
                         <p class="lead mb-4 ftl-text-secondary">Portfolio pieces are named jobs: a bakery, a clinic, a bookshop.</p>
                         <a href="#portfolio" class="btn ftl-gradient-btn btn-lg mt-2">View Portfolio <i class="bi bi-images"></i></a>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <div class="container py-5 text-center d-flex flex-column align-items-center justify-content-center min-vh-50" style="min-height:400px;">
+                    <div class="container ftl-hero-slide py-5 text-center d-flex flex-column align-items-center justify-content-center">
                         <h1 class="display-4 fw-bold mb-3 ftl-text-primary">Three prices. No “custom quote” maze.</h1>
                         <p class="lead mb-4 ftl-text-secondary">One page, five pages, or a shop. The number is on the card.</p>
                         <a href="#pricing" class="btn ftl-gradient-btn btn-lg mt-2">See Pricing <i class="bi bi-currency-dollar"></i></a>
@@ -107,7 +107,7 @@
                 <div class="col-md-3 text-center">
                     <div class="p-4 h-100 border rounded shadow-sm bg-white">
                         <div class="mb-3">
-                            <i class="bi bi-chat-dots ftl-icon" style="font-size:2.5rem;"></i>
+                            <i class="bi bi-chat-dots ftl-icon"></i>
                         </div>
                         <h5 class="fw-bold">1. Discovery</h5>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur.</p>
@@ -116,7 +116,7 @@
                 <div class="col-md-3 text-center">
                     <div class="p-4 h-100 border rounded shadow-sm bg-white">
                         <div class="mb-3">
-                            <i class="bi bi-palette ftl-icon" style="font-size:2.5rem;"></i>
+                            <i class="bi bi-palette ftl-icon"></i>
                         </div>
                         <h5 class="fw-bold">2. Design</h5>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur.</p>
@@ -125,7 +125,7 @@
                 <div class="col-md-3 text-center">
                     <div class="p-4 h-100 border rounded shadow-sm bg-white">
                         <div class="mb-3">
-                            <i class="bi bi-code-slash ftl-icon" style="font-size:2.5rem;"></i>
+                            <i class="bi bi-code-slash ftl-icon"></i>
                         </div>
                         <h5 class="fw-bold">3. Development</h5>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur.</p>
@@ -134,7 +134,7 @@
                 <div class="col-md-3 text-center">
                     <div class="p-4 h-100 border rounded shadow-sm bg-white">
                         <div class="mb-3">
-                            <i class="bi bi-rocket-takeoff ftl-icon" style="font-size:2.5rem;"></i>
+                            <i class="bi bi-rocket-takeoff ftl-icon"></i>
                         </div>
                         <h5 class="fw-bold">4. Launch & Support</h5>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur.</p>
@@ -585,7 +585,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="fw-bold ftl-logo" style="font-size:2rem;">Web <span class="ftl-text-secondary">MART</span></h5>
+                    <h5 class="fw-bold ftl-logo ftl-footer-logo">Web <span class="ftl-text-secondary">MART</span></h5>
                     <p>Modern, responsive, and effective websites to grow your business.</p>
                     <div class="ftl-social">
                         <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
@@ -614,7 +614,7 @@
                     </ul>
                 </div>
             </div>
-            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <hr class="my-4 ftl-footer-rule">
             <div class="footer-bottom text-center">
                 <div class="mb-2">
                     <small>&copy; <span id="year">2026</span> Web Mart. All rights reserved.</small>
