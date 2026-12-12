@@ -1,7 +1,3 @@
-/**
- * Laurel — Restaurant reservation
- * Menu/event filters, guest stepper, booking form, newsletter, toasts
- */
 (function () {
   "use strict";
 
@@ -26,8 +22,6 @@
   function updateNavbar() {
     navbar?.classList.toggle("lr-navbar-scrolled", window.scrollY > 24);
   }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
 
   const navCollapseEl = document.getElementById("lrNav");
   const navCollapse = navCollapseEl
@@ -66,15 +60,17 @@
       link.classList.toggle("active", href === `#${current}`);
     });
   }
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
   const backTop = document.getElementById("lrBackTop");
   function updateBackTop() {
     backTop?.classList.toggle("is-visible", window.scrollY > 500);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+  function onScroll() {
+    updateNavbar();
+    setActiveNav();
+    updateBackTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
