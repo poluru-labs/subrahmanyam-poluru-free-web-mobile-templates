@@ -1,31 +1,20 @@
-# HireHarbor — Recruitment platform (Bootstrap)
+# HireHarbor
 
-Single-page recruitment product site for **Harbor Companies**. Brand color **#30497D**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
+A sample job list. Save and apply stay in the browser.
 
 ## Screenshot
 
 ![recruitment-platform full page preview](assets/images/bootstrap-recruitment-platform-full-page.png)
 
+## What the script does
 
-## Features
+- Department chips and the search box hide roles that do not match. The count is the number still visible.
+- Save stores job ids in `hireharbor:saved-jobs`. Apply names the role and does not send a résumé.
+- The hero search copies the query into the list and scrolls there. Reduced motion skips the smooth scroll.
+- The employer form and the contact form reset after a note. They do not notify anyone.
 
-- Sticky navigation with mobile menu
-- **Job listings** with department filters, search, save (localStorage), apply toasts
-- Employer signup, pricing, FAQ, contact (demo toasts)
-- Author footer with [polurus.com](https://polurus.com)
-
-## Preview locally
-
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080/web/bootstrap/recruitment-platform/`
+Brand color is `#30497D`. Custom classes use the `rp-` prefix.
 
 ## Author
 
-**Subrahmanyam Poluru** — [polurus.com](https://polurus.com) · mail.polurus@gmail.com
-
-Free for personal and commercial use.
+Subrahmanyam Poluru — https://polurus.com
