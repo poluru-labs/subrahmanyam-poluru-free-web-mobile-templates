@@ -1,5 +1,3 @@
-// FTL Chat Messages - JavaScript Functionality
-
 const FTL_AVATARS = {
     elon: 'assets/images/avatar-elon.jpg',
     tim: 'assets/images/avatar-tim.jpg',
@@ -60,16 +58,9 @@ class FTLChatApp {
     }
 
     bindEvents() {
-        // Navigation events
         this.bindNavigationEvents();
-        
-        // Member selection events
         this.bindMemberSelectionEvents();
-        
-        // Message input events
         this.bindMessageInputEvents();
-        
-        // Chat actions events
         this.bindChatActionsEvents();
     }
 
@@ -84,17 +75,11 @@ class FTLChatApp {
     }
 
     handleNavigation(clickedLink) {
-        // Remove active class from all nav links
         document.querySelectorAll('.ftl-nav-link[data-section]').forEach(link => {
             link.classList.remove('active');
         });
-        
-        // Add active class to clicked link
         clickedLink.classList.add('active');
-        
-        // Here you can add logic to switch between different sections
-        const section = clickedLink.dataset.section;
-        console.log(`Switched to section: ${section}`);
+        this.note(clickedLink.title + ' stays on this page. Only the message list switches.');
     }
 
     bindMemberSelectionEvents() {
@@ -107,27 +92,14 @@ class FTLChatApp {
     }
 
     selectChat(chatId, memberElement) {
-        // Remove active class from all member items
         document.querySelectorAll('.ftl-member-item').forEach(item => {
             item.classList.remove('active');
         });
-        
-        // Add active class to selected member
         memberElement.classList.add('active');
-        
-        // Remove unread badge
         const unreadBadge = memberElement.querySelector('.ftl-unread-badge');
-        if (unreadBadge) {
-            unreadBadge.remove();
-        }
-        
-        // Update current chat
+        if (unreadBadge) unreadBadge.remove();
         this.currentChat = chatId;
-        
-        // Load chat data
         this.loadChatData(chatId);
-        
-        console.log(`Switched to chat: ${chatId}`);
     }
 
     loadChatData(chatId) {
@@ -150,51 +122,46 @@ class FTLChatApp {
 
     loadMessages(messages) {
         const messagesContainer = document.querySelector('.ftl-chat-messages');
-        
-        // Clear existing messages except typing indicator
         const typingIndicator = messagesContainer.querySelector('.ftl-typing-indicator');
-        messagesContainer.innerHTML = '';
-        
-        // Add messages
+        messagesContainer.replaceChildren();
         messages.forEach(message => {
-            const messageElement = this.createMessageElement(message);
-            messagesContainer.appendChild(messageElement);
+            messagesContainer.appendChild(this.createMessageElement(message));
         });
-        
-        // Re-add typing indicator
-        if (typingIndicator) {
-            messagesContainer.appendChild(typingIndicator);
-        }
-        
-        // Scroll to bottom
+        if (typingIndicator) messagesContainer.appendChild(typingIndicator);
         this.scrollToBottom();
     }
 
     createMessageElement(message) {
         const messageDiv = document.createElement('div');
-        messageDiv.className = `ftl-message ftl-message-${message.type}`;
-        
-        let messageHTML = '';
-        
+        messageDiv.className = 'ftl-message ftl-message-' + message.type;
+
         if (message.type === 'received') {
-            messageHTML = `
-                <div class="ftl-message-avatar">
-                    <img src="${message.avatar}" alt="${message.sender}" class="ftl-avatar">
-                </div>
-            `;
+            const avatarWrap = document.createElement('div');
+            avatarWrap.className = 'ftl-message-avatar';
+            const img = document.createElement('img');
+            img.className = 'ftl-avatar';
+            img.alt = '';
+            img.src = message.avatar || '';
+            avatarWrap.appendChild(img);
+            messageDiv.appendChild(avatarWrap);
         }
-        
-        messageHTML += `
-            <div class="ftl-message-content">
-                <div class="ftl-message-bubble">
-                    ${message.text}
-                </div>
-                <div class="ftl-message-time">${message.time}</div>
-            </div>
-        `;
-        
-        messageDiv.innerHTML = messageHTML;
+
+        const content = document.createElement('div');
+        content.className = 'ftl-message-content';
+        const bubble = document.createElement('div');
+        bubble.className = 'ftl-message-bubble';
+        bubble.textContent = message.text;
+        const time = document.createElement('div');
+        time.className = 'ftl-message-time';
+        time.textContent = message.time;
+        content.append(bubble, time);
+        messageDiv.appendChild(content);
         return messageDiv;
+    }
+
+    note(text) {
+        const el = document.getElementById('ftlNote');
+        if (el) el.textContent = text;
     }
 
     bindMessageInputEvents() {
@@ -226,24 +193,18 @@ class FTLChatApp {
         const messageText = messageInput.value.trim();
         
         if (messageText === '') return;
-        
-        // Create and add message
-        const message = {
+
+        this.addMessage({
             type: 'sent',
             text: messageText,
             time: this.getCurrentTime(),
             sender: 'You'
-        };
-        
-        this.addMessage(message);
-        
-        // Clear input
+        });
         messageInput.value = '';
-        
-        // Simulate response after a delay
+        this.note('Saved in this tab. Nothing was sent to a server.');
         setTimeout(() => {
             this.simulateResponse();
-        }, 1000 + Math.random() * 2000);
+        }, 900);
     }
 
     addMessage(message) {
@@ -263,14 +224,11 @@ class FTLChatApp {
 
     simulateResponse() {
         const responses = [
-            "Lorem ipsum dolor sit amet.",
-            "Consectetur adipiscing elit.",
-            "Sed do eiusmod tempor incididunt.",
-            "Ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam.",
-            "Quis nostrud exercitation ullamco.",
-            "Duis aute irure dolor in reprehenderit.",
-            "Excepteur sint occaecat cupidatat."
+            'Got it. I’ll check when I’m back at the desk.',
+            'Noted. I’ll reply after the delivery.',
+            'Can you put that on the whiteboard?',
+            'I’m on the floor. Give me ten minutes.',
+            'Thanks. I’ll close that out today.'
         ];
         
         const randomResponse = responses[Math.floor(Math.random() * responses.length)];
@@ -288,26 +246,15 @@ class FTLChatApp {
     }
 
     handleTyping() {
-        // Clear existing timer
-        if (this.typingTimer) {
-            clearTimeout(this.typingTimer);
-        }
-        
-        // Show typing indicator (in a real app, this would notify other users)
-        this.typingTimer = setTimeout(() => {
-            // Hide typing indicator after user stops typing
-        }, 2000);
+        if (this.typingTimer) clearTimeout(this.typingTimer);
+        this.typingTimer = setTimeout(() => {}, 2000);
     }
 
     showTypingIndicator() {
-        // The typing indicator is already in the HTML
-        // In a real app, this would be controlled by WebSocket events
         setTimeout(() => {
             const typingIndicator = document.querySelector('.ftl-typing-indicator');
-            if (typingIndicator) {
-                typingIndicator.style.display = 'none';
-            }
-        }, 5000);
+            if (typingIndicator) typingIndicator.hidden = true;
+        }, 2400);
     }
 
     bindChatActionsEvents() {
@@ -349,46 +296,32 @@ class FTLChatApp {
     }
 
     handleVoiceCall() {
-        console.log('Starting voice call...');
-        alert('Voice call feature would be implemented here');
+        this.note('Calls are not wired on this page.');
     }
 
     handleVideoCall() {
-        console.log('Starting video call...');
-        alert('Video call feature would be implemented here');
+        this.note('Video is not wired on this page.');
     }
 
     showMoreOptions() {
-        console.log('Showing more options...');
-        alert('More options menu would be implemented here');
+        this.note('This menu is only the three icons you already see.');
     }
 
     handleFileAttach() {
-        console.log('Opening file picker...');
-        
-        // Create file input
         const fileInput = document.createElement('input');
         fileInput.type = 'file';
-        fileInput.accept = 'image/*,document/*';
-        fileInput.style.display = 'none';
-        
+        fileInput.hidden = true;
         fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
-            if (file) {
-                console.log('File selected:', file.name);
-                alert(`File "${file.name}" would be uploaded and sent`);
-            }
+            if (file) this.note(file.name + ' was not uploaded. This page does not send files.');
         });
-        
         document.body.appendChild(fileInput);
         fileInput.click();
-        document.body.removeChild(fileInput);
+        fileInput.remove();
     }
 
     showEmojiPicker() {
-        console.log('Showing emoji picker...');
-        
-        const emojis = ['😀', '😊', '👍', '❤️', '😂', '🎉', '👋', '🔥'];
+        const emojis = ['😀', '👍', '👋'];
         const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
         
         const messageInput = document.querySelector('.ftl-message-input');
@@ -419,139 +352,36 @@ class FTLChatApp {
         const elonAvatar = ftlAvatar('elon');
         this.chatData = {
             elon: {
-                name: 'Elon Musk',
+                name: 'Maya Poluru',
                 avatar: elonAvatar,
                 status: 'Active now',
                 messages: [
-                    {
-                        type: 'received',
-                        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-                        time: '2:30 PM',
-                        sender: 'Elon Musk',
-                        avatar: elonAvatar,
-                    },
-                    {
-                        type: 'sent',
-                        text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-                        time: '2:32 PM',
-                        sender: 'You',
-                    },
-                    {
-                        type: 'received',
-                        text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
-                        time: '2:35 PM',
-                        sender: 'Elon Musk',
-                        avatar: elonAvatar,
-                    },
-                    {
-                        type: 'sent',
-                        text: "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.",
-                        time: '2:36 PM',
-                        sender: 'You',
-                    },
-                    {
-                        type: 'received',
-                        text: "Accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
-                        time: '2:37 PM',
-                        sender: 'Elon Musk',
-                        avatar: elonAvatar,
-                    },
+                    { type: 'received', text: 'Dock door on bay 3 will not latch. I reset the sensor twice.', time: '2:30 PM', sender: 'Maya Poluru', avatar: elonAvatar },
+                    { type: 'sent', text: 'I’ll walk over after this call. Leave it in manual until then.', time: '2:32 PM', sender: 'You' },
+                    { type: 'received', text: 'The afternoon delivery is waiting outside. Driver says he has ten minutes.', time: '2:35 PM', sender: 'Maya Poluru', avatar: elonAvatar },
+                    { type: 'sent', text: 'Tell him bay 2 is open. I’ll sign the slip when I get there.', time: '2:36 PM', sender: 'You' },
+                    { type: 'received', text: 'Copy. I’ll stay by the door.', time: '2:37 PM', sender: 'Maya Poluru', avatar: elonAvatar },
                 ],
             },
-            tim: {
-                name: 'Tim Cook',
-                avatar: ftlAvatar('tim'),
-                status: 'Active 5 minutes ago',
-                messages: [
-                    {
-                        type: 'received',
-                        text: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.",
-                        time: '1:15 PM',
-                        sender: 'Tim Cook',
-                        avatar: ftlAvatar('tim'),
-                    },
-                    {
-                        type: 'sent',
-                        text: "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit voluptate velit esse.",
-                        time: '1:18 PM',
-                        sender: 'You',
-                    },
-                ],
-            },
-            satya: ftlSampleThread(
-                'Satya Nadella',
-                'satya',
-                'Cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.',
-            ),
-            sundar: ftlSampleThread(
-                'Sundar Pichai',
-                'sundar',
-                'Aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.',
-            ),
-            jensen: ftlSampleThread(
-                'Jensen Huang',
-                'jensen',
-                'Quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.',
-            ),
-            andy: ftlSampleThread(
-                'Andy Jassy',
-                'andy',
-                'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.',
-            ),
-            mark: ftlSampleThread(
-                'Mark Zuckerberg',
-                'mark',
-                'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit.',
-            ),
-            jamie: ftlSampleThread(
-                'Jamie Dimon',
-                'jamie',
-                'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis.',
-            ),
-            warren: ftlSampleThread(
-                'Warren Buffett',
-                'warren',
-                'Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus.',
-            ),
-            reed: ftlSampleThread(
-                'Reed Hastings',
-                'reed',
-                'Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus.',
-            ),
-            mary: ftlSampleThread(
-                'Mary Barra',
-                'mary',
-                'Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit.',
-            ),
-            bernard: ftlSampleThread(
-                'Bernard Arnault',
-                'bernard',
-                'Quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est.',
-            ),
-            susan: ftlSampleThread(
-                'Susan Wojcicki',
-                'susan',
-                'Omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis.',
-            ),
+            tim: ftlSampleThread('Kavya Rao', 'tim', 'Vendor call moved to 2:30.'),
+            satya: ftlSampleThread('Arjun Shah', 'satya', 'Invoice 441 is still open.'),
+            sundar: ftlSampleThread('Anika Bose', 'sundar', 'Keys are in the lockbox.'),
+            jensen: ftlSampleThread('Nia Shah', 'jensen', 'Can you cover the front desk?'),
+            andy: ftlSampleThread('Leo Park', 'andy', 'Trailer is at the gate.'),
+            mark: ftlSampleThread('Priya Menon', 'mark', 'Sent the floor plan.'),
+            jamie: ftlSampleThread('Dev Iyer', 'jamie', 'Payroll file is in the folder.'),
+            warren: ftlSampleThread('Rina Cole', 'warren', 'Coffee order is on the counter.'),
+            reed: ftlSampleThread('Omar Aziz', 'reed', 'I’ll be late from the site.'),
+            mary: ftlSampleThread('Helena Cho', 'mary', 'Shift swap is confirmed.'),
+            bernard: ftlSampleThread('Sam Ortiz', 'bernard', 'Photos from the walkthrough.'),
+            susan: ftlSampleThread('Jules Nguyen', 'susan', 'Leave the lights on in bay 1.'),
             team: {
-                name: 'Fortune 500 CEOs',
+                name: 'Facilities desk',
                 avatar: ftlAvatar('team'),
-                status: '15 members online',
+                status: '4 people in the room',
                 messages: [
-                    {
-                        type: 'received',
-                        text: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.",
-                        time: '3 days ago',
-                        sender: 'Marc Benioff',
-                        avatar: ftlAvatar('satya'),
-                    },
-                    {
-                        type: 'received',
-                        text: "Incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam.",
-                        time: '3 days ago',
-                        sender: 'Elon Musk',
-                        avatar: elonAvatar,
-                    },
+                    { type: 'received', text: 'Who has the spare gate fob?', time: '3 days ago', sender: 'Arjun Shah', avatar: ftlAvatar('satya') },
+                    { type: 'received', text: 'It is on the hook by the time clock.', time: '3 days ago', sender: 'Maya Poluru', avatar: elonAvatar },
                 ],
             },
         };
@@ -562,12 +392,10 @@ class FTLChatApp {
     }
 }
 
-// Initialize the app when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     new FTLChatApp();
 });
 
-// Responsive menu toggle (for mobile)
 function toggleMobileMenu() {
     const membersSidebar = document.querySelector('.ftl-sidebar-members');
     if (membersSidebar) {
@@ -575,7 +403,6 @@ function toggleMobileMenu() {
     }
 }
 
-// Add mobile menu toggle functionality if needed
 if (window.innerWidth <= 768) {
     const chatHeader = document.querySelector('.ftl-chat-header');
     if (chatHeader) {
@@ -591,7 +418,6 @@ if (window.innerWidth <= 768) {
     }
 }
 
-// Handle window resize
 window.addEventListener('resize', () => {
     if (window.innerWidth > 768) {
         const membersSidebar = document.querySelector('.ftl-sidebar-members');
