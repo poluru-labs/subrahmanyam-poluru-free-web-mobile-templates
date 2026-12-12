@@ -1,7 +1,3 @@
-/**
- * Clearlane — Startup KPI Board
- * Counters, period KPI swap, runway calc, asks checklist, export/share, UX chrome
- */
 (function () {
   "use strict";
 
@@ -64,16 +60,17 @@
     });
   }
 
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
   const backTop = document.getElementById("skbBackTop");
   function syncBackTop() {
     if (!backTop) return;
     backTop.classList.toggle("is-visible", window.scrollY > 480);
   }
-  window.addEventListener("scroll", syncBackTop, { passive: true });
-  syncBackTop();
+  function onScroll() {
+    setActiveNav();
+    syncBackTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
@@ -185,7 +182,6 @@
     progressBars.forEach((bar) => fillProgress(bar));
   }
 
-  /* Period + monthly/quarterly KPI swap */
   const periodLabel = document.getElementById("skbPeriodLabel");
   const periodChips = document.querySelectorAll(".skb-period-chips .skb-chip");
   const viewChips = document.querySelectorAll(".skb-toggle .skb-chip");
@@ -242,7 +238,6 @@
     });
   });
 
-  /* Segment filter */
   const segmentSearch = document.getElementById("skbSegmentSearch");
   const segmentTable = document.getElementById("skbSegmentTable");
   const segmentEmpty = document.getElementById("skbSegmentEmpty");
@@ -261,7 +256,6 @@
 
   segmentSearch?.addEventListener("input", filterSegments);
 
-  /* Runway calculator */
   const cashInput = document.getElementById("skbCashInput");
   const burnInput = document.getElementById("skbBurnInput");
   const runwayOut = document.getElementById("skbRunwayOut");
@@ -296,7 +290,6 @@
   burnInput?.addEventListener("input", updateRunway);
   updateRunway();
 
-  /* Finance CSV export */
   function tableToCsv(table) {
     return Array.from(table.querySelectorAll("tr"))
       .map((row) =>
@@ -340,7 +333,6 @@
     }
   });
 
-  /* Asks checklist + localStorage */
   const asksList = document.getElementById("skbAsksList");
   const asksStatus = document.getElementById("skbAsksStatus");
   const askInputs = asksList
@@ -396,7 +388,6 @@
   loadAsks();
   syncAsksStatus();
 
-  /* Copy KPI value on double-click */
   document.querySelectorAll(".skb-kpi").forEach((card) => {
     card.addEventListener("dblclick", async () => {
       const label = card.querySelector(".skb-kpi-label")?.textContent?.trim() || "KPI";
