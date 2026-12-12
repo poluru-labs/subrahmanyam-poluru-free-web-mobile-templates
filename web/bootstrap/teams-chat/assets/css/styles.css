@@ -486,10 +486,19 @@ html, body {
    8. Chat Input Area
    ================================================== */
 .ftl-chat-input {
-    align-items: center;
+    align-items: stretch;
     background: var(--ftl-white);
     display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-content: center;
     min-height: 70px;
+}
+
+.ftl-note {
+    color: #5c6b7a;
+    font-size: 0.8rem;
+    min-height: 1.1em;
 }
 
 .ftl-chat-input .input-group {
