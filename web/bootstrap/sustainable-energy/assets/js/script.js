@@ -101,7 +101,7 @@
     });
   }
 
-  paintEstimate(180, "house");
+  if (billInput && homeInput) paintEstimate(Number(billInput.value), homeInput.value);
 
   var billingButtons = document.querySelectorAll("[data-cycle]");
   function setCycle(cycle) {
