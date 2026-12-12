@@ -227,7 +227,7 @@
 
   /* CV download ---------------------------------------------------------- */
   document.getElementById("rhDownloadCv")?.addEventListener("click", () => {
-    showToast("CV download", "Demo — connect this button to your PDF CV URL.");
+    showToast("No file", "This button does not download a CV.");
   });
 
   /* Copy email + share --------------------------------------------------- */
@@ -326,7 +326,7 @@
       form.reset();
       form.classList.remove("was-validated");
       updateCharCount();
-      showToast("Message queued", "Demo confirmation — connect this form to your inbox or CRM.");
+      showToast("Noted", "This page does not send email.");
     });
   }
 })();
