@@ -800,6 +800,10 @@ textarea {
   white-space: pre;
 }
 
+.sa-toasts {
+  z-index: 1100;
+}
+
 .sa-toast .toast-header {
   background: var(--sa-ink);
   color: #fff;
