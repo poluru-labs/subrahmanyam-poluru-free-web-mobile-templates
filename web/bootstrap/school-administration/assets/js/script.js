@@ -1,6 +1,3 @@
-/**
- * Ashbury — School administration dashboard
- */
 (function () {
   "use strict";
 
@@ -99,7 +96,7 @@
     }
     const klass = form.elements.namedItem("klass")?.value || "Class";
     const absent = form.querySelectorAll('input[name="absent"]:checked').length;
-    showToast(`${klass}: attendance saved · ${absent} marked absent`);
+    showToast(`${klass}: ${absent} marked absent on this page. Nothing was sent to a student system.`);
     form.classList.remove("was-validated");
   });
 
@@ -126,13 +123,13 @@
       form.classList.add("was-validated");
       return;
     }
-    showToast("Message sent to the Ashbury front office");
+    showToast("Noted. This page does not email the front office.");
     form.reset();
     form.classList.remove("was-validated");
   });
 
   document.getElementById("saReportExport")?.addEventListener("click", () => {
-    showToast("Attendance report queued for Maya Poluru");
+    showToast("This page does not download a report.");
   });
 
   document.getElementById("saTopSearch")?.addEventListener("keydown", (event) => {
