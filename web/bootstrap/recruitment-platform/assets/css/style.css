@@ -293,6 +293,10 @@ a:hover {
   gap: 0.7rem;
 }
 
+.rp-hero-search {
+  max-width: 28rem;
+}
+
 .rp-hero-stats {
   display: flex;
   flex-wrap: wrap;
@@ -760,6 +764,10 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 1.5rem;
+}
+
+.rp-faq {
+  max-width: 40rem;
 }
 
 .rp-faq .accordion-item {
