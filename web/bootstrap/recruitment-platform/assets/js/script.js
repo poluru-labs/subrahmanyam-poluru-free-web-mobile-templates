@@ -134,7 +134,8 @@
     var q = document.getElementById("rpHeroQuery")?.value || "";
     if (search) search.value = q;
     applyFilter();
-    document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    document.getElementById("jobs")?.scrollIntoView({ behavior: motion, block: "start" });
     showToast("Search applied", q ? 'Showing matches for "' + q.trim() + '".' : "Browse all open roles below.");
   });
 
