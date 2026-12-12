@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Startup KPI Board — Clearlane (Command Board layout)
-   Prefix: skb-*
-   Primary: #008BFF | Ink: #07111D
-   Solid colors only — no brand-color gradients
-   ========================================================================== */
-
+/* Clearlane board. Prefix skb-*. Primary #008BFF. */
 :root {
   --skb-font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --skb-primary: #008bff;
@@ -57,9 +51,6 @@ a {
 a:hover {
   color: var(--skb-primary-dark);
 }
-
-/* Dark command navbar ----------------------------------------------------- */
-
 .skb-navbar {
   background: var(--skb-ink);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -119,9 +110,6 @@ a:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.08);
 }
-
-/* Buttons ----------------------------------------------------------------- */
-
 .skb-btn-primary {
   --bs-btn-bg: var(--skb-primary);
   --bs-btn-border-color: var(--skb-primary);
@@ -157,9 +145,6 @@ a:hover {
   font-weight: 700;
   border-radius: 8px;
 }
-
-/* Hero — full dark command strip ------------------------------------------ */
-
 .skb-hero {
   background: var(--skb-ink-2);
   color: #fff;
@@ -301,9 +286,6 @@ a:hover {
   color: var(--skb-primary);
   margin-right: 0.3rem;
 }
-
-/* Sections / board frames ------------------------------------------------- */
-
 .skb-section {
   padding: 3.25rem 0;
 }
@@ -365,9 +347,6 @@ a:hover {
   color: var(--skb-ink);
   margin-bottom: 1rem;
 }
-
-/* KPI rail ---------------------------------------------------------------- */
-
 .skb-kpi-rail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -461,9 +440,6 @@ a:hover {
   color: var(--skb-muted);
   background: var(--skb-soft);
 }
-
-/* Bento growth ------------------------------------------------------------ */
-
 .skb-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -618,9 +594,6 @@ a:hover {
   font-weight: 600;
   margin-bottom: 0.3rem;
 }
-
-/* Fundraising ------------------------------------------------------------- */
-
 .skb-raise {
   border-top: 3px solid var(--skb-primary);
 }
@@ -749,9 +722,6 @@ a:hover {
   margin: 0;
   line-height: 1.4;
 }
-
-/* Channels / tables / burn ------------------------------------------------ */
-
 .skb-channel li + li {
   margin-top: 0.9rem;
 }
@@ -861,9 +831,6 @@ a:hover {
   font-size: 1.35rem;
   margin-bottom: 0.1rem;
 }
-
-/* Brief / updates --------------------------------------------------------- */
-
 .skb-brief {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -946,9 +913,6 @@ a:hover {
   color: var(--skb-primary);
   margin-bottom: 0.35rem;
 }
-
-/* Backers ----------------------------------------------------------------- */
-
 .skb-logos {
   display: flex;
   flex-wrap: wrap;
@@ -1011,9 +975,6 @@ a:hover {
   font-size: 0.82rem;
   color: var(--skb-muted);
 }
-
-/* CTA — outlined board, not solid fill ------------------------------------ */
-
 .skb-cta {
   display: flex;
   flex-wrap: wrap;
@@ -1062,9 +1023,6 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.65rem;
 }
-
-/* Footer ------------------------------------------------------------------ */
-
 .skb-footer {
   background: var(--skb-ink);
   color: rgba(255, 255, 255, 0.72);
@@ -1123,9 +1081,6 @@ a:hover {
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.5);
 }
-
-/* Reveal ------------------------------------------------------------------ */
-
 .skb-reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -1215,10 +1170,6 @@ a:hover {
     width: 100%;
   }
 }
-
-/* ==========================================================================
-   UX enhancements
-   ========================================================================== */
 
 .skb-skip-link {
   position: absolute;
