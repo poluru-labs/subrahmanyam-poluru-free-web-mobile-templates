@@ -1,10 +1,4 @@
-/* ==========================================================================
-   StowHub — Self storage management
-   Prefix: ssm-*
-   Primary: #F97300
-   Fonts: Roboto (headings), Open Sans (body), Lato (UI / accents)
-   ========================================================================== */
-
+/* StowHub. Prefix ssm-*. Primary #F97300. */
 :root {
   --ssm-brand: #f97300;
   --ssm-brand-dark: #ea580c;
@@ -94,8 +88,6 @@ a {
 a:hover {
   color: var(--ssm-brand);
 }
-
-/* Header */
 .ssm-header {
   z-index: 1030;
 }
@@ -163,8 +155,6 @@ a:hover {
 .ssm-nav-toggle:focus {
   box-shadow: 0 0 0 0.2rem rgba(249, 115, 0, 0.25);
 }
-
-/* Buttons */
 .ssm-btn {
   font-family: var(--ssm-font-ui);
   font-weight: 700;
@@ -200,8 +190,6 @@ a:hover {
   border-color: var(--ssm-brand);
   color: var(--ssm-brand-dark);
 }
-
-/* Hero */
 .ssm-hero {
   padding: 7.5rem 0 4rem;
 }
@@ -342,8 +330,6 @@ a:hover {
   color: var(--ssm-brand);
   margin-top: 0.15rem;
 }
-
-/* Trust */
 .ssm-trust {
   padding: 2rem 0;
   border-top: 1px solid var(--ssm-border);
@@ -364,8 +350,6 @@ a:hover {
   font-size: 0.875rem;
   color: #a8a29e;
 }
-
-/* Sections */
 .ssm-section {
   padding: 5rem 0;
 }
@@ -394,8 +378,6 @@ a:hover {
   color: var(--ssm-ink-muted);
   margin-bottom: 0;
 }
-
-/* Cards */
 .ssm-card {
   background: var(--ssm-surface);
   border: 1px solid var(--ssm-border);
@@ -446,8 +428,6 @@ a:hover {
   font-size: 0.8125rem;
   color: var(--ssm-border);
 }
-
-/* Unit cards */
 .ssm-unit-card {
   position: relative;
   background: var(--ssm-bg);
@@ -497,8 +477,6 @@ a:hover {
   color: var(--ssm-brand-dark);
   font-size: 1.125rem;
 }
-
-/* Checklist */
 .ssm-checklist li {
   display: flex;
   align-items: flex-start;
@@ -516,8 +494,6 @@ a:hover {
   color: var(--ssm-brand-dark);
   margin-top: 0.15rem;
 }
-
-/* Quote */
 .ssm-quote-block {
   background: var(--ssm-brand);
   color: #fff;
@@ -540,8 +516,6 @@ a:hover {
 .ssm-quote-author .ssm-muted {
   color: rgba(255, 255, 255, 0.85);
 }
-
-/* Reviews */
 .ssm-review-card p {
   color: var(--ssm-ink-muted);
   margin: 1rem 0;
@@ -552,8 +526,6 @@ a:hover {
   font-size: 0.875rem;
   letter-spacing: 0.05em;
 }
-
-/* FAQ */
 .ssm-accordion .accordion-item {
   border: 1px solid var(--ssm-border);
   border-radius: var(--ssm-radius) !important;
@@ -584,8 +556,6 @@ a:hover {
   font-size: 0.9375rem;
   color: var(--ssm-ink-muted);
 }
-
-/* CTA */
 .ssm-cta-inner {
   background: var(--ssm-surface);
   border: 1px solid var(--ssm-border);
@@ -633,8 +603,6 @@ a:hover {
   text-decoration: underline;
   color: var(--ssm-brand);
 }
-
-/* Footer */
 .ssm-footer {
   background: var(--ssm-surface);
   border-top: 1px solid var(--ssm-border);
