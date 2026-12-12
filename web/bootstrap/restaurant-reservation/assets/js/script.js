@@ -178,7 +178,7 @@
   document.querySelectorAll(".lr-rsvp").forEach((btn) => {
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-event-name") || "this event";
-      showToast("Request received", `${name} is held for Maya Poluru’s book — demo only.`);
+      showToast("Not booked", `${name} stays on this page. Nothing was sent to the book.`);
     });
   });
 
@@ -266,7 +266,7 @@
     }
     const data = formData();
     if (note) {
-      note.textContent = `Held for ${data.name} · ${data.guests} guests · ${data.date} ${data.time}.`;
+      note.textContent = `Noted for ${data.name}, ${data.guests} guests, ${data.date} ${data.time}. This page does not hold a table.`;
     }
     try {
       localStorage.removeItem(DRAFT_KEY);
@@ -277,7 +277,7 @@
     form.classList.remove("was-validated");
     if (guests) guests.value = "2";
     if (dateInput) dateInput.value = dateInput.min;
-    showToast("Table requested", "Demo confirmation — connect this form to your reservation book.");
+    showToast("Request kept here", "Nothing was sent to the restaurant.");
   });
 
   document.getElementById("lrNewsForm")?.addEventListener("submit", (event) => {
@@ -288,7 +288,7 @@
       return;
     }
     email.value = "";
-    showToast("You’re on the list", "Supper notes will land in this inbox (demo).");
+    showToast("Noted", "This address stays in the form. Nothing was emailed.");
   });
 
   const weekday = new Date().getDay();
