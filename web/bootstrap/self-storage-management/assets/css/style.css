@@ -32,6 +32,32 @@ html {
   scroll-behavior: smooth;
 }
 
+.ssm-skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  background: var(--ssm-ink);
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+}
+
+.ssm-skip:focus {
+  top: 1rem;
+  color: #fff;
+}
+
+.ssm-form-note {
+  margin-top: 0.75rem;
+  color: var(--ssm-ink-muted);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   margin: 0;
   font-family: var(--ssm-font-body);

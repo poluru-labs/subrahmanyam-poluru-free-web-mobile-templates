@@ -35,9 +35,25 @@
   }
 
   var reserveForm = document.querySelector(".ssm-form");
+  var formNote = document.getElementById("ssmFormNote");
   if (reserveForm) {
     reserveForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!reserveForm.checkValidity()) {
+        reserveForm.classList.add("was-validated");
+        if (formNote) formNote.textContent = "Add a 5-digit ZIP and an email.";
+        var invalid = reserveForm.querySelector(":invalid");
+        if (invalid) invalid.focus();
+        return;
+      }
+      var zip = document.getElementById("ssmZip");
+      var size = document.getElementById("ssmSize");
+      var sizeLabel = size && size.selectedOptions[0] ? size.selectedOptions[0].text : "any size";
+      if (formNote) {
+        formNote.textContent = "Noted " + (zip ? zip.value : "") + " for " + sizeLabel + ". This page does not search a facility.";
+      }
+      reserveForm.reset();
+      reserveForm.classList.remove("was-validated");
     });
   }
 })();
