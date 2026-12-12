@@ -3,9 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Subrahmanyam Poluru - Teams Style Chat Template</title>
-        <meta author="Subrahmanyam Poluru">
-        <meta name="description" content="A modern chat theme built with Bootstrap 5">
+        <title>Desk chat — Poluru Labs</title>
+        <meta name="author" content="Subrahmanyam Poluru">
+        <meta name="description" content="A Bootstrap chat layout for a small desk: member list, message thread, and a composer. Messages stay in the browser.">
         <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -14,7 +14,6 @@
     <body id="polurus-chat-app">
         <div class="container-fluid h-100">
             <div class="row h-100">
-                <!-- Icons Sidebar -->
                 <div class="col-auto ftl-sidebar-icons">
                     <div class="d-flex flex-column h-100 ftl-nav">
                         <div class="p-3 ftl-nav-item">
@@ -69,7 +68,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Members Sidebar -->
                 <div class="col-3 ftl-sidebar-members">
                     <div class="p-3 border-bottom ftl-members-header">
                         <h5 class="mb-0 ftl-members-title">Messages</h5>
@@ -86,30 +84,28 @@
                         </div>
                     </div>
                     <div class="ftl-members-list">
-                        <!-- Active Chat Item -->
                         <div class="ftl-member-item active" data-chat="elon">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Elon Musk</div>
-                                <div class="ftl-member-message">Lorem ipsum dolor sit amet...</div>
+                                <div class="ftl-member-name">Maya Poluru</div>
+                                <div class="ftl-member-message">Dock door is stuck on bay 3.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">2:30 PM</span>
                                 <span class="ftl-unread-badge">2</span>
                             </div>
                         </div>
-                        <!-- Other Chat Items -->
                         <div class="ftl-member-item" data-chat="tim">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-tim.jpg" alt="Tim Cook" class="ftl-avatar">
+                                <img src="assets/images/avatar-tim.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Tim Cook</div>
-                                <div class="ftl-member-message">Consectetur adipiscing elit...</div>
+                                <div class="ftl-member-name">Kavya Rao</div>
+                                <div class="ftl-member-message">Vendor call moved to 2:30.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">1:15 PM</span>
@@ -117,12 +113,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="satya">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-satya.jpg" alt="Satya Nadella" class="ftl-avatar">
+                                <img src="assets/images/avatar-satya.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Satya Nadella</div>
-                                <div class="ftl-member-message">Sed do eiusmod tempor...</div>
+                                <div class="ftl-member-name">Arjun Shah</div>
+                                <div class="ftl-member-message">Invoice 441 is still open.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">12:45 PM</span>
@@ -131,12 +127,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="sundar">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-sundar.jpg" alt="Sundar Pichai" class="ftl-avatar">
+                                <img src="assets/images/avatar-sundar.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-away"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Sundar Pichai</div>
-                                <div class="ftl-member-message">Incididunt ut labore...</div>
+                                <div class="ftl-member-name">Anika Bose</div>
+                                <div class="ftl-member-message">Keys are in the lockbox.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">11:30 AM</span>
@@ -144,12 +140,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="jensen">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-jensen.jpg" alt="Jensen Huang" class="ftl-avatar">
+                                <img src="assets/images/avatar-jensen.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Jensen Huang</div>
-                                <div class="ftl-member-message">Ut enim ad minim veniam...</div>
+                                <div class="ftl-member-name">Nia Shah</div>
+                                <div class="ftl-member-message">Can you cover the front desk?</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">10:15 AM</span>
@@ -158,12 +154,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="andy">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-andy.jpg" alt="Andy Jassy" class="ftl-avatar">
+                                <img src="assets/images/avatar-andy.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-away"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Andy Jassy</div>
-                                <div class="ftl-member-message">Quis nostrud exercitation...</div>
+                                <div class="ftl-member-name">Leo Park</div>
+                                <div class="ftl-member-message">Trailer is at the gate.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">9:45 AM</span>
@@ -171,12 +167,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="mark">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-mark.jpg" alt="Mark Zuckerberg" class="ftl-avatar">
+                                <img src="assets/images/avatar-mark.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Mark Zuckerberg</div>
-                                <div class="ftl-member-message">Ullamco laboris nisi...</div>
+                                <div class="ftl-member-name">Priya Menon</div>
+                                <div class="ftl-member-message">Sent the floor plan.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">Yesterday</span>
@@ -184,12 +180,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="jamie">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-jamie.jpg" alt="Jamie Dimon" class="ftl-avatar">
+                                <img src="assets/images/avatar-jamie.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-offline"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Jamie Dimon</div>
-                                <div class="ftl-member-message">Duis aute irure dolor...</div>
+                                <div class="ftl-member-name">Dev Iyer</div>
+                                <div class="ftl-member-message">Payroll file is in the folder.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">Yesterday</span>
@@ -197,12 +193,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="warren">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-warren.jpg" alt="Warren Buffett" class="ftl-avatar">
+                                <img src="assets/images/avatar-warren.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-away"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Warren Buffett</div>
-                                <div class="ftl-member-message">In reprehenderit in voluptate...</div>
+                                <div class="ftl-member-name">Rina Cole</div>
+                                <div class="ftl-member-message">Coffee order is on the counter.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">Yesterday</span>
@@ -210,12 +206,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="reed">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-reed.jpg" alt="Reed Hastings" class="ftl-avatar">
+                                <img src="assets/images/avatar-reed.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-offline"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Reed Hastings</div>
-                                <div class="ftl-member-message">Velit esse cillum dolore...</div>
+                                <div class="ftl-member-name">Omar Aziz</div>
+                                <div class="ftl-member-message">I’ll be late from the site.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">Yesterday</span>
@@ -223,12 +219,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="mary">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-mary.jpg" alt="Mary Barra" class="ftl-avatar">
+                                <img src="assets/images/avatar-mary.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Mary Barra</div>
-                                <div class="ftl-member-message">Eu fugiat nulla pariatur...</div>
+                                <div class="ftl-member-name">Helena Cho</div>
+                                <div class="ftl-member-message">Shift swap is confirmed.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">2 days ago</span>
@@ -236,12 +232,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="bernard">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-bernard.jpg" alt="Bernard Arnault" class="ftl-avatar">
+                                <img src="assets/images/avatar-bernard.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-away"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Bernard Arnault</div>
-                                <div class="ftl-member-message">Excepteur sint occaecat...</div>
+                                <div class="ftl-member-name">Sam Ortiz</div>
+                                <div class="ftl-member-message">Photos from the walkthrough.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">2 days ago</span>
@@ -249,12 +245,12 @@
                         </div>
                         <div class="ftl-member-item" data-chat="susan">
                             <div class="ftl-member-avatar">
-                                <img src="assets/images/avatar-susan.jpg" alt="Susan Wojcicki" class="ftl-avatar">
+                                <img src="assets/images/avatar-susan.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-offline"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Susan Wojcicki</div>
-                                <div class="ftl-member-message">Cupidatat non proident...</div>
+                                <div class="ftl-member-name">Jules Nguyen</div>
+                                <div class="ftl-member-message">Leave the lights on in bay 1.</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">2 days ago</span>
@@ -268,8 +264,8 @@
                                 <span class="ftl-status-away"></span>
                             </div>
                             <div class="ftl-member-info">
-                                <div class="ftl-member-name">Fortune 500 CEOs</div>
-                                <div class="ftl-member-message">Sunt in culpa qui officia...</div>
+                                <div class="ftl-member-name">Facilities desk</div>
+                                <div class="ftl-member-message">Who has the spare gate fob?</div>
                             </div>
                             <div class="ftl-member-meta">
                                 <span class="ftl-time">3 days ago</span>
@@ -278,17 +274,15 @@
                         </div>
                     </div>
                 </div>
-                <!-- Chat Window -->
                 <div class="col ftl-chat-window">
-                    <!-- Chat Header -->
                     <div class="p-3 border-bottom ftl-chat-header">
                         <div class="ftl-chat-user-info">
                             <div class="ftl-chat-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                                 <span class="ftl-status-online"></span>
                             </div>
                             <div class="ftl-chat-user-details">
-                                <h6 class="mb-0 ftl-chat-user-name">Elon Musk</h6>
+                                <h6 class="mb-0 ftl-chat-user-name">Maya Poluru</h6>
                                 <small class="text-muted ftl-chat-user-status">Active now</small>
                             </div>
                         </div>
@@ -304,15 +298,14 @@
                             </button>
                         </div>
                     </div>
-                    <!-- Chat Messages -->
                     <div class="flex-grow-1 ftl-chat-messages">
                         <div class="ftl-message ftl-message-received">
                             <div class="ftl-message-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                             </div>
                             <div class="ftl-message-content">
                                 <div class="ftl-message-bubble">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                    Dock door on bay 3 will not latch. I reset the sensor twice.
                                 </div>
                                 <div class="ftl-message-time">2:30 PM</div>
                             </div>
@@ -320,18 +313,18 @@
                         <div class="ftl-message ftl-message-sent">
                             <div class="ftl-message-content">
                                 <div class="ftl-message-bubble">
-                                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                                    I’ll walk over after this call. Leave it in manual until then.
                                 </div>
                                 <div class="ftl-message-time">2:32 PM</div>
                             </div>
                         </div>
                         <div class="ftl-message ftl-message-received">
                             <div class="ftl-message-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                             </div>
                             <div class="ftl-message-content">
                                 <div class="ftl-message-bubble">
-                                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+                                    The afternoon delivery is waiting outside. Driver says he has ten minutes.
                                 </div>
                                 <div class="ftl-message-time">2:35 PM</div>
                             </div>
@@ -339,26 +332,25 @@
                         <div class="ftl-message ftl-message-sent">
                             <div class="ftl-message-content">
                                 <div class="ftl-message-bubble">
-                                    Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.
+                                    Tell him bay 2 is open. I’ll sign the slip when I get there.
                                 </div>
                                 <div class="ftl-message-time">2:36 PM</div>
                             </div>
                         </div>
                         <div class="ftl-message ftl-message-received">
                             <div class="ftl-message-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                             </div>
                             <div class="ftl-message-content">
                                 <div class="ftl-message-bubble">
-                                    Accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.
+                                    Copy. I’ll stay by the door.
                                 </div>
                                 <div class="ftl-message-time">2:37 PM</div>
                             </div>
                         </div>
-                        <!-- Typing Indicator -->
                         <div class="ftl-typing-indicator">
                             <div class="ftl-message-avatar">
-                                <img src="assets/images/avatar-elon.jpg" alt="Elon Musk" class="ftl-avatar">
+                                <img src="assets/images/avatar-elon.jpg" alt="" class="ftl-avatar">
                             </div>
                             <div class="ftl-typing-bubble">
                                 <div class="ftl-typing-dots">
@@ -369,7 +361,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Chat Input -->
                     <div class="p-3 border-top ftl-chat-input">
                         <div class="input-group ftl-input-group">
                             <button class="btn btn-sm ftl-btn" type="button" title="Attach file">
@@ -383,13 +374,12 @@
                                 <i class="bi bi-send-fill"></i>
                             </button>
                         </div>
+                        <p class="ftl-note mb-0" id="ftlNote" role="status"></p>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Bootstrap 5 JavaScript -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Custom JavaScript -->
         <script src="assets/js/scripts.js"></script>
     </body>
 </html>
