@@ -32,8 +32,6 @@
   function updateNavbar() {
     navbar?.classList.toggle("rh-navbar-scrolled", window.scrollY > 24);
   }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
 
   /* Nav: close mobile menu + active section ------------------------------- */
   const navCollapseEl = document.getElementById("rhNav");
@@ -81,16 +79,17 @@
     });
   }
 
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
-  /* Back to top ---------------------------------------------------------- */
   const backTop = document.getElementById("rhBackTop");
   function updateBackTop() {
     backTop?.classList.toggle("rh-back-top-visible", window.scrollY > 500);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+  function onScroll() {
+    updateNavbar();
+    setActiveNav();
+    updateBackTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
