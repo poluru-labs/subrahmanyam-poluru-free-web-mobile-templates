@@ -10,7 +10,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Subrahmanyam Poluru" />
-  <meta name="description" content="StowHub makes self storage simple—find units, manage leases, pay rent, and access your facility from one clean dashboard for renters and operators." />
+  <meta name="description" content="StowHub is a sample desk for a storage site: open units, a lease, and a gate code. The search form stays in the browser." />
   <title>StowHub — Self Storage Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,6 +20,8 @@
   <link href="assets/css/style.css" rel="stylesheet" />
 </head>
 <body>
+
+  <a class="ssm-skip" href="#top">Skip to content</a>
 
   <header class="ssm-header fixed-top">
     <nav class="navbar navbar-expand-lg ssm-navbar" aria-label="Primary">
@@ -53,8 +55,8 @@
         <div class="row align-items-center g-5">
           <div class="col-lg-6">
             <p class="ssm-eyebrow">Self storage, under control</p>
-            <h1 class="ssm-hero-title">Rent, pay, and access your unit—without the paperwork pile.</h1>
-            <p class="ssm-hero-lead">StowHub connects renters and facility teams with live availability, digital leases, autopay, and gate codes that update when you need them.</p>
+            <h1 class="ssm-hero-title">Rent a unit, pay the month, and get a gate code.</h1>
+            <p class="ssm-hero-lead">StowHub is a sample desk for one storage site: which units are open, the lease, and the code for the gate. This page does not book a unit.</p>
             <div class="d-flex flex-wrap gap-3 ssm-hero-actions">
               <a class="btn ssm-btn ssm-btn-primary btn-lg" href="#reserve">Find a unit near me</a>
               <a class="btn ssm-btn ssm-btn-outline btn-lg" href="#features">For operators</a>
@@ -105,7 +107,7 @@
               </ul>
               <div class="ssm-hero-panel-foot">
                 <a class="ssm-link small" href="#reserve">Upgrade unit size</a>
-                <a class="btn ssm-btn ssm-btn-primary btn-sm" href="#reserve">Open gate</a>
+                <a class="btn ssm-btn ssm-btn-primary btn-sm" href="#reserve">Look up a unit</a>
               </div>
             </div>
           </div>
@@ -115,7 +117,7 @@
 
     <section class="ssm-trust">
       <div class="container">
-        <p class="ssm-trust-label text-center mb-0">Powering independent operators and regional storage groups</p>
+        <p class="ssm-trust-label text-center mb-0">Facility names used on this page</p>
         <ul class="ssm-trust-logos list-unstyled d-flex flex-wrap justify-content-center gap-4 gap-md-5 mb-0">
           <li>Westside Storage</li>
           <li>Harbor Units</li>
@@ -130,8 +132,8 @@
       <div class="container">
         <div class="ssm-section-head text-center mx-auto">
           <p class="ssm-eyebrow">Features</p>
-          <h2 class="ssm-section-title">One platform for renters and facility teams</h2>
-          <p class="ssm-section-lead">Whether you’re storing seasonal gear or running fifty locations, StowHub keeps availability, billing, and access in sync.</p>
+          <h2 class="ssm-section-title">What the desk tracks</h2>
+          <p class="ssm-section-lead">Open units, the lease, the monthly charge, and who has a gate code. These cards are not tied to a live facility.</p>
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
@@ -172,8 +174,8 @@
           <div class="col-md-6 col-lg-4">
             <article class="ssm-card ssm-feature-card h-100">
               <div class="ssm-icon-wrap"><i class="bi bi-bell"></i></div>
-              <h3 class="ssm-card-title">Smart notifications</h3>
-              <p class="ssm-card-text">Payment reminders, lease renewal prompts, and maintenance alerts—email or SMS, your choice.</p>
+              <h3 class="ssm-card-title">Reminders</h3>
+              <p class="ssm-card-text">A note when rent is due, when the lease is up, and when a unit needs a repair.</p>
             </article>
           </div>
         </div>
@@ -270,7 +272,7 @@
         <div class="row g-5 align-items-center">
           <div class="col-lg-6">
             <p class="ssm-eyebrow">For operators</p>
-            <h2 class="ssm-section-title">Run sites without spreadsheet chaos</h2>
+            <h2 class="ssm-section-title">Occupancy and late rent in one list</h2>
             <ul class="ssm-checklist ssm-checklist--block list-unstyled mb-4">
               <li><i class="bi bi-check2"></i> Unified ledger across locations</li>
               <li><i class="bi bi-check2"></i> Dynamic pricing rules by occupancy</li>
@@ -281,7 +283,7 @@
           </div>
           <div class="col-lg-6">
             <div class="ssm-quote-block">
-              <p class="ssm-quote-text">“We moved three properties onto StowHub in a month. Online move-ins jumped 40% and past-due balances dropped because autopay is the default.”</p>
+              <p class="ssm-quote-text">“We keep three sites on one ledger. Autopay is the default, so the late list is the people who turned it off.”</p>
               <footer class="ssm-quote-author">
                 <strong>Terry Walsh</strong>
                 <span class="ssm-muted">Regional manager, Harbor Units</span>
@@ -392,14 +394,14 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-6">
               <h2 class="ssm-cta-title">Reserve your unit</h2>
-              <p class="ssm-cta-lead mb-0">Enter your ZIP to see real-time availability, move-in specials, and climate options at nearby partner facilities.</p>
+              <p class="ssm-cta-lead mb-0">Enter a ZIP and a size. This form does not look up a facility or send the address.</p>
             </div>
             <div class="col-lg-6">
-              <form class="ssm-form" action="#" method="get" novalidate>
+              <form class="ssm-form" novalidate>
                 <div class="row g-3">
                   <div class="col-sm-6">
                     <label class="form-label" for="ssmZip">ZIP code</label>
-                    <input class="form-control ssm-input" type="text" id="ssmZip" name="zip" placeholder="12345" inputmode="numeric" autocomplete="postal-code" />
+                    <input class="form-control ssm-input" type="text" id="ssmZip" name="zip" placeholder="78701" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" />
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="ssmSize">Preferred size</label>
@@ -413,10 +415,11 @@
                   </div>
                   <div class="col-12">
                     <label class="form-label" for="ssmEmail">Email</label>
-                    <input class="form-control ssm-input" type="email" id="ssmEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                    <input class="form-control ssm-input" type="email" id="ssmEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
                   </div>
                   <div class="col-12">
                     <button class="btn ssm-btn ssm-btn-primary w-100" type="submit">Search available units</button>
+                    <p class="ssm-form-note mb-0" id="ssmFormNote" role="status"></p>
                   </div>
                 </div>
               </form>
@@ -431,7 +434,7 @@
         <p class="ssm-muted mb-1">Operator sales &amp; support</p>
         <a class="ssm-link" href="mailto:hello@stowhub.example">hello@stowhub.example</a>
         <span class="ssm-muted mx-2">·</span>
-        <a class="ssm-link" href="tel:+15558675309">(555) 867-5309</a>
+        <a class="ssm-link" href="tel:+15125550148">(512) 555-0148</a>
       </div>
     </section>
   </main>
@@ -444,7 +447,7 @@
             <span class="ssm-brand-mark" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
             StowHub
           </a>
-          <p class="ssm-footer-tagline">Self storage management for renters who want clarity and operators who want occupancy.</p>
+          <p class="ssm-footer-tagline">A sample desk for unit size, rent, and the gate code. It does not reserve a unit.</p>
         </div>
         <div class="col-6 col-md-3 col-lg-2">
           <p class="ssm-footer-heading">Product</p>
