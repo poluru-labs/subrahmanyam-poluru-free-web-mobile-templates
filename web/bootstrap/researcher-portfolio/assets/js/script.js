@@ -1,7 +1,3 @@
-/**
- * ResearcherHub — Expert Portfolio
- * AOS, counters, pub/talk filters, cite copy, contact draft, toasts
- */
 (function () {
   "use strict";
 
@@ -32,18 +28,6 @@
     }
   }
 
-  /* AOS ------------------------------------------------------------------- */
-  if (typeof AOS !== "undefined") {
-    AOS.init({
-      duration: 700,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 60,
-      disable: reduceMotion,
-    });
-  }
-
-  /* Navbar scrolled ------------------------------------------------------ */
   const navbar = document.getElementById("rhNavbar");
   function updateNavbar() {
     navbar?.classList.toggle("rh-navbar-scrolled", window.scrollY > 24);
@@ -189,10 +173,6 @@
       pubCount.textContent = `Showing ${visible} publication${visible === 1 ? "" : "s"}`;
     }
     pubEmpty?.classList.toggle("d-none", visible !== 0);
-
-    if (typeof AOS !== "undefined") {
-      AOS.refresh();
-    }
   }
 
   filterChips.forEach((chip) => {
