@@ -1,6 +1,3 @@
-/**
- * HireHarbor — Recruitment platform
- */
 (function () {
   "use strict";
 
@@ -95,18 +92,23 @@
 
   search?.addEventListener("input", applyFilter);
 
+  function setSaveLabel(btn, active) {
+    var icon = document.createElement("i");
+    icon.className = active ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+    icon.setAttribute("aria-hidden", "true");
+    btn.replaceChildren(icon, document.createTextNode(active ? " Saved" : " Save"));
+  }
+
   document.querySelectorAll("[data-rp-save]").forEach(function (btn) {
     var id = btn.getAttribute("data-rp-save") || "";
     if (saved.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i> Saved';
+      setSaveLabel(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active
-        ? '<i class="bi bi-bookmark-fill"></i> Saved'
-        : '<i class="bi bi-bookmark"></i> Save';
+      setSaveLabel(btn, active);
       if (active && saved.indexOf(id) < 0) saved.push(id);
       if (!active) saved = saved.filter(function (x) {
         return x !== id;
