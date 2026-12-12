@@ -1269,6 +1269,10 @@ a:hover {
   background: var(--skb-primary);
 }
 
+.skb-toasts {
+  z-index: 1100;
+}
+
 .skb-toast {
   border: 0;
   border-radius: 0.75rem;
