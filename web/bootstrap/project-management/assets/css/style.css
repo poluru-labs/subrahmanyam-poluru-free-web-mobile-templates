@@ -680,6 +680,14 @@ a:hover {
   gap: 1.5rem;
 }
 
+.pm-faq-head {
+  max-width: 36rem;
+}
+
+.pm-faq {
+  max-width: 40rem;
+}
+
 .pm-faq .accordion-item {
   border: 1px solid var(--pm-line);
   border-radius: 12px !important;
