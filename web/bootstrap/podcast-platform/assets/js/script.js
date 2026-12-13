@@ -151,7 +151,8 @@
       playerTitle.textContent = current.getAttribute("data-title");
       playerCover.className = "cv-cover cv-cover-sm " + current.getAttribute("data-cover");
       var sourceIcon = current.querySelector(".cv-cover i");
-      playerCover.innerHTML = sourceIcon ? sourceIcon.outerHTML : "";
+      playerCover.replaceChildren();
+      if (sourceIcon) playerCover.appendChild(sourceIcon.cloneNode(true));
       playerTotal.textContent = formatTime(duration);
       playerRange.max = String(duration);
       playerRange.setAttribute("aria-valuemax", String(duration));
