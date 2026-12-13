@@ -124,14 +124,27 @@
 
   document.getElementById("phRxForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Rx noted (demo)", "Prescription upload is not sent to a pharmacist in this template.");
+    var form = event.target;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+    var med = document.getElementById("rxMed");
+    showToast("Transfer kept here", (med && med.value ? med.value : "The medicine") + " was not sent to a pharmacist.");
+    form.reset();
+    form.classList.remove("was-validated");
   });
 
   document.getElementById("phContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Pharmacy staff were not notified.");
+    var form = event.target;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+    showToast("Note kept here", "Pharmacy staff were not notified.");
+    form.reset();
+    form.classList.remove("was-validated");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
