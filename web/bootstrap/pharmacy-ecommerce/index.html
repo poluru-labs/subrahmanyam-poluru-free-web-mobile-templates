@@ -367,12 +367,12 @@
         <div class="ph-rx-grid">
           <div class="ph-reveal">
             <p class="ph-kicker">Prescriptions</p>
-            <h2 id="rx-heading">Move your Rx to Harbor</h2>
-            <p>We call your previous pharmacy, confirm remaining refills, and text you when the first fill is ready. Submitting this form triggers a demo toast only.</p>
+            <h2 id="rx-heading">A transfer note, kept here</h2>
+            <p>Name, medicine, the old pharmacy, and a phone. The form does not call anyone or send a text.</p>
             <ol class="ph-steps">
-              <li><strong>Share prescriber info</strong> Provider name, phone, and medication help us verify quickly.</li>
-              <li><strong>Harbor verifies coverage</strong> Your plan details would sync through a secure API in production.</li>
-              <li><strong>Choose pickup or delivery</strong> Cold-chain meds get an insulated bag and time window.</li>
+              <li><strong>Name and medicine</strong> Both fields are required before the note is kept.</li>
+              <li><strong>Old pharmacy and phone</strong> They stay in the form until you submit.</li>
+              <li><strong>Nothing is sent</strong> The toast names the medicine and says a pharmacist was not notified.</li>
             </ol>
           </div>
           <div class="ph-panel ph-reveal">
@@ -386,7 +386,7 @@
               <input id="rxFrom" name="pharmacy" type="text" required placeholder="Bayview Pharmacy on 6th" />
               <label for="rxPhone">Mobile for updates</label>
               <input id="rxPhone" name="phone" type="tel" required placeholder="(512) 555-0142" />
-              <button type="submit" class="ph-btn ph-btn-primary w-100">Submit transfer request</button>
+              <button type="submit" class="ph-btn ph-btn-primary w-100">Keep this note</button>
             </form>
           </div>
         </div>
@@ -522,7 +522,7 @@
               <input id="contactEmail" name="email" type="email" required />
               <label for="contactMsg">How can we help?</label>
               <textarea id="contactMsg" name="message" required placeholder="Refill question, delivery note, or template feedback…"></textarea>
-              <button type="submit" class="ph-btn ph-btn-primary w-100">Send message (demo)</button>
+              <button type="submit" class="ph-btn ph-btn-primary w-100">Keep this note</button>
             </form>
           </div>
         </div>
