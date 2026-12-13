@@ -1,31 +1,20 @@
-# PlanHarbor — Project management (Bootstrap)
+# PlanHarbor
 
-Single-page project management product site for **Harbor Labs**. Brand color **#030164**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
+A sample sprint board. Eight tasks, three columns, and two forms that stay in the browser.
 
 ## Screenshot
 
 ![project-management full page preview](assets/images/bootstrap-project-management-full-page.png)
 
+## What the script does
 
-## Features
+- Project chips and the search box hide tasks. Each column badge counts the cards still visible.
+- Advance moves a card to the next column. A card in Done stays there.
+- Refresh puts the cards back. Nothing is stored.
+- The team-name form and the contact form need their fields. Both say the note was kept here.
 
-- Sticky navigation with mobile collapse
-- **Kanban demo**: project filters, search, advance tasks between columns, column counts
-- Features, teams, pricing, trial signup, FAQ, contact (demo toasts)
-- Author footer with [polurus.com](https://polurus.com)
-
-## Preview locally
-
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080/web/bootstrap/project-management/`
+Brand color is `#030164`. Custom classes use the `pm-` prefix.
 
 ## Author
 
-**Subrahmanyam Poluru** — [polurus.com](https://polurus.com) · mail.polurus@gmail.com
-
-Free for personal and commercial use.
+Subrahmanyam Poluru — https://polurus.com
