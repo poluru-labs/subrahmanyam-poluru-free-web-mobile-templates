@@ -1,7 +1,3 @@
-/**
- * Lotline — Real estate marketplace
- * Listing filters, inquiry form, neighborhood shortcuts, toasts
- */
 (function () {
   "use strict";
 
@@ -23,11 +19,26 @@
   }
 
   const navbar = document.getElementById("llNavbar");
-  function updateNavbar() {
+  const backTop = document.getElementById("llBackTop");
+  const sectionIds = ["home", "listings", "neighborhoods", "agents", "how", "inquire", "reviews", "office", "faq"];
+  const navLinks = Array.from(document.querySelectorAll(".ll-navbar .nav-link"));
+
+  function onScroll() {
     navbar?.classList.toggle("ll-navbar-scrolled", window.scrollY > 24);
+    const scrollY = window.scrollY + 120;
+    let current = "home";
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section && section.offsetTop <= scrollY) current = id;
+    });
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      link.classList.toggle("active", href === `#${current}`);
+    });
+    backTop?.classList.toggle("is-visible", window.scrollY > 500);
   }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   const navCollapseEl = document.getElementById("llNav");
   const navCollapse = navCollapseEl
@@ -40,30 +51,6 @@
     });
   });
 
-  const sectionIds = ["home", "listings", "neighborhoods", "agents", "how", "inquire", "reviews", "office", "faq"];
-  const navLinks = Array.from(document.querySelectorAll(".ll-navbar .nav-link"));
-
-  function setActiveNav() {
-    const scrollY = window.scrollY + 120;
-    let current = "home";
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section && section.offsetTop <= scrollY) current = id;
-    });
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href") || "";
-      link.classList.toggle("active", href === `#${current}`);
-    });
-  }
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
-  const backTop = document.getElementById("llBackTop");
-  function updateBackTop() {
-    backTop?.classList.toggle("is-visible", window.scrollY > 500);
-  }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
