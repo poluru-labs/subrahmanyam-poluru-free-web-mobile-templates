@@ -233,7 +233,7 @@
   document.querySelectorAll(".ll-ask-agent").forEach((btn) => {
     btn.addEventListener("click", () => {
       fillInquiry("", btn.getAttribute("data-agent") || "");
-      showToast("Agent selected", `${btn.getAttribute("data-agent")} will get this note.`);
+      showToast("Agent on the form", `${btn.getAttribute("data-agent")} is filled in. Nothing was sent.`);
     });
   });
 
@@ -295,7 +295,7 @@
     }
     const data = formData();
     if (formNote) {
-      formNote.textContent = `Sent to ${data.agent}${data.home ? ` · ${data.home}` : ""}.`;
+      formNote.textContent = `Kept on this page${data.home ? ` · ${data.home}` : ""}. Nothing was sent.`;
     }
     try {
       localStorage.removeItem(DRAFT_KEY);
@@ -304,7 +304,7 @@
     }
     form.reset();
     form.classList.remove("was-validated");
-    showToast("Inquiry sent", "Demo confirmation — connect this form to your CRM.");
+    showToast("Note kept here", "Nothing was sent to an agent.");
   });
 
   document.getElementById("llNewsForm")?.addEventListener("submit", (event) => {
@@ -315,6 +315,6 @@
       return;
     }
     email.value = "";
-    showToast("You’re on the list", "New listings will land in this inbox (demo).");
+    showToast("Email kept here", "You were not added to a list.");
   });
 })();
