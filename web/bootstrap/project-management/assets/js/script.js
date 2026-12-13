@@ -1,6 +1,3 @@
-/**
- * PlanHarbor — Project management
- */
 (function () {
   "use strict";
 
@@ -116,16 +113,24 @@
     });
   });
 
-  document.getElementById("pmContactForm")?.addEventListener("submit", function (event) {
+  function keepNote(event, title, body) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Sales was not notified.");
+    var form = event.target;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+    showToast(title, body);
+    form.reset();
+    form.classList.remove("was-validated");
+  }
+
+  document.getElementById("pmContactForm")?.addEventListener("submit", function (event) {
+    keepNote(event, "Note kept here", "Sales was not notified.");
   });
 
   document.getElementById("pmDemoForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Workspace created", "Demo signup — no account was provisioned.");
+    keepNote(event, "Note kept here", "No account was created.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
