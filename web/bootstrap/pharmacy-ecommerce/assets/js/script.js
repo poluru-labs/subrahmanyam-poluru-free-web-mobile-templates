@@ -1,6 +1,3 @@
-/**
- * RxHarbor — Pharmacy e-commerce
- */
 (function () {
   "use strict";
 
@@ -120,7 +117,8 @@
     var q = document.getElementById("phHeroQuery")?.value || "";
     if (search) search.value = q;
     applyFilter();
-    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    document.getElementById("shop")?.scrollIntoView({ behavior: motion, block: "start" });
     showToast("Search applied", q ? 'Showing matches for "' + q.trim() + '".' : "Browse all products below.");
   });
 
