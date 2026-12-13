@@ -1,33 +1,21 @@
-# RxHarbor — Pharmacy e-commerce (Bootstrap)
+# RxHarbor
 
-Single-page pharmacy storefront demo for **Harbor Health**. Brand color **#BC0202**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
+A sample pharmacy counter. Nine products, a cart count, and a transfer form that stays in the browser.
 
 ## Screenshot
 
 ![pharmacy-ecommerce full page preview](assets/images/bootstrap-pharmacy-ecommerce-full-page.png)
 
+## What the script does
 
-## Features
+- Category chips and the search box hide products. The count is the number still visible.
+- Add to cart stores a number in `rxharbor:cart-count`. Checkout is not connected.
+- The hero search copies the query into the shelf. Reduced motion skips the smooth scroll.
+- The transfer form needs a name, a medicine, a pharmacy, and a phone. It says the medicine was not sent.
+- The contact form says pharmacy staff were not notified.
 
-- Sticky navigation with cart badge (demo count in `localStorage`)
-- Product catalog with category filters and search
-- Add-to-cart toasts (no backend)
-- Prescription transfer and contact forms (demo toasts)
-- FAQ, delivery, and membership sections
-- Author footer with [polurus.com](https://polurus.com)
-
-## Preview locally
-
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080/web/bootstrap/pharmacy-ecommerce/`
+Brand color is `#BC0202`. Custom classes use the `ph-` prefix.
 
 ## Author
 
-**Subrahmanyam Poluru** — [polurus.com](https://polurus.com) · mail.polurus@gmail.com
-
-Free for personal and commercial use.
+Subrahmanyam Poluru — https://polurus.com
