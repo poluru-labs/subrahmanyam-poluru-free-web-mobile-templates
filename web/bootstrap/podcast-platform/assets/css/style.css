@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Cove — Podcast platform
-   Prefix: cv-*
-   Brand: #0F3040
-   Fonts: Fraunces (headings), Outfit (interface)
-   ========================================================================== */
-
 :root {
   --cv-brand: #0F3040;
   --cv-brand-2: #1A4554;
@@ -74,9 +67,6 @@ a { color: var(--cv-brand); }
 }
 
 .cv-skip:focus { top: 0.8rem; }
-
-/* Navigation
-   ========================================================================== */
 
 .cv-nav {
   min-height: var(--cv-nav);
@@ -179,9 +169,6 @@ a { color: var(--cv-brand); }
 }
 
 button.cv-btn { cursor: pointer; }
-
-/* Hero
-   ========================================================================== */
 
 .cv-hero {
   position: relative;
@@ -362,9 +349,6 @@ button.cv-btn { cursor: pointer; }
   align-items: center;
 }
 
-/* Covers
-   ========================================================================== */
-
 .cv-cover {
   width: 84px;
   height: 84px;
@@ -413,9 +397,6 @@ button.cv-btn { cursor: pointer; }
   left: -8px;
   top: -12px;
 }
-
-/* Sections
-   ========================================================================== */
 
 .cv-section { padding: 5.2rem 0; }
 .cv-section-paper { background: var(--cv-paper); }
@@ -532,9 +513,6 @@ button.cv-btn { cursor: pointer; }
   font-family: var(--cv-serif);
   font-weight: 600;
 }
-
-/* Episodes
-   ========================================================================== */
 
 .cv-toolbar {
   display: flex;
@@ -706,9 +684,6 @@ button.cv-btn { cursor: pointer; }
   margin: 0 0 0.6rem;
 }
 
-/* Subscribe and FAQ
-   ========================================================================== */
-
 .cv-split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -778,9 +753,6 @@ button.cv-btn { cursor: pointer; }
   padding: 0 0.15rem 1.05rem;
   color: var(--cv-muted);
 }
-
-/* Player
-   ========================================================================== */
 
 .cv-player {
   position: fixed;
@@ -890,9 +862,6 @@ button.cv-btn { cursor: pointer; }
   font-size: 0.82rem;
 }
 
-/* Footer
-   ========================================================================== */
-
 .cv-footer {
   background: var(--cv-brand);
   color: rgba(255, 255, 255, 0.78);
@@ -950,9 +919,6 @@ button.cv-btn { cursor: pointer; }
 
 .cv-credit strong { color: #fff; font-weight: 600; }
 
-/* Motion
-   ========================================================================== */
-
 @keyframes cv-rise {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -990,9 +956,6 @@ button.cv-btn { cursor: pointer; }
   .cv-hero h1 em { background-size: 100% 2px; }
   .js .cv-reveal { opacity: 1; transform: none; }
 }
-
-/* Responsive
-   ========================================================================== */
 
 @media (max-width: 991.98px) {
   .cv-hero { padding: 2.6rem 0 2.4rem; }
