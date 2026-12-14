@@ -1,36 +1,20 @@
-# Clearpath — Personal finance (Bootstrap)
+# Clearpath
 
-Single-page marketing and product demo for fictional **Harbor Households** money management.
+Eight sample transactions. Filters hide rows, and export writes a CSV of the rows still visible. Signup does not open an account.
 
 ## Screenshot
 
 ![personal-finance full page preview](assets/images/bootstrap-personal-finance-full-page.png)
 
+## What the script does
 
-- **Stack:** Bootstrap 5.3, Bootstrap Icons, vanilla JS
-- **Fonts:** Roboto (display), Lato (UI), Open Sans (body) via Google Fonts
-- **Brand:** `#9A3F3F` (no gradients)
-- **Prefix:** `pf-*`
+- Category chips and search hide transactions. The spend total adds the visible debits.
+- Export downloads `clearpath-transactions.csv` for the visible rows.
+- Add expense says nothing was saved.
+- The email form and the contact form need their fields. Both say the note was kept here.
 
-## Run locally
-
-From the repository root:
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080/web/bootstrap/personal-finance/`
-
-## Demo behavior
-
-- Category filters and search on the transaction table
-- **Export CSV** for visible rows
-- Filtered spend total (debits only)
-- Signup and contact forms show toasts only
+Brand color is `#9A3F3F`. Custom classes use the `pf-` prefix.
 
 ## Author
 
-**Subrahmanyam Poluru** — [polurus.com](https://polurus.com) · mail.polurus@gmail.com
-
-Free for personal and commercial use.
+Subrahmanyam Poluru — https://polurus.com
