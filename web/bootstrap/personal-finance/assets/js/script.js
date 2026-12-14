@@ -124,16 +124,24 @@
     showToast("Demo entry", "Add expense would open a form in production. Nothing saved.");
   });
 
-  document.getElementById("pfContactForm")?.addEventListener("submit", function (event) {
+  function keepNote(event, title, body) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Support was not notified.");
+    var form = event.target;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+    showToast(title, body);
+    form.reset();
+    form.classList.remove("was-validated");
+  }
+
+  document.getElementById("pfContactForm")?.addEventListener("submit", function (event) {
+    keepNote(event, "Note kept here", "Support was not notified.");
   });
 
   document.getElementById("pfSignupForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Welcome (demo)", "Account signup is not connected.");
+    keepNote(event, "Note kept here", "No account was opened.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
