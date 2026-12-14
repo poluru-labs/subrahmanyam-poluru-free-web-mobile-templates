@@ -257,7 +257,7 @@
     btn.addEventListener("click", (event) => {
       event.preventDefault();
       const name = btn.getAttribute("data-report") || "Report";
-      showToast("Download started", `${name} — demo download. Connect to your document CDN.`);
+      showToast("Report kept here", name + " was not downloaded.");
     });
   });
 
@@ -396,7 +396,7 @@
     donateForm.classList.remove("was-validated");
     setGiftAmount(50, true);
     donateModal?.hide();
-    showToast("Thank you!", `${name}, your $${amount} demo gift was recorded. Connect a payment provider to go live.`);
+    showToast("Gift kept here", "$" + amount + " from " + name + " was not charged.");
   });
 
   /* Volunteer form ------------------------------------------------------- */
@@ -417,7 +417,7 @@
     volunteerForm.reset();
     volunteerForm.classList.remove("was-validated");
     volunteerModal?.hide();
-    showToast("Interest received", `${name}, thanks for volunteering — our team will follow up (demo).`);
+    showToast("Note kept here", name + " was not added to a volunteer list.");
   });
 
   /* Share page ----------------------------------------------------------- */
@@ -460,6 +460,6 @@
     newsletterError?.setAttribute("hidden", "");
     newsletterForm.reset();
     newsletterForm.classList.remove("was-validated");
-    showToast("You're on the list", "Demo signup saved — connect your email provider when ready.");
+    showToast("Email kept here", "You were not added to a list.");
   });
 })();
