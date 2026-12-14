@@ -1,13 +1,8 @@
-/**
- * BrightPath Foundation — Nonprofit Impact Dashboard
- * Counters, filters, donate/volunteer forms, regions, share, toasts
- */
 (function () {
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Toast ---------------------------------------------------------------- */
   const toastEl = document.getElementById("npToast");
   const toast =
     toastEl && typeof bootstrap !== "undefined"
@@ -22,15 +17,28 @@
     toast?.show();
   }
 
-  /* Navbar scrolled state ------------------------------------------------ */
   const navbar = document.getElementById("npNavbar");
-  function updateNavbar() {
-    navbar?.classList.toggle("np-navbar-scrolled", window.scrollY > 24);
-  }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
+  const backTop = document.getElementById("npBackTop");
+  const sectionIds = ["home", "impact", "programs", "geography", "reports", "stories", "partners", "donate", "faq"];
+  const navLinks = Array.from(document.querySelectorAll(".np-navbar .nav-link"));
 
-  /* Smooth-scroll nav: close mobile menu + active link -------------------- */
+  function onScroll() {
+    navbar?.classList.toggle("np-navbar-scrolled", window.scrollY > 24);
+    const scrollY = window.scrollY + 120;
+    let current = "home";
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section && section.offsetTop <= scrollY) current = id;
+    });
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      link.classList.toggle("active", href === `#${current}`);
+    });
+    backTop?.classList.toggle("np-back-top-visible", window.scrollY > 500);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
   const navCollapseEl = document.getElementById("npNav");
   const navCollapse = navCollapseEl
     ? bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false })
@@ -44,36 +52,6 @@
     });
   });
 
-  const sectionIds = ["home", "impact", "programs", "geography", "reports", "stories", "partners", "donate", "faq"];
-  const navLinks = Array.from(document.querySelectorAll(".np-navbar .nav-link"));
-
-  function setActiveNav() {
-    const scrollY = window.scrollY + 120;
-    let current = "home";
-
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section && section.offsetTop <= scrollY) {
-        current = id;
-      }
-    });
-
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href") || "";
-      link.classList.toggle("active", href === `#${current}`);
-    });
-  }
-
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
-  /* Back to top ---------------------------------------------------------- */
-  const backTop = document.getElementById("npBackTop");
-  function updateBackTop() {
-    backTop?.classList.toggle("np-back-top-visible", window.scrollY > 500);
-  }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
