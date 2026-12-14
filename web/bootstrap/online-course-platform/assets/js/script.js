@@ -248,7 +248,9 @@
     prices.forEach((el) => {
       const value = el.getAttribute(period === "year" ? "data-year" : "data-month") || "";
       const suffix = period === "year" ? "/ year" : "/ month";
-      el.innerHTML = `${value} <span>${suffix}</span>`;
+      const unit = document.createElement("span");
+      unit.textContent = suffix;
+      el.replaceChildren(document.createTextNode(value + " "), unit);
     });
   }
 
