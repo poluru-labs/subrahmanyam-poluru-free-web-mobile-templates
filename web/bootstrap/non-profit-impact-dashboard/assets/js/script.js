@@ -325,7 +325,23 @@
     const sessions = Math.max(1, Math.floor(value / 25));
     const visits = Math.max(1, Math.floor(value / 40));
     if (giftImpact) {
-      giftImpact.innerHTML = `$${value.toLocaleString()} can provide about <strong>${meals.toLocaleString()} meals</strong>, <strong>${sessions} tutoring session${sessions === 1 ? "" : "s"}</strong>, or <strong>${visits} clinic visit${visits === 1 ? "" : "s"}</strong>.`;
+      giftImpact.replaceChildren();
+      const strong = (text) => {
+        const node = document.createElement("strong");
+        node.textContent = text;
+        return node;
+      };
+      const sessionWord = sessions === 1 ? "session" : "sessions";
+      const visitWord = visits === 1 ? "visit" : "visits";
+      giftImpact.append(
+        document.createTextNode("A sample split of $" + value.toLocaleString() + " is "),
+        strong(meals.toLocaleString() + " meals"),
+        document.createTextNode(", "),
+        strong(sessions + " tutoring " + sessionWord),
+        document.createTextNode(", or "),
+        strong(visits + " clinic " + visitWord),
+        document.createTextNode(". Nothing is purchased.")
+      );
     }
   }
 
