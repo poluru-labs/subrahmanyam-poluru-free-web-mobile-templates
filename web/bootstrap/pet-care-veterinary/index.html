@@ -386,7 +386,7 @@
                   </button>
                 </h3>
                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pcvFaq">
-                  <div class="accordion-body">You’ll receive a secure link at appointment time. Some states require an existing relationship with the clinic— we’ll tell you before you pay.</div>
+                  <div class="accordion-body">This page does not open a video visit or send a link. The form at the bottom only keeps a note.</div>
                 </div>
               </div>
               <div class="accordion-item">
@@ -414,22 +414,23 @@
               <p class="pcv-cta-lead mb-0">Pet name, ZIP, and email stay on this page. No clinic is notified.</p>
             </div>
             <div class="col-lg-6">
-              <form class="pcv-form" action="#" method="get" novalidate>
+              <form class="pcv-form" id="pcvBookForm" novalidate>
                 <div class="row g-3">
                   <div class="col-sm-6">
                     <label class="form-label" for="pcvPet">Pet name</label>
-                    <input class="form-control pcv-input" type="text" id="pcvPet" name="pet" placeholder="Milo" />
+                    <input class="form-control pcv-input" type="text" id="pcvPet" name="pet" placeholder="Milo" required />
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="pcvZip">ZIP code</label>
-                    <input class="form-control pcv-input" type="text" id="pcvZip" name="zip" placeholder="12345" inputmode="numeric" autocomplete="postal-code" />
+                    <input class="form-control pcv-input" type="text" id="pcvZip" name="zip" placeholder="78701" inputmode="numeric" autocomplete="postal-code" required />
                   </div>
                   <div class="col-12">
                     <label class="form-label" for="pcvEmail">Your email</label>
-                    <input class="form-control pcv-input" type="email" id="pcvEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                    <input class="form-control pcv-input" type="email" id="pcvEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
                   </div>
                   <div class="col-12">
-                    <button class="btn pcv-btn pcv-btn-primary w-100" type="submit">See available times</button>
+                    <button class="btn pcv-btn pcv-btn-primary w-100" type="submit">Keep this note</button>
+                    <p id="pcvBookNote" class="pcv-muted small mt-3 mb-0" role="status" hidden></p>
                   </div>
                 </div>
               </form>

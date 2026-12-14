@@ -34,10 +34,24 @@
     });
   }
 
-  var bookForm = document.querySelector(".pcv-form");
+  var bookForm = document.getElementById("pcvBookForm");
+  var bookNote = document.getElementById("pcvBookNote");
   if (bookForm) {
     bookForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!bookForm.checkValidity()) {
+        bookForm.classList.add("was-validated");
+        if (bookNote) bookNote.hidden = true;
+        return;
+      }
+      var pet = document.getElementById("pcvPet");
+      var name = pet && pet.value ? pet.value : "This pet";
+      if (bookNote) {
+        bookNote.hidden = false;
+        bookNote.textContent = name + " was not booked. No clinic was notified.";
+      }
+      bookForm.reset();
+      bookForm.classList.remove("was-validated");
     });
   }
 })();
