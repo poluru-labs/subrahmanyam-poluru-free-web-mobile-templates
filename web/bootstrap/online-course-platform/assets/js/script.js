@@ -315,9 +315,8 @@
       return;
     }
     const data = formData();
-    const extra = data.path ? ` · ${data.path}` : "";
     if (note) {
-      note.textContent = `Held for ${data.name} · ${data.course}${extra} · ${data.plan}.`;
+      note.textContent = "Kept on this page" + (data.course ? " · " + data.course : "") + ". Nothing was sent.";
     }
     try {
       localStorage.removeItem(DRAFT_KEY);
@@ -328,7 +327,7 @@
     form.classList.remove("was-validated");
     const planPick = document.getElementById("hlPlanPick");
     if (planPick) planPick.value = "Studio";
-    showToast("Enrollment sent", "Demo confirmation — connect this form to your campus desk.");
+    showToast("Note kept here", "Nothing was sent to a campus desk.");
   });
 
   document.getElementById("hlNewsForm")?.addEventListener("submit", (event) => {
@@ -339,6 +338,6 @@
       return;
     }
     email.value = "";
-    showToast("You’re on the list", "Syllabus notes will land in this inbox (demo).");
+    showToast("Email kept here", "You were not added to a list.");
   });
 })();
