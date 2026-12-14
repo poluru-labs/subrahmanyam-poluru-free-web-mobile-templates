@@ -1,7 +1,3 @@
-/**
- * Helio — Online course platform
- * Catalog filters, path/plan enroll, draft save, newsletter, toasts
- */
 (function () {
   "use strict";
 
@@ -23,23 +19,7 @@
   }
 
   const navbar = document.getElementById("hlNavbar");
-  function updateNavbar() {
-    navbar?.classList.toggle("hl-navbar-scrolled", window.scrollY > 24);
-  }
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-  updateNavbar();
-
-  const navCollapseEl = document.getElementById("hlNav");
-  const navCollapse = navCollapseEl
-    ? bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false })
-    : null;
-
-  document.querySelectorAll('.hl-navbar a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", () => {
-      if (window.innerWidth < 992 && navCollapse) navCollapse.hide();
-    });
-  });
-
+  const backTop = document.getElementById("hlBackTop");
   const sectionIds = [
     "home",
     "school",
@@ -53,7 +33,8 @@
   ];
   const navLinks = Array.from(document.querySelectorAll(".hl-navbar .nav-link"));
 
-  function setActiveNav() {
+  function onScroll() {
+    navbar?.classList.toggle("hl-navbar-scrolled", window.scrollY > 24);
     const scrollY = window.scrollY + 120;
     let current = "home";
     sectionIds.forEach((id) => {
@@ -64,16 +45,22 @@
       const href = link.getAttribute("href") || "";
       link.classList.toggle("active", href === `#${current}`);
     });
-  }
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
-  const backTop = document.getElementById("hlBackTop");
-  function updateBackTop() {
     backTop?.classList.toggle("is-visible", window.scrollY > 500);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const navCollapseEl = document.getElementById("hlNav");
+  const navCollapse = navCollapseEl
+    ? bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false })
+    : null;
+
+  document.querySelectorAll('.hl-navbar a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth < 992 && navCollapse) navCollapse.hide();
+    });
+  });
+
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
