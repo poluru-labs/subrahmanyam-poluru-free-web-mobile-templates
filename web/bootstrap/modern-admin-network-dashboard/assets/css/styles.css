@@ -869,23 +869,26 @@ body {
   border-radius: 999px;
 }
 
+.adm-nw-progress-ok,
+.adm-nw-progress-primary,
+.adm-nw-progress-secondary,
+.adm-nw-progress-warn {
+  width: 0;
+}
+
 .adm-nw-progress-ok {
-  width: 98.4%;
   background: var(--adm-nw-ok);
 }
 
 .adm-nw-progress-primary {
-  width: 91%;
   background: var(--adm-nw-primary);
 }
 
 .adm-nw-progress-secondary {
-  width: 96%;
   background: var(--adm-nw-secondary);
 }
 
 .adm-nw-progress-warn {
-  width: 87%;
   background: var(--adm-nw-warn);
 }
 
