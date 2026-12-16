@@ -81,51 +81,123 @@
       modal.tabIndex = -1;
       modal.setAttribute("aria-labelledby", "admNwIncidentModalLabel");
       modal.setAttribute("aria-hidden", "true");
-      modal.innerHTML = `
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content adm-nw-modal">
-            <div class="modal-header">
-              <h2 class="modal-title fs-5" id="admNwIncidentModalLabel">New incident</h2>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form id="admNwIncidentForm" novalidate>
-              <div class="modal-body">
-                <div class="mb-3">
-                  <label for="admNwIncidentTitle" class="form-label">Title</label>
-                  <input type="text" class="form-control" id="admNwIncidentTitle" required placeholder="e.g. Suspicious lateral movement" />
-                  <div class="invalid-feedback">Enter an incident title.</div>
-                </div>
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <label for="admNwIncidentSeverity" class="form-label">Severity</label>
-                    <select class="form-select" id="admNwIncidentSeverity" required>
-                      <option value="">Select</option>
-                      <option value="critical">Critical</option>
-                      <option value="high">High</option>
-                      <option value="medium">Medium</option>
-                      <option value="low">Low</option>
-                    </select>
-                    <div class="invalid-feedback">Choose a severity.</div>
-                  </div>
-                  <div class="col-sm-6">
-                    <label for="admNwIncidentAsset" class="form-label">Asset / host</label>
-                    <input type="text" class="form-control" id="admNwIncidentAsset" required placeholder="vpn-gw-01" />
-                    <div class="invalid-feedback">Enter an asset.</div>
-                  </div>
-                </div>
-                <div class="mt-3">
-                  <label for="admNwIncidentNotes" class="form-label">Notes</label>
-                  <textarea class="form-control" id="admNwIncidentNotes" rows="3" maxlength="500" placeholder="Context for the on-call analyst…"></textarea>
-                  <div class="d-flex justify-content-end"><span class="adm-nw-char-count" id="admNwIncidentCount">0 / 500</span></div>
-                </div>
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn adm-nw-btn-outline" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn adm-nw-btn-primary">Create incident</button>
-              </div>
-            </form>
-          </div>
-        </div>`;
+      const dialog = document.createElement("div");
+      dialog.className = "modal-dialog modal-dialog-centered";
+      const content = document.createElement("div");
+      content.className = "modal-content adm-nw-modal";
+      const header = document.createElement("div");
+      header.className = "modal-header";
+      const heading = document.createElement("h2");
+      heading.className = "modal-title fs-5";
+      heading.id = "admNwIncidentModalLabel";
+      heading.textContent = "Keep an incident note";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "btn-close";
+      closeBtn.setAttribute("data-bs-dismiss", "modal");
+      closeBtn.setAttribute("aria-label", "Close");
+      header.append(heading, closeBtn);
+
+      const form = document.createElement("form");
+      form.id = "admNwIncidentForm";
+      form.noValidate = true;
+      const body = document.createElement("div");
+      body.className = "modal-body";
+
+      function labeled(id, text, control, feedback) {
+        const label = document.createElement("label");
+        label.className = "form-label";
+        label.htmlFor = id;
+        label.textContent = text;
+        const hint = document.createElement("div");
+        hint.className = "invalid-feedback";
+        hint.textContent = feedback;
+        return [label, control, hint];
+      }
+
+      const titleInput = document.createElement("input");
+      titleInput.type = "text";
+      titleInput.className = "form-control";
+      titleInput.id = "admNwIncidentTitle";
+      titleInput.required = true;
+      titleInput.placeholder = "e.g. Suspicious lateral movement";
+      const titleGroup = document.createElement("div");
+      titleGroup.className = "mb-3";
+      titleGroup.append(...labeled(titleInput.id, "Title", titleInput, "Enter an incident title."));
+
+      const severity = document.createElement("select");
+      severity.className = "form-select";
+      severity.id = "admNwIncidentSeverity";
+      severity.required = true;
+      [
+        ["", "Select"],
+        ["critical", "Critical"],
+        ["high", "High"],
+        ["medium", "Medium"],
+        ["low", "Low"],
+      ].forEach(([value, text]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = text;
+        severity.append(option);
+      });
+
+      const asset = document.createElement("input");
+      asset.type = "text";
+      asset.className = "form-control";
+      asset.id = "admNwIncidentAsset";
+      asset.required = true;
+      asset.placeholder = "vpn-gw-01";
+
+      const row = document.createElement("div");
+      row.className = "row g-3";
+      const colA = document.createElement("div");
+      colA.className = "col-sm-6";
+      colA.append(...labeled(severity.id, "Severity", severity, "Choose a severity."));
+      const colB = document.createElement("div");
+      colB.className = "col-sm-6";
+      colB.append(...labeled(asset.id, "Asset / host", asset, "Enter an asset."));
+      row.append(colA, colB);
+
+      const notes = document.createElement("textarea");
+      notes.className = "form-control";
+      notes.id = "admNwIncidentNotes";
+      notes.rows = 3;
+      notes.maxLength = 500;
+      notes.placeholder = "Context for the on-call analyst";
+      const notesWrap = document.createElement("div");
+      notesWrap.className = "mt-3";
+      const notesLabel = document.createElement("label");
+      notesLabel.className = "form-label";
+      notesLabel.htmlFor = notes.id;
+      notesLabel.textContent = "Notes";
+      const countRow = document.createElement("div");
+      countRow.className = "d-flex justify-content-end";
+      const count = document.createElement("span");
+      count.className = "adm-nw-char-count";
+      count.id = "admNwIncidentCount";
+      count.textContent = "0 / 500";
+      countRow.append(count);
+      notesWrap.append(notesLabel, notes, countRow);
+
+      body.append(titleGroup, row, notesWrap);
+
+      const footer = document.createElement("div");
+      footer.className = "modal-footer";
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "btn adm-nw-btn-outline";
+      cancel.setAttribute("data-bs-dismiss", "modal");
+      cancel.textContent = "Cancel";
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "btn adm-nw-btn-primary";
+      submit.textContent = "Keep this note";
+      footer.append(cancel, submit);
+      form.append(body, footer);
+      content.append(header, form);
+      dialog.append(content);
+      modal.append(dialog);
       document.body.appendChild(modal);
     }
   }
