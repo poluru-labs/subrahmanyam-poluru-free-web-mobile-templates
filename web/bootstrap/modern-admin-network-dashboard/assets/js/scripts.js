@@ -1,7 +1,3 @@
-/**
- * SecOps — Network & Security Operations Dashboard
- * Sidebar, charts, filters, triage actions, export, toasts
- */
 (function () {
   "use strict";
 
@@ -32,15 +28,33 @@
     if (!document.getElementById("admNwToast")) {
       const wrap = document.createElement("div");
       wrap.className = "toast-container position-fixed bottom-0 end-0 p-3";
-      wrap.innerHTML = `
-        <div id="admNwToast" class="toast adm-nw-toast" role="status" aria-live="polite" aria-atomic="true">
-          <div class="toast-header">
-            <i class="bi bi-check-circle-fill text-success me-2"></i>
-            <strong class="me-auto" id="admNwToastTitle">Done</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-          </div>
-          <div class="toast-body" id="admNwToastBody">Action completed.</div>
-        </div>`;
+      const toastNode = document.createElement("div");
+      toastNode.id = "admNwToast";
+      toastNode.className = "toast adm-nw-toast";
+      toastNode.setAttribute("role", "status");
+      toastNode.setAttribute("aria-live", "polite");
+      toastNode.setAttribute("aria-atomic", "true");
+      const header = document.createElement("div");
+      header.className = "toast-header";
+      const mark = document.createElement("i");
+      mark.className = "bi bi-check-circle-fill text-success me-2";
+      mark.setAttribute("aria-hidden", "true");
+      const title = document.createElement("strong");
+      title.className = "me-auto";
+      title.id = "admNwToastTitle";
+      title.textContent = "Done";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "btn-close";
+      close.setAttribute("data-bs-dismiss", "toast");
+      close.setAttribute("aria-label", "Close");
+      header.append(mark, title, close);
+      const body = document.createElement("div");
+      body.className = "toast-body";
+      body.id = "admNwToastBody";
+      body.textContent = "Action completed.";
+      toastNode.append(header, body);
+      wrap.append(toastNode);
       document.body.appendChild(wrap);
     }
 
@@ -50,7 +64,10 @@
       btn.id = "admNwBackTop";
       btn.className = "adm-nw-back-top";
       btn.setAttribute("aria-label", "Back to top");
-      btn.innerHTML = '<i class="bi bi-arrow-up" aria-hidden="true"></i>';
+      const up = document.createElement("i");
+      up.className = "bi bi-arrow-up";
+      up.setAttribute("aria-hidden", "true");
+      btn.append(up);
       document.body.appendChild(btn);
       btn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
