@@ -1,7 +1,3 @@
-/**
- * ShopRaja — Modern Ecommerce Admin Dashboard
- * Sidebar, charts, order filters, KPIs, export, toasts, and light UX
- */
 (function () {
   "use strict";
 
@@ -128,16 +124,18 @@
     setActiveNav(current);
   }
 
-  window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-  updateActiveFromScroll();
-
-  /* Back to top ---------------------------------------------------------- */
   const backTop = document.getElementById("ftlBackTop");
   function updateBackTop() {
     backTop?.classList.toggle("is-visible", window.scrollY > 480);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+
+  function onScroll() {
+    updateActiveFromScroll();
+    updateBackTop();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
@@ -274,9 +272,9 @@
           badge.textContent = "Shipped";
           applyOrderFilters();
         }
-        showToast("Order updated", `${order} marked as shipped (demo).`);
+        showToast("Row updated", `${order} is marked shipped on this page. Nothing left a warehouse.`);
       } else {
-        showToast("Order details", `Opening ${order} — connect this to your order detail page.`);
+        showToast("Details kept here", `${order} was not opened.`);
       }
     });
   });
@@ -334,7 +332,7 @@
       }
       btn.disabled = true;
       btn.textContent = "Restocked";
-      showToast("Restock queued", `${product} marked restocked (demo inventory update).`);
+      showToast("Restock kept here", `${product} was not ordered.`);
     });
   });
 
@@ -356,7 +354,7 @@
     productForm.reset();
     productForm.classList.remove("was-validated");
     productModal?.hide();
-    showToast("Product saved", `${name} added to the catalog (demo).`);
+    showToast("Product kept here", `${name} was not added to a catalog.`);
   });
 
   /* Charts -------------------------------------------------------------- */
