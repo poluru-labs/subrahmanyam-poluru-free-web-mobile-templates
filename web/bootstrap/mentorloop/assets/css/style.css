@@ -913,6 +913,10 @@ a:hover {
   background: var(--mlp-primary);
 }
 
+.mlp-toast-wrap {
+  z-index: 1100;
+}
+
 .mlp-toast .toast-header {
   background: var(--mlp-ink);
   color: #fff;
