@@ -1,6 +1,3 @@
-/**
- * Harbor Ledger — News magazine
- */
 (function () {
   "use strict";
 
@@ -108,7 +105,7 @@
       title: "Why design systems belong in city portals",
       byline: "Kavya Poluru · Oct 2 · 7 min read",
       body:
-        "A consistent component library cut permit form abandonment by 18% in a Hyderabad pilot. The report recommends shared tokens across departments.",
+        "Sample copy about shared form tokens. This page does not measure an abandonment rate.",
     },
     "opinion-climate": {
       title: "Opinion: Flood maps should update quarterly",
@@ -148,13 +145,13 @@
   document.getElementById("nmNewsletterForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.target.reset();
-    showToast("Subscribed (demo)", "No email was sent. This is a sample signup.");
+    showToast("Email kept here", "You were not added to a list.");
   });
 
   document.getElementById("nmContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.target.reset();
-    showToast("Tip received", "Demo only. Nothing was routed to the newsroom.");
+    showToast("Note kept here", "No editor was notified.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
