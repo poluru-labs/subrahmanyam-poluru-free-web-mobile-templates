@@ -1,6 +1,3 @@
-/**
- * MentorLoop — Mentorship Network Portal
- */
 (function () {
   "use strict";
 
@@ -153,8 +150,8 @@
 
     wizard.querySelector("[data-wizard-finish]")?.addEventListener("click", () => {
       const score = document.getElementById("mlpMatchScore");
-      if (score) score.textContent = "92%";
-      showToast("Match preferences saved — top mentors ready");
+      if (score) score.textContent = "—";
+      showToast("Preferences kept here. No mentor was notified.");
       step = panes.length - 1;
       render();
     });
@@ -170,7 +167,7 @@
       sessionForm.classList.add("was-validated");
       return;
     }
-    showToast("Session request sent — awaiting confirmation");
+    showToast("Session kept here. Nothing was booked.");
     sessionForm.reset();
     sessionForm.classList.remove("was-validated");
   });
@@ -178,7 +175,7 @@
   document.querySelectorAll("[data-session-action]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const action = btn.getAttribute("data-session-action");
-      showToast(action === "confirm" ? "Session confirmed" : "Reminder sent");
+      showToast(action === "confirm" ? "Confirm kept here. No session was updated." : "Reminder kept here. Nothing was sent.");
     });
   });
 
@@ -219,7 +216,7 @@
         return;
       }
       localStorage.removeItem(OUTCOME_KEY);
-      showToast("Outcome logged — thanks for closing the loop");
+      showToast("Outcome kept here. The draft was cleared.");
       outcomeForm.reset();
       outcomeForm.classList.remove("was-validated");
     });
@@ -233,7 +230,7 @@
       form.classList.add("was-validated");
       return;
     }
-    showToast("Message sent — we will reply soon");
+    showToast("Message kept here. Nobody was notified.");
     form.reset();
     form.classList.remove("was-validated");
   });
@@ -242,7 +239,7 @@
   document.querySelectorAll("[data-connect]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-connect") || "member";
-      showToast(`Connection request sent to ${name}`);
+      showToast(`Request kept here. ${name} was not notified.`);
     });
   });
 
