@@ -684,6 +684,20 @@ a:hover {
   margin: 0.4rem 0 0.7rem;
 }
 
+.nm-price span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--nm-muted);
+}
+
+.nm-plan.is-featured .nm-price span {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nm-form-card {
+  border-color: var(--nm-line) !important;
+}
+
 .nm-plan ul {
   list-style: none;
   margin: 0 0 1.2rem;
