@@ -606,18 +606,37 @@
     if (panel && head) {
       const toolbar = document.createElement("div");
       toolbar.className = "adm-nw-toolbar";
-      toolbar.innerHTML = `
-        <div class="adm-nw-filter-search">
-          <i class="bi bi-search" aria-hidden="true"></i>
-          <input type="search" class="form-control" id="admNwAlertSearch" placeholder="Filter alerts…" aria-label="Filter alerts" />
-        </div>
-        <div class="adm-nw-chip-filters" role="group" aria-label="Severity filters">
-          <button type="button" class="adm-nw-filter-chip adm-nw-filter-chip-active" data-severity-filter="all">All</button>
-          <button type="button" class="adm-nw-filter-chip" data-severity-filter="critical">Critical</button>
-          <button type="button" class="adm-nw-filter-chip" data-severity-filter="high">High</button>
-          <button type="button" class="adm-nw-filter-chip" data-severity-filter="medium">Medium</button>
-          <button type="button" class="adm-nw-filter-chip" data-severity-filter="low">Low</button>
-        </div>`;
+      const searchWrap = document.createElement("div");
+      searchWrap.className = "adm-nw-filter-search";
+      const searchIcon = document.createElement("i");
+      searchIcon.className = "bi bi-search";
+      searchIcon.setAttribute("aria-hidden", "true");
+      const searchInput = document.createElement("input");
+      searchInput.type = "search";
+      searchInput.className = "form-control";
+      searchInput.id = "admNwAlertSearch";
+      searchInput.placeholder = "Filter alerts";
+      searchInput.setAttribute("aria-label", "Filter alerts");
+      searchWrap.append(searchIcon, searchInput);
+      const chips = document.createElement("div");
+      chips.className = "adm-nw-chip-filters";
+      chips.setAttribute("role", "group");
+      chips.setAttribute("aria-label", "Severity filters");
+      [
+        ["all", "All", true],
+        ["critical", "Critical", false],
+        ["high", "High", false],
+        ["medium", "Medium", false],
+        ["low", "Low", false],
+      ].forEach(([value, text, active]) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = active ? "adm-nw-filter-chip adm-nw-filter-chip-active" : "adm-nw-filter-chip";
+        chip.setAttribute("data-severity-filter", value);
+        chip.textContent = text;
+        chips.append(chip);
+      });
+      toolbar.append(searchWrap, chips);
       head.insertAdjacentElement("afterend", toolbar);
 
       const rows = overviewTable.querySelectorAll("tbody tr");
@@ -689,7 +708,7 @@
         const host = row.querySelector("strong")?.textContent?.trim() || alertId;
 
         if (label === "investigate" || label === "open" || label === "review" || label === "details") {
-          showToast("Case opened", `Opening ${alertId} — connect to your case management system.`);
+          showToast("Case kept here", `${alertId} was not opened in a queue.`);
         } else if (label === "assign") {
           row.dataset.owner = "subrahmanyam poluru";
           row.dataset.mine = "1";
@@ -701,7 +720,7 @@
             status.textContent = "Investigating";
             row.dataset.status = "investigating";
           }
-          showToast("Assigned", `${alertId} assigned to you (demo).`);
+          showToast("Assignment kept here", `${alertId} was not assigned.`);
         } else if (label === "isolate") {
           const chip = row.querySelector(".adm-nw-chip");
           if (chip) {
@@ -712,7 +731,7 @@
           btn.textContent = "Release";
           btn.classList.remove("adm-nw-btn-outline");
           btn.classList.add("adm-nw-btn-primary");
-          showToast("Endpoint isolated", `${host} network isolation requested (demo).`);
+          showToast("Isolation kept here", `${host} was not isolated.`);
         } else if (label === "release") {
           const chip = row.querySelector(".adm-nw-chip");
           if (chip) {
@@ -723,9 +742,9 @@
           btn.textContent = "Isolate";
           btn.classList.add("adm-nw-btn-outline");
           btn.classList.remove("adm-nw-btn-primary");
-          showToast("Endpoint released", `${host} returned to the network (demo).`);
+          showToast("Release kept here", `${host} was not returned to a network.`);
         } else if (label === "ping") {
-          showToast("Ping sent", `ICMP probe queued for ${host} (demo).`);
+          showToast("Ping kept here", `No probe was sent to ${host}.`);
         }
       });
     });
@@ -771,7 +790,7 @@
         const page = document.body.dataset.admNwPage || "secops";
         exportTable(table, `secops-${page}.csv`);
       } else {
-        showToast("Export queued", "Demo export prepared — connect to your reporting backend.");
+        showToast("Export kept here", "No file was prepared.");
       }
     });
   });
@@ -815,8 +834,16 @@
     incidentForm.classList.remove("was-validated");
     updateIncidentCount();
     incidentModal?.hide();
-    showToast("Incident created", `${title} opened in the threat queue (demo).`);
+    showToast("Incident kept here", `${title} was not added to a queue.`);
   });
+
+  function setEnvPill(pill, name, env) {
+    pill.replaceChildren();
+    const icon = document.createElement("i");
+    icon.className = "bi bi-building";
+    icon.setAttribute("aria-hidden", "true");
+    pill.append(icon, document.createTextNode(` ${name} · ${env}`));
+  }
 
   /* Settings persistence ------------------------------------------------- */
   if (document.body.dataset.admNwPage === "settings") {
@@ -832,7 +859,7 @@
         });
         const envPill = document.querySelector(".adm-nw-env-pill");
         if (envPill && saved.orgName && saved.orgEnv) {
-          envPill.innerHTML = `<i class="bi bi-building"></i> ${saved.orgName} · ${saved.orgEnv}`;
+          setEnvPill(envPill, saved.orgName, saved.orgEnv);
         }
       }
     } catch (err) {
@@ -854,7 +881,7 @@
             localStorage.setItem(SETTINGS_KEY, JSON.stringify(data));
             const envPill = document.querySelector(".adm-nw-env-pill");
             if (envPill) {
-              envPill.innerHTML = `<i class="bi bi-building"></i> ${data.orgName} · ${data.orgEnv}`;
+              setEnvPill(envPill, data.orgName, data.orgEnv);
             }
             showToast("Settings saved", "Tenant preferences stored in this browser.");
           } catch (err) {
@@ -876,7 +903,7 @@
     const label = btn.textContent.toLowerCase();
     if (!/generate|run report|schedule/i.test(label)) return;
     btn.addEventListener("click", () => {
-      showToast("Report queued", "Demo report generation started — connect to your reporting API.");
+      showToast("Report kept here", "No report was generated.");
     });
   });
 
