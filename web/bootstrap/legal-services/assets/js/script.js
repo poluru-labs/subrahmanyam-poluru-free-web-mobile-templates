@@ -91,39 +91,6 @@
     reveals.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  document.querySelectorAll("[data-count]").forEach(function (el) {
-    var target = Number(el.getAttribute("data-count"));
-    if (!Number.isFinite(target)) return;
-
-    function render(value) {
-      el.textContent = Math.round(value).toLocaleString("en-US");
-    }
-
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      render(target);
-      return;
-    }
-
-    var counted = false;
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || counted) return;
-        counted = true;
-        var start = performance.now();
-        var duration = 900;
-        function tick(now) {
-          var progress = Math.min(1, (now - start) / duration);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          render(target * eased);
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        countObserver.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    countObserver.observe(el);
-  });
-
   var form = document.getElementById("consult-form");
   var success = document.getElementById("consult-success");
   var resetBtn = document.getElementById("consult-reset");
