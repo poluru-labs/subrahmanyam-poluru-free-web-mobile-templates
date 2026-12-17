@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wayline — Shipments, ETAs, and proof of delivery</title>
+  <title>Wayline — six sample loads</title>
   <meta name="description" content="Wayline is a fictional logistics desk for Harbor Freight Network: live loads, lane ETAs, exceptions, and POD. Designed by Subrahmanyam Poluru." />
   <meta name="author" content="Subrahmanyam Poluru" />
   <meta name="robots" content="index,follow" />
@@ -17,10 +17,10 @@
   <link rel="canonical" href="https://polurus.com/templates/logistics-tracking/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Wayline — Shipments, ETAs, and proof of delivery" />
+  <meta property="og:title" content="Wayline — six sample loads" />
   <meta property="og:description" content="A clean logistics tracking website with loads, hubs, carriers, and shipment timelines." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Wayline — Shipments, ETAs, and proof of delivery" />
+  <meta name="twitter:title" content="Wayline — six sample loads" />
   <meta name="twitter:description" content="A clean logistics tracking website with loads, hubs, carriers, and shipment timelines." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Wayline — Shipments, ETAs, and proof of delivery",
+        "name": "Wayline — six sample loads",
         "description": "Fictional logistics tracking website by Subrahmanyam Poluru. It does not connect to real carriers.",
         "inLanguage": "en",
         "author": {
@@ -122,8 +122,8 @@
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-6 lt-hero-copy lt-reveal">
             <p class="lt-kicker">Harbor Freight Network</p>
-            <h1>Every mile on one load board.</h1>
-            <p>Wayline is the fictional control tower Meera Poluru runs for regional LTL and bonded lanes. Search by reference, read ETAs, and open a milestone timeline—no carrier login required in this demo.</p>
+            <h1>Six sample loads.</h1>
+            <p>The table lists six references. Track opens a timeline written on this page. Nothing is sent to a carrier.</p>
             <form class="lt-track-inline" id="ltTrackForm" action="#shipments">
               <label class="visually-hidden" for="ltTrackInput">Tracking ID</label>
               <input id="ltTrackInput" type="text" placeholder="WL-884021" autocomplete="off" />
@@ -131,18 +131,18 @@
             </form>
             <div class="lt-actions">
               <a class="lt-btn lt-btn-primary" href="#shipments">Open load board</a>
-              <button class="lt-btn lt-btn-ghost" type="button" id="ltAlertBtn">2 exceptions</button>
+              <button class="lt-btn lt-btn-ghost" type="button" id="ltAlertBtn">2 sample exceptions</button>
             </div>
             <ul class="lt-hero-stats">
-              <li><strong>847</strong><span>loads this week</span></li>
-              <li><strong>96.2%</strong><span>on-time hub departures</span></li>
-              <li><strong>18 min</strong><span>avg. exception response</span></li>
+              <li><strong>6</strong><span>Loads on this page</span></li>
+              <li><strong>0</strong><span>GPS pings sent</span></li>
+              <li><strong>0</strong><span>PODs uploaded</span></li>
             </ul>
           </div>
           <div class="col-lg-6 lt-reveal">
             <div class="lt-panel" aria-label="Sample shipment WL-884021">
               <div class="lt-panel-bar">
-                <span>Live sample · WL-884021</span>
+                <span>Sample · WL-884021</span>
                 <span class="lt-badge is-transit">In transit</span>
               </div>
               <div class="lt-route">
@@ -183,8 +183,8 @@
       <div class="container">
         <div class="lt-section-head lt-reveal">
           <p class="lt-kicker">Product</p>
-          <h2>Built for dispatch, not slide decks.</h2>
-          <p>One screen for references, lane health, and proof of delivery. Solid panels, no fluff—operators at Harbor Freight Network use it to answer “where is my freight?” in under ten seconds.</p>
+          <h2>Three cards next to the table.</h2>
+          <p>ETAs, photos, and exceptions are labels. This page does not ping a truck or close an invoice.</p>
         </div>
         <div class="lt-features lt-reveal">
           <article class="lt-card">
@@ -205,24 +205,24 @@
         </div>
         <div class="lt-stats lt-reveal" style="margin-top: 1.4rem;">
           <div class="lt-stat">
-            <p class="lt-stat-label">Cross-dock scans</p>
-            <p class="lt-stat-value">1.2M</p>
-            <p class="lt-stat-meta">last 90 days · sample book</p>
+            <p class="lt-stat-label">Loads on this page</p>
+            <p class="lt-stat-value">6</p>
+            <p class="lt-stat-meta">rows in the table</p>
           </div>
           <div class="lt-stat">
             <p class="lt-stat-label">Carriers connected</p>
-            <p class="lt-stat-value">38</p>
-            <p class="lt-stat-meta">EDI + API · fictional count</p>
+            <p class="lt-stat-value">0</p>
+            <p class="lt-stat-meta">no EDI or API</p>
           </div>
           <div class="lt-stat">
-            <p class="lt-stat-label">POD within 1 hr</p>
-            <p class="lt-stat-value">91%</p>
-            <p class="lt-stat-meta">of delivered loads</p>
+            <p class="lt-stat-label">PODs uploaded</p>
+            <p class="lt-stat-value">0</p>
+            <p class="lt-stat-meta">from this page</p>
           </div>
           <div class="lt-stat">
-            <p class="lt-stat-label">Lanes monitored</p>
-            <p class="lt-stat-value">124</p>
-            <p class="lt-stat-meta">NA · IN · EU corridors</p>
+            <p class="lt-stat-label">Hub cards</p>
+            <p class="lt-stat-value">3</p>
+            <p class="lt-stat-meta">Austin, Hyderabad, Rotterdam</p>
           </div>
         </div>
       </div>
@@ -233,8 +233,8 @@
         <div class="lt-split lt-reveal">
           <div class="lt-section-head">
             <p class="lt-kicker">Load board</p>
-            <h2>Shipments in motion.</h2>
-            <p>Filter by status or search reference, customer, or lane. Click Track to open the milestone timeline.</p>
+            <h2>Six loads on this table.</h2>
+            <p>Filter by status or search a reference. Track opens the timeline. Export downloads the visible rows.</p>
           </div>
           <button class="lt-btn lt-btn-ghost" type="button" id="ltExportBtn"><i class="bi bi-download"></i> Export CSV</button>
         </div>
@@ -391,29 +391,29 @@
           <div class="col-lg-7 lt-reveal">
             <div class="lt-section-head">
               <p class="lt-kicker">Carriers</p>
-              <h2>Partners on the same timeline.</h2>
-              <p>EDI 214 status, API GPS, and manual check calls merge into one event stream per load.</p>
+              <h2>Three carrier names.</h2>
+              <p>None of them receive a status message from this page.</p>
             </div>
             <div class="lt-panel" style="padding: 0.5rem 1.15rem;">
               <div class="lt-row">
                 <span class="lt-avatar" aria-hidden="true">GP</span>
                 <div>
                   <h3>Gulf Parcel · SCAC GLFP</h3>
-                  <p>Last mile in TX/LA · 214 every 15 min · on-time 94%</p>
+                  <p>A name on this page. No status feed is connected.</p>
                 </div>
               </div>
               <div class="lt-row">
                 <span class="lt-avatar" aria-hidden="true">IN</span>
                 <div>
                   <h3>Indus National · SCAC INDL</h3>
-                  <p>NH16 pharma lanes · temp log attached · on-time 97%</p>
+                  <p>A name on this page. No temperature log is attached.</p>
                 </div>
               </div>
               <div class="lt-row">
                 <span class="lt-avatar" aria-hidden="true">NS</span>
                 <div>
                   <h3>North Sea Line · SCAC NSLF</h3>
-                  <p>Bond moves EU-UK · customs docs in portal · on-time 92%</p>
+                  <p>A name on this page. No customs desk is notified.</p>
                 </div>
               </div>
             </div>
@@ -434,8 +434,8 @@
       <div class="container">
         <div class="lt-section-head lt-reveal">
           <p class="lt-kicker">Pricing</p>
-          <h2>Simple tiers for growing fleets.</h2>
-          <p>Fictional plans for the template. No checkout—use Contact to leave a demo note.</p>
+          <h2>Three price labels.</h2>
+          <p>Nothing is charged. The note at the bottom stays on this page.</p>
         </div>
         <div class="lt-plans lt-reveal">
           <article class="lt-plan">
@@ -520,8 +520,8 @@
           <div class="col-lg-5 lt-reveal">
             <div class="lt-section-head">
               <p class="lt-kicker">Contact</p>
-              <h2>Message dispatch.</h2>
-              <p>Leave a note about lanes, EDI, or white-label tracking. Demo only—nothing is emailed.</p>
+              <h2>Leave a note.</h2>
+              <p>The form does not email dispatch.</p>
             </div>
             <p><strong>Ops desk</strong><br />Meera Poluru · meera@wayline.example<br />(512) 555-0144</p>
           </div>
@@ -536,8 +536,8 @@
               <label class="lt-field">Note
                 <textarea name="note" required maxlength="2000" placeholder="Load volume, lanes, or integration needs"></textarea>
               </label>
-              <button class="lt-btn lt-btn-primary" type="submit">Save demo note</button>
-              <p class="lt-form-note">Saved in this browser only.</p>
+              <button class="lt-btn lt-btn-primary" type="submit">Keep this note</button>
+              <p class="lt-form-note">Nothing is stored. Dispatch is not notified.</p>
             </form>
           </div>
         </div>
