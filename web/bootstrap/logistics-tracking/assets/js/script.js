@@ -1,6 +1,3 @@
-/**
- * Wayline — Logistics tracking
- */
 (function () {
   "use strict";
 
@@ -113,24 +110,25 @@
     var pack = data[id] || data["WL-884021"];
     if (title) title.textContent = id;
     if (body) {
-      body.innerHTML =
-        '<p class="lt-timeline-route">' +
-        pack.route +
-        '</p><ol class="lt-timeline-list">' +
-        pack.steps
-          .map(function (s) {
-            return (
-              '<li><span class="lt-timeline-when">' +
-              s.when +
-              '</span><strong>' +
-              s.label +
-              '</strong><span>' +
-              s.detail +
-              '</span></li>'
-            );
-          })
-          .join('') +
-        '</ol>';
+      body.replaceChildren();
+      var route = document.createElement("p");
+      route.className = "lt-timeline-route";
+      route.textContent = pack.route;
+      var list = document.createElement("ol");
+      list.className = "lt-timeline-list";
+      pack.steps.forEach(function (step) {
+        var item = document.createElement("li");
+        var when = document.createElement("span");
+        when.className = "lt-timeline-when";
+        when.textContent = step.when;
+        var label = document.createElement("strong");
+        label.textContent = step.label;
+        var detail = document.createElement("span");
+        detail.textContent = step.detail;
+        item.append(when, label, detail);
+        list.append(item);
+      });
+      body.append(route, list);
     }
     panel?.classList.add("is-open");
     panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -203,7 +201,7 @@
   document.getElementById("ltContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed to dispatch.");
+    showToast("Note kept here", "Dispatch was not notified.");
   });
 
   document.getElementById("ltTimelineClose")?.addEventListener("click", function () {
