@@ -203,7 +203,7 @@
             <p>Delays, missed scans, and temperature excursions surface in one queue with owner and next action.</p>
           </article>
         </div>
-        <div class="lt-stats lt-reveal" style="margin-top: 1.4rem;">
+        <div class="lt-stats lt-stats-gap lt-reveal">
           <div class="lt-stat">
             <p class="lt-stat-label">Loads on this page</p>
             <p class="lt-stat-value">6</p>
@@ -244,7 +244,7 @@
             <span class="visually-hidden">Search loads</span>
             <input id="ltSearch" type="search" placeholder="Reference, lane, or customer" autocomplete="off" />
           </label>
-          <label class="lt-field" style="min-width: 11rem;">
+          <label class="lt-field lt-field-status">
             <span class="visually-hidden">Status</span>
             <select id="ltStatus">
               <option value="all">All statuses</option>
@@ -394,7 +394,7 @@
               <h2>Three carrier names.</h2>
               <p>None of them receive a status message from this page.</p>
             </div>
-            <div class="lt-panel" style="padding: 0.5rem 1.15rem;">
+            <div class="lt-panel lt-panel-tight">
               <div class="lt-row">
                 <span class="lt-avatar" aria-hidden="true">GP</span>
                 <div>
@@ -423,7 +423,7 @@
               <div class="lt-icon"><i class="bi bi-shield-check"></i></div>
               <h3>Audit-ready handoffs</h3>
               <p>Every scan stores who touched the load, which dock, and which device—exportable for customer audits.</p>
-              <p style="margin-top: 0.85rem;">Harbor Freight Network runs SOC-style reviews quarterly; this template shows the read-only view ops shares with shippers.</p>
+              <p class="lt-card-follow">This page does not store a scan or export an audit.</p>
             </div>
           </div>
         </div>
@@ -526,7 +526,7 @@
             <p><strong>Ops desk</strong><br />Meera Poluru · meera@wayline.example<br />(512) 555-0144</p>
           </div>
           <div class="col-lg-7 lt-reveal">
-            <form class="lt-form lt-panel" style="padding: 1.35rem 1.3rem;" id="ltContactForm">
+            <form class="lt-form lt-panel" id="ltContactForm">
               <label class="lt-field">Name
                 <input name="name" required maxlength="120" placeholder="Your name" />
               </label>
