@@ -34,10 +34,23 @@
     });
   }
 
-  var joinForm = document.querySelector(".lcf-form");
+  var joinForm = document.getElementById("lcfJoinForm");
+  var joinNote = document.getElementById("lcfJoinNote");
   if (joinForm) {
     joinForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!joinForm.checkValidity()) {
+        joinForm.classList.add("was-validated");
+        return;
+      }
+      var name = document.getElementById("lcfName");
+      var who = name && name.value.trim() ? name.value.trim() : "This note";
+      if (joinNote) {
+        joinNote.hidden = false;
+        joinNote.textContent = who + " was not added to a forum.";
+      }
+      joinForm.reset();
+      joinForm.classList.remove("was-validated");
     });
   }
 })();
