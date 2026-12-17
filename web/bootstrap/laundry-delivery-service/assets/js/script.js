@@ -35,10 +35,23 @@
     });
   }
 
-  var scheduleForm = document.querySelector(".lds-form");
+  var scheduleForm = document.getElementById("ldsPickupForm");
+  var scheduleNote = document.getElementById("ldsPickupNote");
   if (scheduleForm) {
     scheduleForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (!scheduleForm.checkValidity()) {
+        scheduleForm.classList.add("was-validated");
+        return;
+      }
+      var name = document.getElementById("ldsName");
+      var who = name && name.value.trim() ? name.value.trim() : "This note";
+      if (scheduleNote) {
+        scheduleNote.hidden = false;
+        scheduleNote.textContent = who + " was not booked. No driver was notified.";
+      }
+      scheduleForm.reset();
+      scheduleForm.classList.remove("was-validated");
     });
   }
 })();
