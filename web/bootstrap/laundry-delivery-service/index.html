@@ -422,22 +422,25 @@
               <p class="lds-cta-lead mb-0">The fields stay on the page. No driver is notified and no text is sent.</p>
             </div>
             <div class="col-lg-6">
-              <form class="lds-form" action="#" method="get" novalidate>
+              <form class="lds-form" id="ldsPickupForm" novalidate>
                 <div class="row g-3">
                   <div class="col-sm-6">
                     <label class="form-label" for="ldsName">Name</label>
-                    <input class="form-control lds-input" type="text" id="ldsName" name="name" placeholder="Your name" autocomplete="name" />
+                    <input class="form-control lds-input" type="text" id="ldsName" name="name" placeholder="Your name" autocomplete="name" required />
                   </div>
                   <div class="col-sm-6">
                     <label class="form-label" for="ldsZip">ZIP code</label>
-                    <input class="form-control lds-input" type="text" id="ldsZip" name="zip" placeholder="12345" inputmode="numeric" autocomplete="postal-code" />
+                    <input class="form-control lds-input" type="text" id="ldsZip" name="zip" placeholder="12345" inputmode="numeric" autocomplete="postal-code" required />
                   </div>
                   <div class="col-12">
                     <label class="form-label" for="ldsEmail">Email</label>
-                    <input class="form-control lds-input" type="email" id="ldsEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                    <input class="form-control lds-input" type="email" id="ldsEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
                   </div>
                   <div class="col-12">
-                    <button class="btn lds-btn lds-btn-primary w-100" type="submit">Schedule my pickup</button>
+                    <button class="btn lds-btn lds-btn-primary w-100" type="submit">Keep this note</button>
+                  </div>
+                  <div class="col-12">
+                    <p class="lds-muted mb-0" id="ldsPickupNote" role="status" hidden></p>
                   </div>
                 </div>
               </form>
