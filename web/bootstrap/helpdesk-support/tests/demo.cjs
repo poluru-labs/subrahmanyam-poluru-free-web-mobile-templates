@@ -29,6 +29,6 @@ navigate('overview');click('[data-action="range"][data-value="Custom"]');submit(
 assert.equal(app.businessDeadline(2,new Date('2026-09-18T21:00:00Z')),'2026-09-21T15:00:00.000Z');
 assert.equal(app.businessDeadline(2,new Date('2026-10-30T21:00:00Z')),'2026-11-02T16:00:00.000Z');
 for(const t of app.db.tickets){if(t.resolved)assert.ok(new Date(t.resolved)>=new Date(t.created),'Resolution must follow creation')}
-const saved=JSON.parse(w.localStorage.getItem('hlp-dsk-v1'));assert.equal(saved.tickets.length,38);assert.equal(saved.settings.name,'Poluru Support');assert.equal(errors.length,0,errors.map(String).join('\n'));
+const saved=JSON.parse(w.localStorage.getItem('hlp-dsk-v2'));assert.equal(saved.tickets.length,38);assert.equal(saved.settings.name,'Poluru Support');assert.equal(errors.length,0,errors.map(String).join('\n'));
 console.log('Passed: 16 routes, seed counts, ticket create/reply/note/properties/resolve/reopen, bulk assignment, filters and empty state, article draft/preview/publish/feedback, chat send/conversion, validation, date ranges, local persistence.');
 w.close();

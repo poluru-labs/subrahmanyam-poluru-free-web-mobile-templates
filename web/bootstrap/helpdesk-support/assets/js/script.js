@@ -97,7 +97,7 @@ function seed() {
         ),
         response: 9 + (i % 24),
         resolution: 2 + (i % 9),
-        csat: 88 + (i % 12),
+        csat: 0,
         slaMet: status === "Resolved" ? i % 11 !== 0 : i !== 3,
         resolved:
           status === "Resolved"
@@ -113,7 +113,7 @@ function seed() {
         messages: [
           {
             author: ["Poluru", "Subbu", "Subra", "Anu", "Ravi", "Meera"][i % 6],
-            text: `Hi team, I need help with ${subject.toLowerCase()}. Could you please take a look? Thank you!`,
+            text: subject + ". Sample note on this page.",
             type: "public",
             time: stamp(
               new Date(now.getTime() - (i % 14) * DAY - 12 * 3600000),
@@ -147,15 +147,12 @@ function seed() {
       id: i + 1,
       title,
       category: categories[[3, 3, 0, 0, 1, 1, 2, 2, 4, 0, 3, 4][i]],
-      excerpt: [
-        "A step-by-step guide to get you back on track.",
-        "Everything you need to know, all in one place.",
-      ][i % 2],
-      body: `${title}\n\nBefore you begin\nMake sure you are signed in to your workspace and have access to the email address associated with your account.\n\nStep 1 · Open your workspace settings\nSelect your profile in the top-right corner, then choose Workspace settings.\n\nStep 2 · Review your options\nOpen the relevant section and follow the prompts. For password resets, choose Account Access and request a reset link. For billing, open Billing and select the invoice or plan you need.\n\nStep 3 · Save and verify\nSave your changes, then refresh the page to confirm everything looks right.\n\nStill need a hand?\nOur support team is happy to help. Create a ticket and include the steps you have already tried.`,
+      excerpt: "A label on this page.",
+      body: title + "\n\nSample article on this page. Nothing is emailed.",
       status: i === 10 ? "Draft" : "Published",
       updated: stamp(new Date(now.getTime() - (i + 1) * DAY)),
-      helpful: 92 + (i % 7),
-      votes: 30 + i,
+      helpful: 0,
+      votes: 0,
     })),
     chats: Array.from({ length: 8 }, (_, i) => ({
       id: i + 1,
@@ -167,9 +164,9 @@ function seed() {
         {
           author: names[i % 6],
           text: [
-            "Hi! I need some help with my account.",
-            "Can you help me download my invoice?",
-            "Thanks for getting back to me!",
+            "Sample note about the account.",
+            "Sample note about an invoice.",
+            "Sample note on this page.",
           ][i % 3],
           time: stamp(new Date(now.getTime() - i * 600000)),
         },
@@ -197,7 +194,7 @@ function seed() {
       categories: categories.join(", "),
       priorities: "Low, Medium, High, Urgent",
       canned:
-        "Thanks for reaching out! I’m looking into this and will get back to you shortly.",
+        "Sample reply. Nothing is emailed.",
     },
     policies: [
       { priority: "Urgent", response: 1, resolution: 4 },
@@ -210,7 +207,7 @@ function seed() {
 }
 let db;
 try {
-  db = JSON.parse(localStorage.getItem("hlp-dsk-v1")) || seed();
+  db = JSON.parse(localStorage.getItem("hlp-dsk-v2")) || seed();
 } catch {
   db = seed();
 }
@@ -238,7 +235,7 @@ let state = {
   charts = [];
 function save() {
   try {
-    localStorage.setItem("hlp-dsk-v1", JSON.stringify(db));
+    localStorage.setItem("hlp-dsk-v2", JSON.stringify(db));
   } catch {
     toast(
       "Storage is unavailable or full. Changes will last only for this session.",
@@ -374,11 +371,8 @@ function stats(t) {
       : 0,
   };
 }
-function diff(a, b, suffix = "") {
-  return `${a >= b ? "↑" : "↓"} ${Math.abs(a - b)}${suffix}`;
-}
 function ranges() {
-  return `<div class="hlp-dsk-filter-row"><div class="hlp-dsk-segments">${["Today", "Last 7 Days", "Last 30 Days", "Custom"].map((s) => `<button data-action="range" data-value="${s}" class="${state.range === s ? "hlp-dsk-active" : ""}">${s === "Custom" ? icon("calendar4-week") + " " : ""}${s}</button>`).join("")}</div><div class="hlp-dsk-live-label"><span class="hlp-dsk-dot"></span> Updated just now ${icon("arrow-repeat")}</div></div>`;
+  return `<div class="hlp-dsk-filter-row"><div class="hlp-dsk-segments">${["Today", "Last 7 Days", "Last 30 Days", "Custom"].map((s) => `<button data-action="range" data-value="${s}" class="${state.range === s ? "hlp-dsk-active" : ""}">${s === "Custom" ? icon("calendar4-week") + " " : ""}${s}</button>`).join("")}</div><div class="hlp-dsk-live-label"><span class="hlp-dsk-dot"></span> Sample rows</div></div>`;
 }
 function sidebar(page) {
   let nav = (id, label, ic, count = "", sub = false) =>
@@ -407,31 +401,30 @@ function workload(limit = 4) {
 }
 function overview() {
   let t = periodTickets(),
-    s = stats(t),
-    p = stats(periodTickets(true));
+    s = stats(t);
   return (
     header(
-      "A little clarity. A lot of progress.",
-      "Here’s what’s happening with your support team today.",
+      "Thirty-six sample tickets.",
+      "Counts from the rows in this browser. Nothing is emailed.",
       btn("Export", "export", "download") +
         btn("New ticket", "new-ticket", "plus-lg", true),
     ) +
     ranges() +
-    `<div class="hlp-dsk-kpis">${metric("Open Tickets", s.open, diff(s.open, p.open), "inbox")}${metric("Unassigned Tickets", s.unassigned, diff(s.unassigned, p.unassigned), "person-dash")}${metric("Avg. First Response", s.response + '<span style="font-size:18px;font-weight:500"> min</span>', diff(s.response, p.response, " min"), "stopwatch")}${metric("Resolution Rate", s.rate + "%", diff(s.rate, p.rate, " pts"), "check2-circle")}${metric("SLA Compliance", s.sla + "%", diff(s.sla, p.sla, " pts"), "shield-check")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Ticket activity", "A look at incoming tickets and resolutions", `<div class="hlp-dsk-legend"><span>Created</span><span>Resolved</span></div>`)}<div class="hlp-dsk-chart hlp-dsk-chart-large"><canvas id="trend" aria-label="Created and resolved tickets over time" role="img"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Tickets by category", "Where your customers need a hand", icon("three-dots"))}<div class="hlp-dsk-donut-wrap"><canvas id="category-chart" aria-label="Ticket category distribution" role="img"></canvas><div class="hlp-dsk-donut-center"><strong>${t.length}</strong><span class="hlp-dsk-small">Total tickets</span></div></div><div class="hlp-dsk-category-legend">${ticketCategories()
+    `<div class="hlp-dsk-kpis">${metric("Open tickets", s.open, "On this page", "inbox")}${metric("Unassigned", s.unassigned, "On this page", "person-dash")}${metric("In this date range", t.length, "Created dates", "stopwatch")}${metric("Resolved in range", t.filter((x) => x.status === "Resolved").length, "Status on the row", "check2-circle")}${metric("Marked on time", t.filter((x) => x.slaMet).length, "Sample flag", "shield-check")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Ticket activity", "Created and resolved counts", `<div class="hlp-dsk-legend"><span>Created</span><span>Resolved</span></div>`)}<div class="hlp-dsk-chart hlp-dsk-chart-large"><canvas id="trend" aria-label="Created and resolved tickets over time" role="img"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Tickets by category", "Counts by category", icon("three-dots"))}<div class="hlp-dsk-donut-wrap"><canvas id="category-chart" aria-label="Ticket category distribution" role="img"></canvas><div class="hlp-dsk-donut-center"><strong>${t.length}</strong><span class="hlp-dsk-small">Total tickets</span></div></div><div class="hlp-dsk-category-legend">${ticketCategories()
       .map(
         (c, i) =>
           `<div><span class="hlp-dsk-swatch" style="background:${colors[i % colors.length]}"></span>${c}<strong>${t.filter((x) => x.category === c).length}</strong></div>`,
       )
       .join(
         "",
-      )}</div></section></div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card hlp-dsk-urgent">${cardHead('Needs your attention <span class="hlp-dsk-badge hlp-dsk-badge-red ms-1">' + db.tickets.filter((x) => x.status !== "Resolved" && ["High", "Urgent"].includes(x.priority)).length + "</span>", "High-priority tickets that could use a little extra care", '<a class="hlp-dsk-link" href="#high-priority">View all tickets ' + icon("arrow-right") + "</a>")}${urgentTable(db.tickets.filter((x) => x.status !== "Resolved" && ["High", "Urgent"].includes(x.priority)).slice(0, 4))}</section><section class="hlp-dsk-card">${cardHead("Team workload", "Keeping the work balanced", '<a class="hlp-dsk-link" href="#agents">View team ' + icon("arrow-right") + "</a>")}${workload()}<div class="hlp-dsk-card-foot"><span><span class="hlp-dsk-dot"></span> ${db.agents.filter((a) => a.availability === "Online").length} agents online</span><span>${db.agents.length} total agents</span></div></section></div><div class="hlp-dsk-grid-bottom"><section class="hlp-dsk-card">${cardHead("Conversations, everywhere", "Ticket volume by channel")}<div class="hlp-dsk-chart" style="height:185px"><canvas id="channel-chart" role="img" aria-label="Ticket volume by channel"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Recent activity", "The latest from your support workspace", `<button class="hlp-dsk-link" data-action="activity">View all ${icon("arrow-right")}</button>`)}<div class="hlp-dsk-activity">${activityRows(db.activity.slice(0, 3))}</div></section></div>`
+      )}</div></section></div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card hlp-dsk-urgent">${cardHead('High and urgent <span class="hlp-dsk-badge hlp-dsk-badge-red ms-1">' + db.tickets.filter((x) => x.status !== "Resolved" && ["High", "Urgent"].includes(x.priority)).length + "</span>", "High and urgent rows", '<a class="hlp-dsk-link" href="#high-priority">View all tickets ' + icon("arrow-right") + "</a>")}${urgentTable(db.tickets.filter((x) => x.status !== "Resolved" && ["High", "Urgent"].includes(x.priority)).slice(0, 4))}</section><section class="hlp-dsk-card">${cardHead("Team workload", "Open rows by name", '<a class="hlp-dsk-link" href="#agents">View team ' + icon("arrow-right") + "</a>")}${workload()}<div class="hlp-dsk-card-foot"><span><span class="hlp-dsk-dot"></span> ${db.agents.filter((a) => a.availability === "Online").length} agents online</span><span>${db.agents.length} total agents</span></div></section></div><div class="hlp-dsk-grid-bottom"><section class="hlp-dsk-card">${cardHead("Rows by channel", "Ticket volume by channel")}<div class="hlp-dsk-chart" style="height:185px"><canvas id="channel-chart" role="img" aria-label="Ticket volume by channel"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Recent activity", "Latest lines on this page", `<button class="hlp-dsk-link" data-action="activity">View all ${icon("arrow-right")}</button>`)}<div class="hlp-dsk-activity">${activityRows(db.activity.slice(0, 3))}</div></section></div>`
   );
 }
 function activityRows(a) {
   return a
     .map(
       (x, i) =>
-        `<div class="hlp-dsk-activity-row">${avatar(x.text.split(" ")[0], i)}<div>${esc(x.text)}<div class="hlp-dsk-small">Customer support workspace</div></div><small>${time(x.time)}</small></div>`,
+        `<div class="hlp-dsk-activity-row">${avatar(x.text.split(" ")[0], i)}<div>${esc(x.text)}<div class="hlp-dsk-small">Sample row</div></div><small>${time(x.time)}</small></div>`,
     )
     .join("");
 }
@@ -479,7 +472,7 @@ function tickets() {
   return (
     header(
       state.queue,
-      "Every conversation, organized. Give each customer the support they deserve.",
+      "Filter the sample rows. Replies stay on this page.",
       btn("Export", "export", "download") +
         btn("New ticket", "new-ticket", "plus-lg", true),
     ) +
@@ -505,7 +498,7 @@ function detail(id) {
         `data-id="${t.id}"`,
       ) + btn("Escalate", "escalate", "flag", false, `data-id="${t.id}"`),
     ) +
-    `<div class="hlp-dsk-two-col"><section class="hlp-dsk-card hlp-dsk-pad"><div class="d-flex justify-content-between"><h2>Conversation</h2>${badge(t.status)}</div>${t.messages.map((m) => `<div class="hlp-dsk-message ${m.type === "note" ? "hlp-dsk-note" : ""}"><strong>${esc(m.author)}</strong> <span class="hlp-dsk-badge ${m.type === "note" ? "hlp-dsk-badge-amber" : ""}">${m.type === "note" ? "Internal note · team only" : "Public message"}</span><p class="mb-0 mt-2" style="white-space:pre-wrap">${esc(m.text)}</p>${m.attachment ? `<div>${icon("paperclip")} ${esc(m.attachment)}</div>` : ""}<small>${date(m.time)} at ${time(m.time)}</small></div>`).join("")}<form class="hlp-dsk-form" id="reply-form" data-id="${t.id}"><div class="d-flex gap-3">${selectField("Reply type", "type", ["Public reply", "Internal note"], "Public reply")}<label>Canned response<select id="canned"><option value="">Choose a saved reply</option><option value="default">Thanks for reaching out</option><option value="article">Share password guide</option></select></label></div><label for="reply">Message<textarea id="reply" name="message" rows="4" required placeholder="Write a thoughtful reply…"></textarea></label><label>Attachment <span class="hlp-dsk-small">(demo: file name only)</span><input name="attachment" type="file"></label><button class="hlp-dsk-btn hlp-dsk-primary">${icon("send")} Send message</button></form><hr style="border-color:#dfe5ed"><h3>Activity history</h3>${t.history.map((x) => `<p class="hlp-dsk-small">${icon("clock-history")} ${esc(x)}</p>`).join("")}</section><aside><section class="hlp-dsk-card hlp-dsk-pad mb-3"><h2 class="mb-3">Customer information</h2><div class="d-flex gap-3 align-items-center">${avatar(t.customer)}<div><strong>${esc(t.customer)}</strong><div class="hlp-dsk-small">${esc(t.email)}</div></div></div><p class="hlp-dsk-small mt-3 mb-0">Help workspace · Customer since 2025</p></section><section class="hlp-dsk-card hlp-dsk-pad mb-3"><h2 class="mb-3">Ticket properties</h2><form id="ticket-properties" class="hlp-dsk-form" data-id="${t.id}">${selectField("Assigned agent", "agent", ["Unassigned", ...names], t.agent)}${selectField("Priority", "priority", priorities(), t.priority)}${selectField(
+    `<div class="hlp-dsk-two-col"><section class="hlp-dsk-card hlp-dsk-pad"><div class="d-flex justify-content-between"><h2>Conversation</h2>${badge(t.status)}</div>${t.messages.map((m) => `<div class="hlp-dsk-message ${m.type === "note" ? "hlp-dsk-note" : ""}"><strong>${esc(m.author)}</strong> <span class="hlp-dsk-badge ${m.type === "note" ? "hlp-dsk-badge-amber" : ""}">${m.type === "note" ? "Internal note · team only" : "Public message"}</span><p class="mb-0 mt-2" style="white-space:pre-wrap">${esc(m.text)}</p>${m.attachment ? `<div>${icon("paperclip")} ${esc(m.attachment)}</div>` : ""}<small>${date(m.time)} at ${time(m.time)}</small></div>`).join("")}<form class="hlp-dsk-form" id="reply-form" data-id="${t.id}"><div class="d-flex gap-3">${selectField("Reply type", "type", ["Public reply", "Internal note"], "Public reply")}<label>Canned response<select id="canned"><option value="">Choose a saved reply</option><option value="default">Sample reply</option><option value="article">Share password guide</option></select></label></div><label for="reply">Message<textarea id="reply" name="message" rows="4" required placeholder="A note for this page."></textarea></label><label>Attachment <span class="hlp-dsk-small">(demo: file name only)</span><input name="attachment" type="file"></label><button class="hlp-dsk-btn hlp-dsk-primary">${icon("send")} Keep this note</button></form><hr style="border-color:#dfe5ed"><h3>Activity history</h3>${t.history.map((x) => `<p class="hlp-dsk-small">${icon("clock-history")} ${esc(x)}</p>`).join("")}</section><aside><section class="hlp-dsk-card hlp-dsk-pad mb-3"><h2 class="mb-3">Customer information</h2><div class="d-flex gap-3 align-items-center">${avatar(t.customer)}<div><strong>${esc(t.customer)}</strong><div class="hlp-dsk-small">${esc(t.email)}</div></div></div><p class="hlp-dsk-small mt-3 mb-0">Sample address.</p></section><section class="hlp-dsk-card hlp-dsk-pad mb-3"><h2 class="mb-3">Ticket properties</h2><form id="ticket-properties" class="hlp-dsk-form" data-id="${t.id}">${selectField("Assigned agent", "agent", ["Unassigned", ...names], t.agent)}${selectField("Priority", "priority", priorities(), t.priority)}${selectField(
       "Category",
       "category",
       db.settings.categories.split(",").map((x) => x.trim()),
@@ -524,15 +517,15 @@ function detail(id) {
 function agents() {
   return (
     header(
-      "Good support starts with a great team.",
-      "People, availability, and workloads — all in one place.",
+      "Six names.",
+      "Availability is a label on the card.",
       btn("Assign tickets", "bulk-agent-all", "person-plus", true),
     ) +
     `<div class="hlp-dsk-agent-grid">${db.agents
       .map((a, i) => {
         let t = db.tickets.filter((t) => t.agent === a.name),
           s = stats(t);
-        return `<section class="hlp-dsk-card hlp-dsk-agent-card"><div class="d-flex justify-content-between align-items-center">${avatar(a.name, i)}${badge(a.availability)}</div><h2 class="mt-3">${a.name}</h2><div class="hlp-dsk-small mt-1">${a.team}</div><div class="hlp-dsk-agent-stats"><div><strong>${s.open}</strong><small>Assigned</small></div><div><strong>${t.length - s.open}</strong><small>Resolved</small></div><div><strong>${s.csat}%</strong><small>CSAT</small></div></div>${btn("View profile", "agent-profile", "person", false, `data-value="${a.name}"`)}</section>`;
+        return `<section class="hlp-dsk-card hlp-dsk-agent-card"><div class="d-flex justify-content-between align-items-center">${avatar(a.name, i)}${badge(a.availability)}</div><h2 class="mt-3">${a.name}</h2><div class="hlp-dsk-small mt-1">${a.team}</div><div class="hlp-dsk-agent-stats"><div><strong>${s.open}</strong><small>Assigned</small></div><div><strong>${t.length - s.open}</strong><small>Resolved</small></div><div><strong>${s.csat ? s.csat + "%" : "—"}</strong><small>Rated</small></div></div>${btn("View profile", "agent-profile", "person", false, `data-value="${a.name}"`)}</section>`;
       })
       .join(
         "",
@@ -540,11 +533,11 @@ function agents() {
   );
 }
 function performanceTable(t) {
-  return `<section class="hlp-dsk-card">${cardHead("Agent performance", "Calculated from the selected ticket records")}<div class="hlp-dsk-table-wrap mt-3"><table class="hlp-dsk-table"><thead><tr><th>Agent / Team</th><th>Availability</th><th>Assigned</th><th>Resolved</th><th>Avg. response</th><th>CSAT</th></tr></thead><tbody>${db.agents
+  return `<section class="hlp-dsk-card">${cardHead("Agent performance", "Calculated from the selected ticket records")}<div class="hlp-dsk-table-wrap mt-3"><table class="hlp-dsk-table"><thead><tr><th>Agent / Team</th><th>Availability</th><th>Assigned</th><th>Resolved</th><th>Avg. response</th><th>Rated</th></tr></thead><tbody>${db.agents
     .map((a, i) => {
       let at = t.filter((x) => x.agent === a.name),
         s = stats(at);
-      return `<tr><td><strong>${a.name}</strong><div class="hlp-dsk-small">${a.team}</div></td><td>${badge(a.availability)}</td><td>${s.open}</td><td>${at.length - s.open}</td><td>${s.response} min</td><td>${s.csat}%</td></tr>`;
+      return `<tr><td><strong>${a.name}</strong><div class="hlp-dsk-small">${a.team}</div></td><td>${badge(a.availability)}</td><td>${s.open}</td><td>${at.length - s.open}</td><td>${s.response} min</td><td>${s.csat ? s.csat + "%" : "—"}</td></tr>`;
     })
     .join("")}</tbody></table></div></section>`;
 }
@@ -558,11 +551,11 @@ function slaPage() {
     breached = risk.filter((t) => new Date(t.deadline) < new Date());
   return (
     header(
-      "Keep every promise.",
-      "Stay ahead of deadlines and deliver support your customers can count on.",
+      "Sample deadlines.",
+      "Hours on the policy cards. Nothing is emailed.",
       btn("Edit SLA policies", "policies", "sliders", true),
     ) +
-    `<div class="hlp-dsk-kpis hlp-dsk-report-kpis">${metric("SLA Compliance", s.sla + "%", "Current workspace", "shield-check")}${metric("At-Risk Tickets", risk.length - breached.length, "Under 4 hours left", "alarm")}${metric("Breached Tickets", breached.length, "Needs attention", "exclamation-triangle")}${metric("Avg. Resolution", s.resolution + " h", "Resolved tickets", "stopwatch")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Compliance trend", "SLA adherence by ticket creation date")}<div class="hlp-dsk-chart"><canvas id="sla-trend" role="img" aria-label="SLA compliance trend"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Breaches by priority", "Across the entire workspace")}<div class="hlp-dsk-chart"><canvas id="breach-chart" role="img" aria-label="Breaches by priority"></canvas></div></section></div><section class="hlp-dsk-card mb-4">${cardHead("Approaching deadlines", "Take action before customers have to follow up")}<div class="hlp-dsk-table-wrap mt-3"><table class="hlp-dsk-table"><thead><tr><th>Ticket</th><th>Priority</th><th>Agent</th><th>Time remaining</th><th>Action</th></tr></thead><tbody>${risk.map((t) => `<tr><td><a href="#ticket/${t.id}"><strong>HD-${t.id} · ${esc(t.subject)}</strong></a></td><td>${badge(t.priority)}</td><td>${t.agent}</td><td>${sla(t)}</td><td>${btn("Escalate", "escalate", "arrow-up-right", false, `data-id="${t.id}"`)}</td></tr>`).join("") || '<tr><td colspan="5" class="hlp-dsk-empty">All deadlines are on track.</td></tr>'}</tbody></table></div></section><section class="hlp-dsk-card hlp-dsk-pad"><h2>Workspace SLA policies</h2><p class="hlp-dsk-small mt-2">${esc(db.settings.days)} · ${esc(db.settings.start)}–${esc(db.settings.end)} · ${esc(db.settings.timezone)}. Policies apply to new tickets in business hours.</p><div class="d-flex gap-4 flex-wrap mt-4">${db.policies.map((p) => `<div><h3>${badge(p.priority)}</h3><p>${p.response}h first response<br>${p.resolution}h resolution</p></div>`).join("")}</div></section>`
+    `<div class="hlp-dsk-kpis hlp-dsk-report-kpis">${metric("Marked on time", db.tickets.filter((x) => x.slaMet).length, "Sample flag on the row", "shield-check")}${metric("At-Risk Tickets", risk.length - breached.length, "Under 4 hours left", "alarm")}${metric("Breached Tickets", breached.length, "Needs attention", "exclamation-triangle")}${metric("Avg. Resolution", s.resolution + " h", "Resolved tickets", "stopwatch")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Compliance trend", "SLA adherence by ticket creation date")}<div class="hlp-dsk-chart"><canvas id="sla-trend" role="img" aria-label="SLA compliance trend"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Breaches by priority", "Across the entire workspace")}<div class="hlp-dsk-chart"><canvas id="breach-chart" role="img" aria-label="Breaches by priority"></canvas></div></section></div><section class="hlp-dsk-card mb-4">${cardHead("Approaching deadlines", "Open rows inside four hours")}<div class="hlp-dsk-table-wrap mt-3"><table class="hlp-dsk-table"><thead><tr><th>Ticket</th><th>Priority</th><th>Agent</th><th>Time remaining</th><th>Action</th></tr></thead><tbody>${risk.map((t) => `<tr><td><a href="#ticket/${t.id}"><strong>HD-${t.id} · ${esc(t.subject)}</strong></a></td><td>${badge(t.priority)}</td><td>${t.agent}</td><td>${sla(t)}</td><td>${btn("Escalate", "escalate", "arrow-up-right", false, `data-id="${t.id}"`)}</td></tr>`).join("") || '<tr><td colspan="5" class="hlp-dsk-empty">No open rows inside four hours.</td></tr>'}</tbody></table></div></section><section class="hlp-dsk-card hlp-dsk-pad"><h2>Workspace SLA policies</h2><p class="hlp-dsk-small mt-2">${esc(db.settings.days)} · ${esc(db.settings.start)}–${esc(db.settings.end)} · ${esc(db.settings.timezone)}. Policies apply to new tickets in business hours.</p><div class="d-flex gap-4 flex-wrap mt-4">${db.policies.map((p) => `<div><h3>${badge(p.priority)}</h3><p>${p.response}h first response<br>${p.resolution}h resolution</p></div>`).join("")}</div></section>`
   );
 }
 function knowledge() {
@@ -577,11 +570,11 @@ function knowledge() {
   );
   return (
     header(
-      "Answers that go a little further.",
-      "A shared home for helpful guides, thoughtful answers, and team knowledge.",
+      "Twelve sample articles.",
+      "The text stays on this page.",
       btn("Create article", "new-article", "plus-lg", true),
     ) +
-    `<div class="hlp-dsk-filter-row"><label class="hlp-dsk-search">${icon("search")}<input id="kb-search" placeholder="Search your knowledge base…" aria-label="Search articles" value="${esc(state.kbQuery)}"></label>${select("kb", ["All articles", ...categories, "Draft", "Published"], state.kb)}</div><div class="hlp-dsk-article-grid">${a.map((a) => `<article class="hlp-dsk-card hlp-dsk-article">${icon("file-earmark-text")}<div class="d-flex justify-content-between"><span class="hlp-dsk-small">${a.category}</span>${badge(a.status)}</div><h2><a href="#article/${a.id}">${esc(a.title)}</a></h2><p>${esc(a.excerpt)}</p><div class="hlp-dsk-article-meta"><span>Updated ${date(a.updated)}</span><span>${icon("hand-thumbs-up")} ${a.helpful}%</span></div></article>`).join("") || '<div class="hlp-dsk-empty">No articles found. Try a different search or create an article.</div>'}</div>`
+    `<div class="hlp-dsk-filter-row"><label class="hlp-dsk-search">${icon("search")}<input id="kb-search" placeholder="Search your knowledge base…" aria-label="Search articles" value="${esc(state.kbQuery)}"></label>${select("kb", ["All articles", ...categories, "Draft", "Published"], state.kb)}</div><div class="hlp-dsk-article-grid">${a.map((a) => `<article class="hlp-dsk-card hlp-dsk-article">${icon("file-earmark-text")}<div class="d-flex justify-content-between"><span class="hlp-dsk-small">${a.category}</span>${badge(a.status)}</div><h2><a href="#article/${a.id}">${esc(a.title)}</a></h2><p>${esc(a.excerpt)}</p><div class="hlp-dsk-article-meta"><span>Updated ${date(a.updated)}</span><span>${a.votes ? icon("hand-thumbs-up") + " " + a.helpful + "%" : "No votes"}</span></div></article>`).join("") || '<div class="hlp-dsk-empty">No articles found. Try a different search or create an article.</div>'}</div>`
   );
 }
 function article(id) {
@@ -599,7 +592,7 @@ function article(id) {
         `data-id="${a.id}"`,
       ) + btn("Delete", "delete-article", "trash", false, `data-id="${a.id}"`),
     ) +
-    `<article class="hlp-dsk-card hlp-dsk-pad"><div class="hlp-dsk-prose">${badge(a.status)}<div class="mt-4">${esc(a.body)}</div><hr><h3>Was this article helpful?</h3><div class="d-flex gap-2">${btn("Yes, helpful", "feedback", "hand-thumbs-up", false, `data-id="${a.id}" data-value="yes" ${db.feedback[a.id] ? "disabled" : ""}`)}${btn("Not quite", "feedback", "hand-thumbs-down", false, `data-id="${a.id}" data-value="no" ${db.feedback[a.id] ? "disabled" : ""}`)}</div><p class="hlp-dsk-small">${db.feedback[a.id] ? "Thank you for your feedback." : a.helpful + "% found this helpful"}</p><h3>Related articles</h3>${db.articles
+    `<article class="hlp-dsk-card hlp-dsk-pad"><div class="hlp-dsk-prose">${badge(a.status)}<div class="mt-4">${esc(a.body)}</div><hr><h3>Was this article helpful?</h3><div class="d-flex gap-2">${btn("Yes, helpful", "feedback", "hand-thumbs-up", false, `data-id="${a.id}" data-value="yes" ${db.feedback[a.id] ? "disabled" : ""}`)}${btn("Not quite", "feedback", "hand-thumbs-down", false, `data-id="${a.id}" data-value="no" ${db.feedback[a.id] ? "disabled" : ""}`)}</div><p class="hlp-dsk-small">${db.feedback[a.id] ? "Vote kept on this page." : a.votes ? a.helpful + "% of votes on this page" : "No votes on this page."}</p><h3>Related articles</h3>${db.articles
       .filter(
         (x) =>
           x.id !== a.id &&
@@ -623,11 +616,11 @@ function chat() {
   }
   return (
     header(
-      "Every conversation matters.",
-      "Connect with your customers in real time. Messages are simulated locally.",
+      "Eight sample chats.",
+      "A reply stays in this browser.",
       btn("Simulate incoming", "simulate-chat", "chat-dots"),
     ) +
-    `<section class="hlp-dsk-card"><div class="hlp-dsk-toolbar"><div class="hlp-dsk-segments">${["Active", "Waiting", "Closed"].map((v) => `<button data-action="chat-view" data-value="${v}" class="${state.chatView === v ? "hlp-dsk-active" : ""}">${v} (${db.chats.filter((c) => c.status === v).length})</button>`).join("")}</div></div><div class="hlp-dsk-chat-layout"><div class="hlp-dsk-chat-inbox">${list.map((c) => `<button class="hlp-dsk-chat-contact ${c.id === state.chat ? "hlp-dsk-active" : ""}" data-action="chat-select" data-id="${c.id}">${avatar(c.customer, c.id)}<div class="flex-grow-1"><strong>${c.customer}</strong><p class="hlp-dsk-small my-1">${esc(c.messages.at(-1).text.slice(0, 34))}…</p><span class="hlp-dsk-small">${time(c.messages.at(-1).time)}</span></div>${c.unread ? badge(c.unread) : ""}</button>`).join("") || '<div class="hlp-dsk-empty">No conversations.</div>'}</div>${c ? `<div class="hlp-dsk-chat-body"><div class="d-flex justify-content-between align-items-center pb-3 border-bottom"><div><h2>${c.customer}</h2><span class="hlp-dsk-small"><span class="hlp-dsk-dot"></span>Online · Demo conversation</span></div>${btn(c.status === "Closed" ? "Reopen" : "Close", "chat-close", "check2", false, `data-id="${c.id}"`)}</div><div class="hlp-dsk-chat-messages">${c.messages.map((m) => `<div class="hlp-dsk-message ${m.author === "You" ? "hlp-dsk-outgoing" : ""}"><strong>${m.author}</strong><div>${esc(m.text)}</div><small>${time(m.time)}</small></div>`).join("")}</div><form id="chat-form" class="hlp-dsk-form" data-id="${c.id}"><label>Quick reply<select id="chat-quick"><option value="">Choose a quick reply</option><option>${esc(db.settings.canned)}</option><option>Happy to help! Could you share a little more detail?</option></select></label><label>Message<textarea name="message" id="chat-message" rows="2" required placeholder="Write your message…" ${c.status === "Closed" ? "disabled" : ""}></textarea></label><button class="hlp-dsk-btn hlp-dsk-primary" ${c.status === "Closed" ? "disabled" : ""}>${icon("send")} Send message</button></form></div><aside class="hlp-dsk-chat-customer"><h3>Customer details</h3><div class="my-4">${avatar(c.customer, c.id)}<h2 class="mt-3">${c.customer}</h2><p class="hlp-dsk-small mt-1">${c.customer.toLowerCase()}@example.com</p></div><form class="hlp-dsk-form" id="chat-assign" data-id="${c.id}">${selectField("Assigned agent", "agent", names, c.agent)}<button class="hlp-dsk-btn">Save assignment</button></form><hr><p class="hlp-dsk-small">${db.tickets.filter((t) => t.customer === c.customer).length} support tickets</p>${btn(c.ticket ? "View HD-" + c.ticket : "Convert to ticket", c.ticket ? "chat-ticket" : "convert-chat", "ticket-detailed", false, `data-id="${c.id}"`)}</aside>` : '<div class="hlp-dsk-empty">Select a conversation to get started.</div>'}</div></section>`
+    `<section class="hlp-dsk-card"><div class="hlp-dsk-toolbar"><div class="hlp-dsk-segments">${["Active", "Waiting", "Closed"].map((v) => `<button data-action="chat-view" data-value="${v}" class="${state.chatView === v ? "hlp-dsk-active" : ""}">${v} (${db.chats.filter((c) => c.status === v).length})</button>`).join("")}</div></div><div class="hlp-dsk-chat-layout"><div class="hlp-dsk-chat-inbox">${list.map((c) => `<button class="hlp-dsk-chat-contact ${c.id === state.chat ? "hlp-dsk-active" : ""}" data-action="chat-select" data-id="${c.id}">${avatar(c.customer, c.id)}<div class="flex-grow-1"><strong>${c.customer}</strong><p class="hlp-dsk-small my-1">${esc(c.messages.at(-1).text.slice(0, 34))}…</p><span class="hlp-dsk-small">${time(c.messages.at(-1).time)}</span></div>${c.unread ? badge(c.unread) : ""}</button>`).join("") || '<div class="hlp-dsk-empty">No conversations.</div>'}</div>${c ? `<div class="hlp-dsk-chat-body"><div class="d-flex justify-content-between align-items-center pb-3 border-bottom"><div><h2>${c.customer}</h2><span class="hlp-dsk-small"><span class="hlp-dsk-dot"></span>Online · Demo conversation</span></div>${btn(c.status === "Closed" ? "Reopen" : "Close", "chat-close", "check2", false, `data-id="${c.id}"`)}</div><div class="hlp-dsk-chat-messages">${c.messages.map((m) => `<div class="hlp-dsk-message ${m.author === "You" ? "hlp-dsk-outgoing" : ""}"><strong>${m.author}</strong><div>${esc(m.text)}</div><small>${time(m.time)}</small></div>`).join("")}</div><form id="chat-form" class="hlp-dsk-form" data-id="${c.id}"><label>Quick reply<select id="chat-quick"><option value="">Choose a quick reply</option><option>${esc(db.settings.canned)}</option><option>Sample reply. Nothing is emailed.</option></select></label><label>Message<textarea name="message" id="chat-message" rows="2" required placeholder="Write your message…" ${c.status === "Closed" ? "disabled" : ""}></textarea></label><button class="hlp-dsk-btn hlp-dsk-primary" ${c.status === "Closed" ? "disabled" : ""}>${icon("send")} Keep this note</button></form></div><aside class="hlp-dsk-chat-customer"><h3>Customer details</h3><div class="my-4">${avatar(c.customer, c.id)}<h2 class="mt-3">${c.customer}</h2><p class="hlp-dsk-small mt-1">${c.customer.toLowerCase()}@example.com</p></div><form class="hlp-dsk-form" id="chat-assign" data-id="${c.id}">${selectField("Assigned agent", "agent", names, c.agent)}<button class="hlp-dsk-btn">Save assignment</button></form><hr><p class="hlp-dsk-small">${db.tickets.filter((t) => t.customer === c.customer).length} support tickets</p>${btn(c.ticket ? "View HD-" + c.ticket : "Convert to ticket", c.ticket ? "chat-ticket" : "convert-chat", "ticket-detailed", false, `data-id="${c.id}"`)}</aside>` : '<div class="hlp-dsk-empty">Select a conversation to get started.</div>'}</div></section>`
   );
 }
 function reportTickets() {
@@ -644,19 +637,19 @@ function reports() {
     s = stats(t);
   return (
     header(
-      "Turn insights into better support.",
-      "Understand the numbers behind your customer experience.",
+      "Counts from the sample rows.",
+      "No satisfaction scores are stored.",
       btn("Export CSV", "export", "download", true),
     ) +
     ranges() +
-    `<div class="hlp-dsk-filter-row justify-content-start">${select("reportTeam", ["Customer Support", "Technical Support"], state.reportTeam, "All teams")}${select("reportAgent", names, state.reportAgent, "All agents")}${select("reportChannel", ["Email", "Chat", "Web", "Phone"], state.reportChannel, "All channels")}<span class="hlp-dsk-small">${t.length} matching tickets</span></div><div class="hlp-dsk-kpis hlp-dsk-report-kpis">${metric("Total Tickets", t.length, "Selected period", "inbox")}${metric("First Response", s.response + " min", "Selected period", "stopwatch")}${metric("Avg. Resolution", s.resolution + " h", "Resolved tickets", "check2-circle")}${metric("Customer Satisfaction", s.csat + "%", "Selected period", "emoji-smile")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Ticket trends", "Created and resolved tickets")}<div class="hlp-dsk-chart"><canvas id="trend" role="img" aria-label="Ticket trends"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Response & resolution", "Average time in hours by agent")}<div class="hlp-dsk-chart"><canvas id="response-chart" role="img" aria-label="Response and resolution times"></canvas></div></section></div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("SLA compliance", "Percentage of tickets meeting policy")}<div class="hlp-dsk-chart"><canvas id="sla-trend" role="img" aria-label="SLA compliance"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Customer satisfaction", "Average CSAT score by agent")}<div class="hlp-dsk-chart"><canvas id="csat-chart" role="img" aria-label="Customer satisfaction"></canvas></div></section></div>${performanceTable(t)}`
+    `<div class="hlp-dsk-filter-row justify-content-start">${select("reportTeam", ["Customer Support", "Technical Support"], state.reportTeam, "All teams")}${select("reportAgent", names, state.reportAgent, "All agents")}${select("reportChannel", ["Email", "Chat", "Web", "Phone"], state.reportChannel, "All channels")}<span class="hlp-dsk-small">${t.length} matching tickets</span></div><div class="hlp-dsk-kpis hlp-dsk-report-kpis">${metric("Total Tickets", t.length, "Selected period", "inbox")}${metric("First Response", s.response + " min", "Selected period", "stopwatch")}${metric("Avg. Resolution", s.resolution + " h", "Resolved tickets", "check2-circle")}${metric("Rated tickets", s.csat ? s.csat + "%" : "—", "No scores stored", "emoji-smile")}</div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("Ticket trends", "Created and resolved tickets")}<div class="hlp-dsk-chart"><canvas id="trend" role="img" aria-label="Ticket trends"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Response & resolution", "Average time in hours by agent")}<div class="hlp-dsk-chart"><canvas id="response-chart" role="img" aria-label="Response and resolution times"></canvas></div></section></div><div class="hlp-dsk-grid-main"><section class="hlp-dsk-card">${cardHead("SLA compliance", "Percentage of tickets meeting policy")}<div class="hlp-dsk-chart"><canvas id="sla-trend" role="img" aria-label="SLA compliance"></canvas></div></section><section class="hlp-dsk-card">${cardHead("Rated rows", "No scores are stored on the sample tickets")}<div class="hlp-dsk-chart"><canvas id="csat-chart" role="img" aria-label="Customer satisfaction"></canvas></div></section></div>${performanceTable(t)}`
   );
 }
 function settings() {
   return (
     header(
-      "Make this workspace yours.",
-      "Thoughtful defaults, with room to work your way.",
+      "Labels for this browser.",
+      "Saving stays on this page.",
     ) +
     `<section class="hlp-dsk-card hlp-dsk-pad hlp-dsk-settings"><form id="settings-form" class="hlp-dsk-form"><h2 class="mb-4">Workspace profile</h2><div class="row"><div class="col-md-6">${field("Workspace name", "name", db.settings.name)}</div><div class="col-md-6">${field("Support email", "email", db.settings.email, "email")}</div></div><hr><h2 class="my-4">Business hours</h2>${selectField("Timezone", "timezone", ["America/Chicago", "America/New_York", "Europe/London", "Asia/Kolkata"], db.settings.timezone)}${selectField("Working days", "days", ["Monday–Friday", "Monday–Saturday", "Every day"], db.settings.days)}<div class="row"><div class="col-6">${field("Opening time", "start", db.settings.start, "time")}</div><div class="col-6">${field("Closing time", "end", db.settings.end, "time")}</div></div><hr><h2 class="my-4">Notifications & organization</h2><label class="hlp-dsk-check"><input name="notify" type="checkbox" ${db.settings.notify ? "checked" : ""}> Enable simulated incoming notifications</label>${field("Ticket categories (comma separated)", "categories", db.settings.categories)}${field("Priorities", "priorities", db.settings.priorities)}<label>Default canned response<textarea rows="3" name="canned" required>${esc(db.settings.canned)}</textarea></label><p id="settings-error" class="hlp-dsk-danger" role="alert"></p><button class="hlp-dsk-btn hlp-dsk-primary">${icon("check2")} Save settings</button></form></section><section class="hlp-dsk-card hlp-dsk-pad hlp-dsk-settings mt-4"><h2 class="mb-3">Team members</h2><p class="hlp-dsk-small">Manage availability, team membership, and assignments in Agents & Teams.</p><a class="hlp-dsk-btn" href="#agents">Manage team ${icon("arrow-right")}</a><hr><h3>Demo data</h3><p class="hlp-dsk-small">Reset tickets, articles, conversations, and settings to their original sample values.</p>${btn("Reset demo workspace", "reset", "arrow-counterclockwise")}</section>`
   );
@@ -714,10 +707,10 @@ function render() {
           article: () => article(id),
           help: () =>
             header(
-              "A little help, whenever you need it.",
-              "Everything you need to explore your demo workspace.",
+              "How this page works.",
+              "Tickets, articles, and chats stay in this browser.",
             ) +
-            `<section class="hlp-dsk-card hlp-dsk-pad"><h2>Welcome to Helpdesk Support</h2><p class="mt-3">Create tickets, assign your team, send demo replies, and build a helpful knowledge base. Your work is saved in this browser.</p><p>Use <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search tickets. Use Escape to close a dialog.</p><p>Chat replies and notifications are simulated. Attachments store file names only.</p><a href="#knowledge" class="hlp-dsk-btn">Browse knowledge base</a></section>`,
+            `<section class="hlp-dsk-card hlp-dsk-pad"><h2>Sample tickets</h2><p class="mt-3">The rows, articles, and chats stay in this browser. A reply is not emailed.</p><p>Use <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search tickets. Use Escape to close a dialog.</p><p>Attachments store the file name only.</p><a href="#knowledge" class="hlp-dsk-btn">Open the articles</a></section>`,
         }[page] || overview
       )();
   drawCharts(page);
@@ -942,7 +935,7 @@ function drawCharts(page) {
     labels: names,
     datasets: [
       {
-        label: "CSAT (%)",
+        label: "Rated",
         data: names.map((n) => stats(t.filter((x) => x.agent === n)).csat),
         backgroundColor: "#65c4af",
         borderRadius: 4,
@@ -1269,7 +1262,7 @@ document.addEventListener("click", (e) => {
       db.feedback[id] = v;
       save();
       render();
-      toast("Thank you. Your feedback helps us improve.");
+      toast("Vote kept on this page.");
       break;
     }
     case "chat-view":
@@ -1407,7 +1400,7 @@ document.addEventListener("submit", (e) => {
       toast(
         data.type === "Internal note"
           ? "Internal note saved."
-          : "Public reply sent in this demo.",
+          : "Note kept here. Nothing was emailed.",
       );
       break;
     }
@@ -1470,7 +1463,7 @@ document.addEventListener("submit", (e) => {
           ...data,
           id: Math.max(...db.articles.map((a) => a.id), 0) + 1,
           updated: stamp(new Date()),
-          helpful: 100,
+          helpful: 0,
           votes: 0,
         };
         db.articles.unshift(a);
@@ -1497,11 +1490,11 @@ document.addEventListener("submit", (e) => {
       });
       save();
       render();
-      toast("Demo message sent.");
+      toast("Note kept here. Nothing was emailed.");
       setTimeout(() => {
         c.messages.push({
           author: c.customer,
-          text: "Thank you for your help! I’ll take a look and let you know.",
+          text: "Sample reply on this page.",
           time: stamp(new Date()),
         });
         c.unread =
@@ -1512,7 +1505,7 @@ document.addEventListener("submit", (e) => {
           render();
           if ($("#chat-message")) $("#chat-message").value = draft;
         } else if (db.settings.notify)
-          toast(c.customer + " sent a demo reply.");
+          toast(c.customer + " left a sample reply.");
       }, 1600);
       break;
     }
