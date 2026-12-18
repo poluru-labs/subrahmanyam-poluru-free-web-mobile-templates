@@ -10,8 +10,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Subrahmanyam Poluru" />
-  <meta name="description" content="Atelier Form — thoughtful interior design for homes and workspaces. Residential, commercial, and styling services." />
-  <title>Atelier Form — Interior Design Studio</title>
+  <meta name="description" content="Atelier Form shows three services and six project cards. The form does not book a consult." />
+  <title>Atelier Form — six projects and a note</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;500;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet" />
@@ -40,7 +40,7 @@
             <li class="nav-item"><a class="nav-link ids-nav-link" href="#process">Process</a></li>
             <li class="nav-item"><a class="nav-link ids-nav-link" href="#about">About</a></li>
             <li class="nav-item ms-lg-3">
-              <a class="btn ids-btn ids-btn-primary ids-btn-sm" href="#contact">Book a consult</a>
+              <a class="btn ids-btn ids-btn-primary ids-btn-sm" href="#contact">Leave a note</a>
             </li>
           </ul>
         </div>
@@ -53,25 +53,25 @@
       <div class="container ids-container">
         <div class="row align-items-center g-5 g-lg-4">
           <div class="col-lg-6">
-            <p class="ids-eyebrow">Interior design studio</p>
-            <h1 id="hero-heading" class="ids-hero-title">Spaces that feel calm, considered, and entirely yours.</h1>
-            <p class="ids-hero-lead">We design residential and commercial interiors with natural light, honest materials, and layouts that support how you actually live and work.</p>
+            <p class="ids-eyebrow">Sample studio page</p>
+            <h1 id="hero-heading" class="ids-hero-title">Six project cards and a note.</h1>
+            <p class="ids-hero-lead">Three service labels sit above the cards. The form does not book a consult or send mail.</p>
             <div class="ids-hero-actions">
-              <a class="btn ids-btn ids-btn-primary" href="#contact">Start your project</a>
+              <a class="btn ids-btn ids-btn-primary" href="#contact">Leave a note</a>
               <a class="btn ids-btn ids-btn-outline" href="#work">View selected work</a>
             </div>
             <dl class="ids-hero-stats">
               <div>
-                <dt>120+</dt>
-                <dd>Projects delivered</dd>
+                <dt>6</dt>
+                <dd>Project cards</dd>
               </div>
               <div>
-                <dt>14</dt>
-                <dd>Years in practice</dd>
+                <dt>3</dt>
+                <dd>Service labels</dd>
               </div>
               <div>
-                <dt>98%</dt>
-                <dd>Client satisfaction</dd>
+                <dt>0</dt>
+                <dd>Consults booked</dd>
               </div>
             </dl>
           </div>
@@ -87,7 +87,7 @@
 
     <section class="ids-trust" aria-label="Featured in">
       <div class="container ids-container">
-        <p class="ids-trust-label">Trusted by homeowners and teams at</p>
+        <p class="ids-trust-label">Five placeholder names. None of them booked a consult.</p>
         <ul class="ids-trust-list">
           <li>North &amp; Co.</li>
           <li>Harbor Labs</li>
@@ -227,7 +227,7 @@
         <div class="row g-5 align-items-start">
           <div class="col-lg-5">
             <p class="ids-eyebrow">Process</p>
-            <h2 id="process-heading" class="ids-section-title">A clear path from first call to install day</h2>
+            <h2 id="process-heading" class="ids-section-title">Four labels on this page.</h2>
             <p class="ids-section-desc">We keep decisions structured and communication steady so you always know what happens next.</p>
           </div>
           <div class="col-lg-7">
@@ -323,8 +323,8 @@
         <div class="row g-5">
           <div class="col-lg-5">
             <p class="ids-eyebrow">Contact</p>
-            <h2 id="contact-heading" class="ids-section-title">Tell us about your space</h2>
-            <p class="ids-section-desc">Share a few details and we will respond within two business days to schedule a complimentary 30-minute consultation.</p>
+            <h2 id="contact-heading" class="ids-section-title">Leave a note.</h2>
+            <p class="ids-section-desc">The fields stay on this page. Nobody is booked and no mail is sent.</p>
             <ul class="ids-contact-details">
               <li>
                 <i class="bi bi-envelope" aria-hidden="true"></i>
@@ -341,7 +341,7 @@
             </ul>
           </div>
           <div class="col-lg-7">
-            <form class="ids-form" action="#" method="post" novalidate>
+            <form class="ids-form" id="idsNoteForm" novalidate>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="ids-label" for="contact-name">Name</label>
@@ -365,7 +365,10 @@
                   <textarea class="form-control ids-input" id="contact-message" name="message" rows="4" placeholder="Square footage, timeline, neighborhood…"></textarea>
                 </div>
                 <div class="col-12">
-                  <button class="btn ids-btn ids-btn-primary" type="submit">Send inquiry</button>
+                  <button class="btn ids-btn ids-btn-primary" type="submit">Keep this note</button>
+                </div>
+                <div class="col-12">
+                  <p class="ids-section-desc mb-0" id="idsNote" role="status" hidden></p>
                 </div>
               </div>
             </form>
