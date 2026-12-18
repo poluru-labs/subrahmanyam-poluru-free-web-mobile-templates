@@ -1,7 +1,3 @@
-/**
- * Baystock — Inventory desk
- * Stock filter, receive demo, CSV export, contact note, sticky nav
- */
 (function () {
   "use strict";
 
