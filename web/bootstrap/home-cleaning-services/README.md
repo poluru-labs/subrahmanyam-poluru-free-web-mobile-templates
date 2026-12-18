@@ -1,23 +1,10 @@
-# Brightfold — Home cleaning services (Bootstrap)
+# Brightfold — home cleaning services
 
-Fictional Austin cleaning demo: service filters, saved plan, and local booking requests.
+Eight services on a board, three price labels, and a plan list kept in this browser. The visit form and the contact form keep a note here. Nothing is booked and nothing is emailed.
 
 ## Screenshot
 
 ![home-cleaning-services full page preview](assets/images/bootstrap-home-cleaning-services-full-page.png)
-
-
-**Brand:** `#FEFAF3` · **Fonts:** Roboto, Lato, Open Sans
-
-## Preview
-
-From the repository root:
-
-```bash
-python3 -m http.server 8774
-```
-
-Open: `http://127.0.0.1:8774/web/bootstrap/home-cleaning-services/`
 
 ## Author
 
