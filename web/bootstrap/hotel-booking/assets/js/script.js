@@ -1,7 +1,3 @@
-/**
- * Flare — Hotel & resort booking
- * Availability search, room filters, reservation form, newsletter, toasts
- */
 (function () {
   "use strict";
 
@@ -300,7 +296,7 @@
   document.getElementById("flSaveDraft")?.addEventListener("click", () => {
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(formData()));
-      showToast("Draft saved", "Your stay request is stored in this browser.");
+      showToast("Draft kept here", "Nothing was reserved.");
       if (note) note.textContent = "Draft saved locally.";
     } catch (err) {
       showToast("Save failed", "Local storage is unavailable.");
@@ -322,7 +318,7 @@
       return;
     }
     if (note) {
-      note.textContent = `Held for ${data.name} · ${data.room} · ${nights} night${nights === 1 ? "" : "s"}.`;
+      note.textContent = `${data.name} · ${data.room} · ${nights} night${nights === 1 ? "" : "s"}. Nothing was reserved.`;
     }
     try {
       localStorage.removeItem(DRAFT_KEY);
@@ -335,7 +331,7 @@
     if (guestsEl) guestsEl.value = "2";
     if (bookIn) bookIn.value = today;
     if (bookOut) bookOut.value = tomorrow;
-    showToast("Stay requested", "Demo confirmation — connect this form to your reservation system.");
+    showToast("Note kept here", "Nothing was reserved.");
   });
 
   document.getElementById("flNewsForm")?.addEventListener("submit", (event) => {
@@ -346,6 +342,6 @@
       return;
     }
     email.value = "";
-    showToast("You’re on the list", "Stay notes will land in this inbox (demo).");
+    showToast("Note kept here", "Nothing was added to a list.");
   });
 })();
