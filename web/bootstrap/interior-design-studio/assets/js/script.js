@@ -48,21 +48,23 @@
     });
   });
 
-  var contactForm = document.querySelector(".ids-form");
+  var contactForm = document.getElementById("idsNoteForm");
+  var contactNote = document.getElementById("idsNote");
   if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      var btn = contactForm.querySelector('[type="submit"]');
-      if (btn) {
-        var original = btn.textContent;
-        btn.textContent = "Message sent — we’ll be in touch";
-        btn.disabled = true;
-        setTimeout(function () {
-          btn.textContent = original;
-          btn.disabled = false;
-          contactForm.reset();
-        }, 3200);
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add("was-validated");
+        return;
       }
+      var name = document.getElementById("contact-name");
+      var who = name && name.value.trim() ? name.value.trim() : "This note";
+      if (contactNote) {
+        contactNote.hidden = false;
+        contactNote.textContent = who + " was not booked. No mail was sent.";
+      }
+      contactForm.reset();
+      contactForm.classList.remove("was-validated");
     });
   }
 
