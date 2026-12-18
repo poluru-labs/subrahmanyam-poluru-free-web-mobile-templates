@@ -304,12 +304,16 @@
     bookings.splice(index, 1);
     writeBookings();
     renderBookings();
-    showToast("Removed", "Booking request deleted from this browser.");
+    showToast("Removed", "The note was removed from this browser.");
   });
 
   document.getElementById("hcBookingForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
     var name = form.querySelector("#hcBookName")?.value?.trim() || "";
     var email = form.querySelector("#hcBookEmail")?.value?.trim() || "";
     var slot = form.querySelector("#hcBookSlot")?.value || "";
@@ -331,13 +335,20 @@
     writeBookings();
     renderBookings();
     form.reset();
-    showToast("Booking saved", "Demo request stored with your plan snapshot.");
+    form.classList.remove("was-validated");
+    showToast("Note kept here", "Nothing was booked.");
   });
 
   document.getElementById("hcContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.currentTarget.reset();
-    showToast("Note saved", "Demo only — nothing was emailed.");
+    var form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Note kept here", "Nothing was emailed.");
   });
 
   renderPlan();
