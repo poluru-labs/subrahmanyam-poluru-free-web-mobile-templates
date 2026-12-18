@@ -266,7 +266,7 @@
 
     contactForm.classList.add("was-validated");
     successMessage?.classList.remove("d-none");
-    showToast("Message sent", "Demo confirmation — connect this form to your backend when ready.");
+    showToast("Note kept here", "Nothing was sent.");
 
     try {
       localStorage.removeItem(DRAFT_KEY);
