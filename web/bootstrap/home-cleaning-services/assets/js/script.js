@@ -1,6 +1,3 @@
-/**
- * Brightfold — Home cleaning services
- */
 (function () {
   "use strict";
 
@@ -50,12 +47,6 @@
     toastTimer = window.setTimeout(function () {
       toastEl?.classList.remove("is-visible");
     }, 3200);
-  }
-
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
   }
 
   function writePlan() {
@@ -142,6 +133,13 @@
     if (countEl) countEl.textContent = String(planCount());
   }
 
+  function emptyLine(text) {
+    var li = document.createElement("li");
+    li.className = "hc-empty";
+    li.textContent = text;
+    return li;
+  }
+
   function renderPlan() {
     var list = document.getElementById("hcPlanList");
     var totalEl = document.getElementById("hcPlanTotal");
@@ -151,45 +149,60 @@
       return plan[id] > 0;
     });
 
+    list.replaceChildren();
+
     if (!ids.length) {
-      list.innerHTML = '<li class="hc-empty">Your plan is empty. Add services from the board.</li>';
+      list.appendChild(emptyLine("The plan is empty. Add a service from the board."));
       if (totalEl) totalEl.hidden = true;
       renderPlanCount();
       return;
     }
 
     var total = 0;
-    list.innerHTML = ids
-      .map(function (id) {
-        var item = catalog[id];
-        if (!item) return "";
-        var qty = plan[id];
-        total += item.price * qty;
-        return (
-          '<li><div class="hc-basket-row"><div><strong>' +
-          esc(item.title) +
-          '</strong><br /><span>' +
-          formatMoney(item.price) +
-          " / " +
-          esc(item.unit) +
-          '</span></div><div class="hc-basket-qty"><button type="button" data-qty-minus="' +
-          esc(id) +
-          '" aria-label="Decrease ' +
-          esc(item.title) +
-          '">−</button><span>' +
-          qty +
-          '</span><button type="button" data-qty-plus="' +
-          esc(id) +
-          '" aria-label="Increase ' +
-          esc(item.title) +
-          '">+</button></div></div></li>'
-        );
-      })
-      .join("");
+    ids.forEach(function (id) {
+      var item = catalog[id];
+      if (!item) return;
+      var qty = plan[id];
+      total += item.price * qty;
+
+      var li = document.createElement("li");
+      var row = document.createElement("div");
+      row.className = "hc-basket-row";
+
+      var info = document.createElement("div");
+      var title = document.createElement("strong");
+      title.textContent = item.title;
+      var meta = document.createElement("span");
+      meta.textContent = formatMoney(item.price) + " / " + item.unit;
+      info.append(title, document.createElement("br"), meta);
+
+      var qtyBox = document.createElement("div");
+      qtyBox.className = "hc-basket-qty";
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.setAttribute("data-qty-minus", id);
+      minus.setAttribute("aria-label", "Decrease " + item.title);
+      minus.textContent = "−";
+      var count = document.createElement("span");
+      count.textContent = String(qty);
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.setAttribute("data-qty-plus", id);
+      plus.setAttribute("aria-label", "Increase " + item.title);
+      plus.textContent = "+";
+      qtyBox.append(minus, count, plus);
+
+      row.append(info, qtyBox);
+      li.appendChild(row);
+      list.appendChild(li);
+    });
 
     if (totalEl) {
       totalEl.hidden = false;
-      totalEl.innerHTML = "Estimated total: <strong>" + formatMoney(total) + "</strong>";
+      totalEl.replaceChildren("Estimated total: ");
+      var strong = document.createElement("strong");
+      strong.textContent = formatMoney(total);
+      totalEl.appendChild(strong);
     }
     renderPlanCount();
   }
@@ -197,31 +210,30 @@
   function renderBookings() {
     var list = document.getElementById("hcBookingList");
     if (!list) return;
+    list.replaceChildren();
     if (!bookings.length) {
-      list.innerHTML = '<li class="hc-empty">No booking requests yet.</li>';
+      list.appendChild(emptyLine("No notes on this page yet."));
       return;
     }
-    list.innerHTML = bookings
-      .slice()
-      .reverse()
-      .map(function (item, index) {
-        var realIndex = bookings.length - 1 - index;
-        var lines = item.planLines || 0;
-        return (
-          '<li><div class="hc-pickup-top"><strong>' +
-          esc(item.name) +
-          '</strong><button type="button" class="hc-linkish" data-remove-booking="' +
-          realIndex +
-          '">Remove</button></div><span>' +
-          esc(item.slot) +
-          " · " +
-          lines +
-          " plan line" +
-          (lines === 1 ? "" : "s") +
-          "</span></li>"
-        );
-      })
-      .join("");
+    bookings.slice().reverse().forEach(function (item, index) {
+      var realIndex = bookings.length - 1 - index;
+      var lines = item.planLines || 0;
+      var li = document.createElement("li");
+      var top = document.createElement("div");
+      top.className = "hc-pickup-top";
+      var name = document.createElement("strong");
+      name.textContent = item.name || "";
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "hc-linkish";
+      remove.setAttribute("data-remove-booking", String(realIndex));
+      remove.textContent = "Remove";
+      top.append(name, remove);
+      var meta = document.createElement("span");
+      meta.textContent = (item.slot || "") + " · " + lines + " plan line" + (lines === 1 ? "" : "s");
+      li.append(top, meta);
+      list.appendChild(li);
+    });
   }
 
   function applyServiceFilters() {
