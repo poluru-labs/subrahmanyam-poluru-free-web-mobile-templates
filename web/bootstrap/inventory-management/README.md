@@ -30,7 +30,7 @@ Built with **HTML, CSS, JavaScript, Bootstrap 5, Bootstrap Icons**. No gradients
 - Sticky nav, skip link, and mobile collapse
 - Hero with Austin DC aisle bins (fill bars, not charts)
 - Product cards: stock, receiving, POs, vendors, warehouses, cycle counts
-- Live stock table with search, warehouse filter, adjust, and CSV export
+- Ten-row stock table with search, warehouse filter, adjust, and CSV export
 - Receive PO-4412 demo (updates TAPE-2 on the page)
 - Three warehouse cards and a vendor book
 - Sample Floor / Network pricing
