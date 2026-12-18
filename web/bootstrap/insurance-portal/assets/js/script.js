@@ -1,34 +1,508 @@
-'use strict';
-const $ = s => document.querySelector(s);
-const categories = [ ['Health','heart-pulse','Care that comes first'], ['Auto','car-front','Every mile, protected'], ['Home','house-door','For your happy place'], ['Life','umbrella','For those you love'], ['Travel','airplane','Go with confidence'], ['Pet','heart','For your best friend'] ];
-const policies = [{type:'Health',name:'Health Essential',provider:'Evergreen Insurance',id:'HLT-2048-391',price:89,renewal:'December 1, 2026',coverage:'$250,000',color:'green'}, {type:'Auto',name:'Auto Protect Plus',provider:'Summit Mutual',id:'AUT-2048-156',price:62,renewal:'November 8, 2026',coverage:'$100,000',color:'blue'}, {type:'Home',name:'Home Sweet Home',provider:'Hearth Assurance',id:'HOM-2048-728',price:35,renewal:'October 15, 2026',coverage:'$350,000',color:'peach'}];
-const iconFor = type => categories.find(c=>c[0]===type)[1];
-$('#categories').innerHTML=categories.map(([name,icon,desc],i)=>`<button class="category" data-category="${name}">${i===0?'<span class="popular">POPULAR</span>':''}<i class="bi bi-${icon}"></i><b>${name}</b><small>${desc}</small></button>`).join('');
-$('#policy-list').innerHTML=policies.map(p=>`<button class="policy-row" data-policy="${p.type}"><span class="stat-icon ${p.color}"><i class="bi bi-${iconFor(p.type)}"></i></span><div class="policy-info"><h3>${p.name}</h3><p>${p.provider} · ${p.id}</p></div><div class="policy-price">$${p.price}<small> /mo</small><span>● Active</span></div><i class="bi bi-chevron-right"></i></button>`).join('');
-$('#all-policies').innerHTML=policies.map(p=>`<article class="quote-card"><span class="stat-icon ${p.color}"><i class="bi bi-${iconFor(p.type)}"></i></span><span class="eyebrow">${p.provider}</span><h2>${p.name}</h2><div class="price">$${p.price}<small> / month</small></div><p class="muted">Renews ${p.renewal}</p><ul><li><i class="bi bi-check2"></i>${p.coverage} coverage</li><li><i class="bi bi-check2"></i>Policy active</li></ul><button class="button outline full" data-policy="${p.type}">Policy details <i class="bi bi-arrow-up-right"></i></button></article>`).join('');
-const views=['overview','policies','compare','claims'];
-function showView(name){if(!views.includes(name))return;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==`${name}-view`);document.querySelectorAll('.side-nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#breadcrumb-current').textContent={overview:'Overview',policies:'My policies',compare:'Compare plans',claims:'My claims'}[name];closeMenu();$('.sidebar').classList.remove('open');if(location.hash!==`#${name}`)history.replaceState(null,'',`#${name}`);window.scrollTo({top:0,behavior:'instant'});}
-function closeMenu(){$('#mega-menu').hidden=true;$('#insurance-menu').setAttribute('aria-expanded','false');}
-$('#insurance-menu').addEventListener('click',()=>{const open=$('#mega-menu').hidden;$('#mega-menu').hidden=!open;$('#insurance-menu').setAttribute('aria-expanded',String(open));});
-$('.mobile-toggle').addEventListener('click',()=>{$('.sidebar').classList.toggle('open');$('.mobile-toggle').setAttribute('aria-expanded',String($('.sidebar').classList.contains('open')));});
-document.addEventListener('click',e=>{const view=e.target.closest('[data-view]');const category=e.target.closest('[data-category]');const modal=e.target.closest('[data-modal]');const policy=e.target.closest('[data-policy]');if(view)showView(view.dataset.view);if(category){$('#quote-category').value=category.dataset.category;renderQuotes();showView('compare');}if(modal)openModal(modal.dataset.modal);if(policy)openPolicy(policy.dataset.policy);if(!e.target.closest('.topbar'))closeMenu();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('.sidebar').classList.remove('open');}});
-window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));
-const bases={Health:69,Auto:42,Home:29,Life:24,Travel:18,Pet:22};
-function renderQuotes(){const type=$('#quote-category').value;const scale=Number($('#coverage-level').value);$('#results-title').textContent=`${type} plans for your peace of mind`;$('#quote-results').innerHTML=['Essential','Plus','Complete'].map((tier,i)=>{const price=Math.round((bases[type]+i*24)*scale);return `<article class="quote-card ${i===1?'featured':''}"><span class="soft-badge">${i===1?'Balanced coverage':i===0?'Everyday essentials':'Extra peace of mind'}</span><span class="eyebrow">${['EVERGREEN INSURANCE','SUMMIT MUTUAL','HEARTH ASSURANCE'][i]}</span><h2>${type} ${tier}</h2><div class="price">$${price}<small> / month</small></div><ul><li><i class="bi bi-check2"></i>${$('#coverage-level').value==='1'?'Standard':'Comprehensive'} protection</li><li><i class="bi bi-check2"></i>${['$1,000','$500','$250'][i]} deductible</li><li><i class="bi bi-check2"></i>Dedicated claims support</li><li><i class="bi bi-check2"></i>${i===2?'Extended coverage options':'Flexible monthly payments'}</li></ul><button class="button ${i===1?'dark':'outline'} full" data-plan="${type} ${tier}" data-price="${price}">View plan <i class="bi bi-arrow-right"></i></button></article>`;}).join('');}
-$('#quote-form').addEventListener('submit',e=>{e.preventDefault();renderQuotes();notify('Sample quotes updated for your coverage preferences.');});
-$('#quote-category').addEventListener('change',renderQuotes);$('#coverage-level').addEventListener('change',renderQuotes);
-const dialog=$('#dialog');
-function setDialog(html){$('#dialog-content').innerHTML=html;if(!dialog.open)dialog.showModal();closeMenu();}
-$('#close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-function openPolicy(type){const p=policies.find(p=>p.type===type);setDialog(`<span class="soft-badge">Active policy</span><h2 style="margin-top:16px">${p.name}</h2><p>${p.provider}</p><div class="detail-line"><span>Policyholder</span><b>Aarav Poluru</b></div><div class="detail-line"><span>Policy number</span><b>${p.id}</b></div><div class="detail-line"><span>Coverage limit</span><b>${p.coverage}</b></div><div class="detail-line"><span>Monthly premium</span><b>$${p.price}.00</b></div><div class="detail-line"><span>Renewal date</span><b>${p.renewal}</b></div><button class="button dark full" id="download-policy">Download policy summary <i class="bi bi-download"></i></button>`);$('#download-policy').onclick=()=>download(`${p.id}-summary.txt`,`COVERLY — SAMPLE POLICY SUMMARY\nPolicyholder: Aarav Poluru\nPlan: ${p.name}\nProvider: ${p.provider}\nPolicy: ${p.id}\nMonthly premium: $${p.price}\nCoverage: ${p.coverage}\nRenewal: ${p.renewal}\n\nDemo document. Not a contract of insurance.`);}
-function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function openModal(name){const content={profile:'<h2>Your personal space</h2><div class="support-person"><span class="avatar">AP</span><div><b>Aarav Poluru</b><small>Personal account · Member since 2024</small></div></div><div class="detail-line"><span>Active policies</span><b>3</b></div><div class="detail-line"><span>Monthly premium</span><b>$186.00</b></div><p style="margin-top:20px">This is a sample account in the Coverly demo workspace.</p>',notifications:'<h2>You’re up to date.</h2><div class="detail-line"><span>Home policy renewal</span><b>Oct 15</b></div><p>Your home coverage is coming up for renewal. Review your policy to see the current details.</p><div class="detail-line"><span>Auto claim update</span><b>Sep 18</b></div><p>Your documents have been verified. Neha Poluru is reviewing your repair estimate.</p>',payments:'<h2>Payments, made simple.</h2><p>Your monthly premium is $186.00 across three policies.</p><div class="detail-line"><span>September 1, 2026</span><b>$186.00 · Paid</b></div><div class="detail-line"><span>August 1, 2026</span><b>$186.00 · Paid</b></div><div class="detail-line"><span>Next scheduled payment</span><b>October 1</b></div><p style="margin-top:20px">Sample payment history. No payment method is connected.</p>',documents:'<h2>Your document drawer</h2><p>Open a policy to download its sample coverage summary.</p><div class="resource-list">'+policies.map(p=>`<button data-policy="${p.type}"><i class="bi bi-file-earmark-text"></i> ${p.name} <i class="bi bi-arrow-up-right"></i></button>`).join('')+'</div>',resources:'<h2>A little insurance clarity.</h2><p><b>Premium</b><br>The amount you pay to keep a policy active.</p><p><b>Deductible</b><br>The amount you may pay out of pocket before eligible coverage applies.</p><p><b>Coverage limit</b><br>The maximum your insurer may pay for a covered loss, subject to the policy terms.</p><button class="button dark full" data-modal="support">Ask a coverage question</button>',privacy:'<h2>Your privacy matters.</h2><p>This demo has no connected account service. Quote and claim details stay in this page’s memory and reset when you reload. Preferences can be saved in this browser.</p><p>Google Fonts and the icon stylesheet load from external providers. No insurance application is submitted.</p>',terms:'<h2>Demo terms</h2><p>Coverly is an insurance portal template. Names, insurers, policies, prices, and claims are fictional examples. This site does not sell or bind insurance.</p><p>Plan selections and claim submissions demonstrate the interface only.</p>'};
-if(content[name]){setDialog(content[name]);return;}
-if(name==='support'){setDialog('<h2>Let’s talk it through.</h2><p>Leave a question for your coverage specialist.</p><div class="support-person"><span class="avatar">NP</span><div><b>Neha Poluru</b><small>Your coverage specialist</small></div></div><form id="support-form"><label>Your email<input type="email" required placeholder="you@example.com"></label><label>How can we help?<textarea rows="3" required placeholder="Tell us what’s on your mind…"></textarea></label><button class="button dark" type="submit">Preview support request <i class="bi bi-arrow-right"></i></button></form>');$('#support-form').onsubmit=e=>{e.preventDefault();setDialog('<i class="bi bi-check2-circle success-icon"></i><h2>Your request is ready.</h2><p>This demo has captured your message for this session. No message was sent to a support team.</p>');};}
-if(name==='new-claim'){setDialog('<h2>We’re here for what’s next.</h2><p>Start a sample claim. No information is sent to an insurer.</p><form id="claim-form"><label>Policy<select id="claim-policy"><option>Auto Protect Plus</option><option>Health Essential</option><option>Home Sweet Home</option></select></label><label>Date of incident<input type="date" id="incident-date" required max="'+new Date().toISOString().slice(0,10)+'"></label><label>What happened?<textarea id="claim-description" rows="3" required minlength="10" placeholder="Describe the incident in a few words"></textarea></label><label>Estimated amount ($)<input id="claim-amount" type="number" min="1" step="0.01" required></label><button class="button dark" type="submit">Create sample claim <i class="bi bi-arrow-right"></i></button></form>');$('#claim-form').onsubmit=e=>{e.preventDefault();const card=document.createElement('article');card.className='panel';card.style.marginTop='20px';const title=document.createElement('h2');title.textContent=$('#claim-policy').value;const description=document.createElement('p');description.textContent=$('#claim-description').value;description.style.margin='15px 0';const status=document.createElement('p');status.textContent=`Sample claim created · Incident: ${$('#incident-date').value} · $${Number($('#claim-amount').value).toFixed(2)} · Saved for this session`;card.append(title,description,status);$('#submitted-claims').prepend(card);dialog.close();showView('claims');notify('Sample claim created. No claim was sent to an insurer.');};}
-if(name==='settings'){let saved=false;try{saved=localStorage.getItem('coverly-reminders')==='true';}catch{}setDialog(`<h2>Your preferences</h2><p>Make this workspace feel a little more like you.</p><form id="settings-form"><label style="flex-direction:row;align-items:center"><input id="reminders" type="checkbox" style="width:18px;min-height:18px" ${saved?'checked':''}> Show renewal reminders</label><p>This preference is saved only in this browser.</p><button class="button dark" type="submit">Save preferences</button></form>`);$('#settings-form').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('coverly-reminders',String($('#reminders').checked));$('.renewal-banner').hidden=!$('#reminders').checked;dialog.close();notify('Your preferences have been saved.');}catch{notify('Your browser could not save this preference.');}};}}
-document.addEventListener('click',e=>{const plan=e.target.closest('[data-plan]');if(!plan)return;setDialog(`<span class="soft-badge">Sample coverage</span><h2 style="margin-top:18px">${plan.dataset.plan}</h2><p>Estimated premium: <b>$${plan.dataset.price} per month</b></p><p>Review deductibles, exclusions, eligibility, and coverage limits with a specialist before choosing a policy.</p><button class="button dark full" data-modal="support">Discuss this plan <i class="bi bi-arrow-right"></i></button>`);});
-let toastTimer;function notify(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,4500);}
-try{if(localStorage.getItem('coverly-reminders')==='false')$('.renewal-banner').hidden=true;}catch{}
-renderQuotes();showView(views.includes(location.hash.slice(1))?location.hash.slice(1):'overview');
+"use strict";
+
+const $ = (selector) => document.querySelector(selector);
+
+const categories = [
+  ["Health", "heart-pulse", "Sample category"],
+  ["Auto", "car-front", "Sample category"],
+  ["Home", "house-door", "Sample category"],
+  ["Life", "umbrella", "Sample category"],
+  ["Travel", "airplane", "Sample category"],
+  ["Pet", "heart", "Sample category"]
+];
+
+const policies = [
+  { type: "Health", name: "Health Essential", provider: "Evergreen Insurance", id: "HLT-2048-391", price: 89, renewal: "December 1, 2026", coverage: "$250,000", color: "green" },
+  { type: "Auto", name: "Auto Protect Plus", provider: "Summit Mutual", id: "AUT-2048-156", price: 62, renewal: "November 8, 2026", coverage: "$100,000", color: "blue" },
+  { type: "Home", name: "Home Sweet Home", provider: "Hearth Assurance", id: "HOM-2048-728", price: 35, renewal: "October 15, 2026", coverage: "$350,000", color: "peach" }
+];
+
+const bases = { Health: 69, Auto: 42, Home: 29, Life: 24, Travel: 18, Pet: 22 };
+const carriers = ["Evergreen Insurance", "Summit Mutual", "Hearth Assurance"];
+const deductibles = ["$1,000", "$500", "$250"];
+const views = ["overview", "policies", "compare", "claims"];
+const viewLabels = { overview: "Overview", policies: "My policies", compare: "Compare plans", claims: "My claims" };
+
+function icon(name) {
+  const node = document.createElement("i");
+  node.className = "bi bi-" + name;
+  return node;
+}
+
+function textNode(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value != null) node.textContent = value;
+  return node;
+}
+
+function iconFor(type) {
+  const match = categories.find((row) => row[0] === type);
+  return match ? match[1] : "shield";
+}
+
+function detailLine(label, value) {
+  const row = document.createElement("div");
+  row.className = "detail-line";
+  row.append(textNode("span", "", label), textNode("b", "", value));
+  return row;
+}
+
+function fillCategories() {
+  const list = $("#categories");
+  list.replaceChildren();
+  categories.forEach((row, index) => {
+    const button = document.createElement("button");
+    button.className = "category";
+    button.dataset.category = row[0];
+    if (index === 0) button.appendChild(textNode("span", "popular", "SAMPLE"));
+    button.append(icon(row[1]), textNode("b", "", row[0]), textNode("small", "", row[2]));
+    list.appendChild(button);
+  });
+}
+
+function fillPolicyList() {
+  const list = $("#policy-list");
+  list.replaceChildren();
+  policies.forEach((policy) => {
+    const button = document.createElement("button");
+    button.className = "policy-row";
+    button.dataset.policy = policy.type;
+    const mark = textNode("span", "stat-icon " + policy.color);
+    mark.appendChild(icon(iconFor(policy.type)));
+    const info = document.createElement("div");
+    info.className = "policy-info";
+    info.append(textNode("h3", "", policy.name), textNode("p", "", policy.provider + " · " + policy.id));
+    const price = document.createElement("div");
+    price.className = "policy-price";
+    price.append(document.createTextNode("$" + policy.price), textNode("small", "", " /mo"), textNode("span", "", "● Active"));
+    button.append(mark, info, price, icon("chevron-right"));
+    list.appendChild(button);
+  });
+}
+
+function fillAllPolicies() {
+  const list = $("#all-policies");
+  list.replaceChildren();
+  policies.forEach((policy) => {
+    const card = document.createElement("article");
+    card.className = "quote-card";
+    const mark = textNode("span", "stat-icon " + policy.color);
+    mark.appendChild(icon(iconFor(policy.type)));
+    const facts = document.createElement("ul");
+    [policy.coverage + " coverage", "Sample row"].forEach((line) => {
+      const item = document.createElement("li");
+      item.append(icon("check2"), document.createTextNode(line));
+      facts.appendChild(item);
+    });
+    const button = document.createElement("button");
+    button.className = "button outline full";
+    button.dataset.policy = policy.type;
+    button.append(document.createTextNode("Policy details "), icon("arrow-up-right"));
+    card.append(
+      mark,
+      textNode("span", "eyebrow", policy.provider),
+      textNode("h2", "", policy.name),
+      priceBlock(policy.price, " / month"),
+      textNode("p", "muted", "Renews " + policy.renewal),
+      facts,
+      button
+    );
+    list.appendChild(card);
+  });
+}
+
+function priceBlock(amount, suffix) {
+  const block = document.createElement("div");
+  block.className = "price";
+  block.append(document.createTextNode("$" + amount), textNode("small", "", suffix));
+  return block;
+}
+
+function renderQuotes() {
+  const type = $("#quote-category").value;
+  const scale = Number($("#coverage-level").value);
+  const level = $("#coverage-level").value === "1" ? "Standard" : "Comprehensive";
+  $("#results-title").textContent = type + ": three sample prices";
+  const results = $("#quote-results");
+  results.replaceChildren();
+  ["Essential", "Plus", "Complete"].forEach((tier, index) => {
+    const price = Math.round((bases[type] + index * 24) * scale);
+    const card = document.createElement("article");
+    card.className = "quote-card" + (index === 1 ? " featured" : "");
+    const facts = document.createElement("ul");
+    [level + " label", deductibles[index] + " deductible", "No claims desk", index === 2 ? "Sample extra line" : "Sample payment line"].forEach((line) => {
+      const item = document.createElement("li");
+      item.append(icon("check2"), document.createTextNode(line));
+      facts.appendChild(item);
+    });
+    const button = document.createElement("button");
+    button.className = "button " + (index === 1 ? "dark" : "outline") + " full";
+    button.dataset.plan = type + " " + tier;
+    button.dataset.price = String(price);
+    button.append(document.createTextNode("View plan "), icon("arrow-right"));
+    card.append(
+      textNode("span", "soft-badge", "Sample price"),
+      textNode("span", "eyebrow", carriers[index]),
+      textNode("h2", "", type + " " + tier),
+      priceBlock(price, " / month"),
+      facts,
+      button
+    );
+    results.appendChild(card);
+  });
+}
+
+function showView(name) {
+  if (!views.includes(name)) return;
+  document.querySelectorAll(".view").forEach((view) => {
+    view.hidden = view.id !== name + "-view";
+  });
+  document.querySelectorAll(".side-nav [data-view]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.view === name);
+  });
+  $("#breadcrumb-current").textContent = viewLabels[name];
+  closeMenu();
+  $(".sidebar").classList.remove("open");
+  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function closeMenu() {
+  $("#mega-menu").hidden = true;
+  $("#insurance-menu").setAttribute("aria-expanded", "false");
+}
+
+const dialog = $("#dialog");
+
+function setDialog(fill) {
+  const box = $("#dialog-content");
+  box.replaceChildren();
+  fill(box);
+  if (!dialog.open) dialog.showModal();
+  closeMenu();
+}
+
+function download(name, content) {
+  const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function openPolicy(type) {
+  const policy = policies.find((row) => row.type === type);
+  if (!policy) return;
+  setDialog((box) => {
+    const heading = textNode("h2", "dialog-title", policy.name);
+    const button = document.createElement("button");
+    button.className = "button dark full";
+    button.type = "button";
+    button.append(document.createTextNode("Download policy summary "), icon("download"));
+    button.addEventListener("click", () => {
+      download(
+        policy.id + "-summary.txt",
+        [
+          "COVERLY — SAMPLE POLICY SUMMARY",
+          "Policyholder: Aarav Poluru",
+          "Plan: " + policy.name,
+          "Provider: " + policy.provider,
+          "Policy: " + policy.id,
+          "Monthly premium: $" + policy.price,
+          "Coverage: " + policy.coverage,
+          "Renewal: " + policy.renewal,
+          "",
+          "Sample file. Not a contract of insurance."
+        ].join("\n")
+      );
+    });
+    box.append(
+      textNode("span", "soft-badge", "Sample policy"),
+      heading,
+      textNode("p", "", policy.provider),
+      detailLine("Policyholder", "Aarav Poluru"),
+      detailLine("Policy number", policy.id),
+      detailLine("Coverage limit", policy.coverage),
+      detailLine("Monthly premium", "$" + policy.price + ".00"),
+      detailLine("Renewal date", policy.renewal),
+      button
+    );
+  });
+}
+
+function field(labelText, control) {
+  const label = document.createElement("label");
+  label.append(document.createTextNode(labelText), control);
+  return label;
+}
+
+function openSupport() {
+  setDialog((box) => {
+    const email = document.createElement("input");
+    email.type = "email";
+    email.required = true;
+    email.placeholder = "you@example.com";
+    const note = document.createElement("textarea");
+    note.rows = 3;
+    note.required = true;
+    note.placeholder = "A note for this page";
+    const form = document.createElement("form");
+    const submit = document.createElement("button");
+    submit.className = "button dark";
+    submit.type = "submit";
+    submit.append(document.createTextNode("Keep this note "), icon("arrow-right"));
+    form.append(field("Your email", email), field("Note", note), submit);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      setDialog((done) => {
+        done.append(
+          icon("check2-circle success-icon"),
+          textNode("h2", "", "Note kept here."),
+          textNode("p", "", "Nothing was sent to a support desk.")
+        );
+      });
+    });
+    const person = document.createElement("div");
+    person.className = "support-person";
+    person.append(textNode("span", "avatar", "NP"), textNode("div", "", "Neha Poluru"));
+    box.append(textNode("h2", "", "Leave a note."), textNode("p", "", "This form does not reach a specialist."), person, form);
+  });
+}
+
+function openClaim() {
+  setDialog((box) => {
+    const policy = document.createElement("select");
+    ["Auto Protect Plus", "Health Essential", "Home Sweet Home"].forEach((name) => {
+      policy.appendChild(new Option(name, name));
+    });
+    const date = document.createElement("input");
+    date.type = "date";
+    date.required = true;
+    date.max = new Date().toISOString().slice(0, 10);
+    const description = document.createElement("textarea");
+    description.rows = 3;
+    description.required = true;
+    description.minLength = 10;
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.min = "1";
+    amount.step = "0.01";
+    amount.required = true;
+    const form = document.createElement("form");
+    const submit = document.createElement("button");
+    submit.className = "button dark";
+    submit.type = "submit";
+    submit.append(document.createTextNode("Keep this claim "), icon("arrow-right"));
+    form.append(
+      field("Policy", policy),
+      field("Date of incident", date),
+      field("What happened?", description),
+      field("Estimated amount ($)", amount),
+      submit
+    );
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const card = document.createElement("article");
+      card.className = "panel";
+      const copy = textNode("p", "claim-note", description.value);
+      const status = textNode(
+        "p",
+        "",
+        "Sample claim kept here · Incident: " + date.value + " · $" + Number(amount.value).toFixed(2) + " · No insurer was notified."
+      );
+      card.append(textNode("h2", "", policy.value), copy, status);
+      $("#submitted-claims").prepend(card);
+      dialog.close();
+      showView("claims");
+      notify("Sample claim kept here. No insurer was notified.");
+    });
+    box.append(textNode("h2", "", "Keep a sample claim."), textNode("p", "", "Nothing is sent to an insurer."), form);
+  });
+}
+
+function openSettings() {
+  let saved = false;
+  try {
+    saved = localStorage.getItem("coverly-reminders") === "true";
+  } catch (error) {
+    saved = false;
+  }
+  setDialog((box) => {
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.className = "remind-check";
+    check.checked = saved;
+    const row = document.createElement("label");
+    row.className = "remind-row";
+    row.append(check, document.createTextNode(" Show renewal reminders"));
+    const form = document.createElement("form");
+    const submit = document.createElement("button");
+    submit.className = "button dark";
+    submit.type = "submit";
+    submit.textContent = "Save preferences";
+    form.append(row, textNode("p", "", "This preference stays in this browser."), submit);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        localStorage.setItem("coverly-reminders", String(check.checked));
+        $(".renewal-banner").hidden = !check.checked;
+        dialog.close();
+        notify("Preference saved in this browser.");
+      } catch (error) {
+        notify("This browser did not store the preference.");
+      }
+    });
+    box.append(textNode("h2", "", "Preferences"), textNode("p", "", "Nothing is sent off this page."), form);
+  });
+}
+
+function openStatic(name) {
+  const pages = {
+    profile() {
+      return ["Your sample account", "Aarav Poluru is a name on this page. Three policies are listed. Nothing is billed."];
+    },
+    notifications() {
+      return ["Two sample dates", "October 15 is the home renewal date. September 18 is the claim note. No message was sent."];
+    },
+    payments() {
+      return ["Three sample amounts", "The $186 figure is the sum of the three premiums. No payment method is connected."];
+    },
+    resources() {
+      return ["Three words", "Premium is the monthly figure. Deductible is a label on the quote card. Coverage limit is the number on the policy row."];
+    },
+    privacy() {
+      return ["Nothing leaves this page", "Quote and claim notes stay in this browser and clear on reload. No application is submitted."];
+    },
+    terms() {
+      return ["Sample terms", "Names, insurers, prices, and claims are examples. This page does not sell or bind insurance."]
+    }
+  };
+  if (name === "documents") {
+    setDialog((box) => {
+      const list = document.createElement("div");
+      list.className = "resource-list";
+      policies.forEach((policy) => {
+        const button = document.createElement("button");
+        button.dataset.policy = policy.type;
+        button.append(icon("file-earmark-text"), document.createTextNode(" " + policy.name + " "), icon("arrow-up-right"));
+        list.appendChild(button);
+      });
+      box.append(textNode("h2", "", "Three sample files"), textNode("p", "", "Each button opens the policy note. The download is a text file."), list);
+    });
+    return;
+  }
+  const page = pages[name];
+  if (!page) return;
+  const copy = page();
+  setDialog((box) => {
+    box.append(textNode("h2", "", copy[0]), textNode("p", "", copy[1]));
+  });
+}
+
+function openModal(name) {
+  if (name === "support") return openSupport();
+  if (name === "new-claim") return openClaim();
+  if (name === "settings") return openSettings();
+  openStatic(name);
+}
+
+function openPlan(plan, price) {
+  setDialog((box) => {
+    const button = document.createElement("button");
+    button.className = "button dark full";
+    button.type = "button";
+    button.dataset.modal = "support";
+    button.append(document.createTextNode("Leave a note "), icon("arrow-right"));
+    box.append(
+      textNode("span", "soft-badge", "Sample price"),
+      textNode("h2", "dialog-title", plan),
+      textNode("p", "", "Estimated figure: $" + price + " per month. Nothing was purchased."),
+      button
+    );
+  });
+}
+
+let toastTimer;
+function notify(message) {
+  clearTimeout(toastTimer);
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 4500);
+}
+
+fillCategories();
+fillPolicyList();
+fillAllPolicies();
+
+$("#insurance-menu").addEventListener("click", () => {
+  const open = $("#mega-menu").hidden;
+  $("#mega-menu").hidden = !open;
+  $("#insurance-menu").setAttribute("aria-expanded", String(open));
+});
+
+$(".mobile-toggle").addEventListener("click", () => {
+  $(".sidebar").classList.toggle("open");
+  $(".mobile-toggle").setAttribute("aria-expanded", String($(".sidebar").classList.contains("open")));
+});
+
+document.addEventListener("click", (event) => {
+  const view = event.target.closest("[data-view]");
+  const category = event.target.closest("[data-category]");
+  const modal = event.target.closest("[data-modal]");
+  const policy = event.target.closest("[data-policy]");
+  const plan = event.target.closest("[data-plan]");
+  if (view) showView(view.dataset.view);
+  if (category) {
+    $("#quote-category").value = category.dataset.category;
+    renderQuotes();
+    showView("compare");
+  }
+  if (modal) openModal(modal.dataset.modal);
+  if (policy) openPolicy(policy.dataset.policy);
+  if (plan) openPlan(plan.dataset.plan, plan.dataset.price);
+  if (!event.target.closest(".topbar")) closeMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMenu();
+    $(".sidebar").classList.remove("open");
+  }
+});
+
+window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+
+$("#quote-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!$("#quote-form").checkValidity()) {
+    $("#quote-form").reportValidity();
+    return;
+  }
+  renderQuotes();
+  notify("Three sample prices updated. No insurer was notified.");
+});
+
+$("#quote-category").addEventListener("change", renderQuotes);
+$("#coverage-level").addEventListener("change", renderQuotes);
+
+$("#close-dialog").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  if (outside) dialog.close();
+});
+
+try {
+  if (localStorage.getItem("coverly-reminders") === "false") $(".renewal-banner").hidden = true;
+} catch (error) {
+  /* preference stays visible */
+}
+
+renderQuotes();
+showView(views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview");
