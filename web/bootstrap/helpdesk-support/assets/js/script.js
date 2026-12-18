@@ -689,7 +689,7 @@ function render() {
       help: "Help & Resources",
       ...queueMap,
     }[page] || "Overview";
-  document.title = title + " · Helpdesk Support";
+  document.title = title + " · sample tickets";
   $("#breadcrumb").innerHTML =
     `Workspace ${icon("chevron-right")} <strong>${title}</strong>`;
   $("#main").innerHTML = queueMap[page]
