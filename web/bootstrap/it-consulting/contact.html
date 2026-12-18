@@ -123,8 +123,8 @@
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-8">
-                        <h1 class="display-4 mb-4">Lorem Ipsum Dolor Sit Amet Consectetur</h1>
-                        <p class="lead">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.</p>
+                        <h1 class="display-4 mb-4">Leave a note.</h1>
+                        <p class="lead">The fields stay in this browser. No message is sent.</p>
                     </div>
                 </div>
             </div>
@@ -180,13 +180,12 @@
                                     <div class="col-md-6 mb-3">
                                         <label for="service" class="form-label">Service Interest</label>
                                         <select class="form-select form-select-lg" id="service" name="service">
-                                            <option value="">Lorem ipsum...</option>
-                                            <option value="lorem-ipsum">Lorem Ipsum</option>
-                                            <option value="dolor-sit">Dolor Sit</option>
-                                            <option value="consectetur">Consectetur</option>
-                                            <option value="adipiscing">Adipiscing</option>
-                                            <option value="eiusmod">Eiusmod</option>
-                                            <option value="tempor">Tempor</option>
+                                            <option value="">Choose a page</option>
+                                            <option value="consulting">IT consulting</option>
+                                            <option value="staffing">Staff pages</option>
+                                            <option value="apps">App page</option>
+                                            <option value="web">Web page</option>
+                                            <option value="training">Training page</option>
                                             <option value="other">Other</option>
                                         </select>
                                     </div>
@@ -207,7 +206,7 @@
                                 <div class="mb-4">
                                     <label for="message" class="form-label">Message *</label>
                                     <textarea class="form-control form-control-lg" id="message" name="message" rows="5" 
-                                              placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit..." required></textarea>
+                                              placeholder="A note for this page" required></textarea>
                                     <div class="invalid-feedback">
                                         Please provide a message.
                                     </div>
@@ -217,18 +216,18 @@
                                     <div class="form-check">
                                         <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
                                         <label class="form-check-label" for="newsletter">
-                                            Lorem ipsum dolor sit amet consectetur adipiscing elit
+                                            Keep a copy of this note in the browser
                                         </label>
                                     </div>
                                 </div>
 
                                 <button type="submit" class="btn btn-primary btn-lg px-5">
-                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    <i class="fas fa-paper-plane me-2"></i>Keep this note
                                 </button>
                             </form>
 
                             <div id="formSuccess" class="alert alert-success mt-4 d-none">
-                                <i class="fas fa-check-circle me-2"></i>Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                                <i class="fas fa-check-circle me-2"></i>Note kept here. Nothing was sent.
                             </div>
                         </div>
                     </div>
