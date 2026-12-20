@@ -1,17 +1,16 @@
 # Forge Athletic — Gym Dashboard
 
-A responsive **Bootstrap 5** gym operations dashboard for club managers: members, trainers, classes, front-desk check-in, and memberships. Built with **Bootstrap Icons**, **Barlow** (Google Fonts), and lightweight vanilla JS.
+A Bootstrap 5 gym dashboard with six class rows, six member cards, four trainers, and three plans. The pages are static. Notes stay in the browser. Nothing is booked, frozen, checked in, or sent.
 
 ## Screenshot
 
 ![gym-dashboard full page preview](assets/images/bootstrap-gym-dashboard-full-page.png)
 
-
 ## Brand Colors
 
 | Token | Value | Use |
 |---|---|---|
-| Primary | `#FF5A5A` | CTAs, active nav, highlights |
+| Primary | `#FF5A5A` | Buttons, active nav, highlights |
 | Ink | `#161311` | Sidebar, headings |
 | Canvas | `#F3EFE8` | Page background |
 | Surface | `#fffcf8` | Cards |
@@ -22,24 +21,23 @@ Custom classes use the `gxd-` prefix (e.g. `.gxd-sidebar`, `.gxd-card`).
 
 | File | Description |
 |---|---|
-| `index.html` | Club snapshot: KPIs, today’s classes, floor occupancy, alerts, recent check-ins |
-| `members.html` | Filterable member directory with check-in / freeze actions |
-| `trainers.html` | Coach roster and today’s floor status |
-| `classes.html` | Schedule board with book, waitlist, and cancel |
-| `checkins.html` | Front-desk check-in form and today’s log |
-| `memberships.html` | Plans, dues, and holds |
-| `about.html` | Template story and tokens |
-| `contact.html` | Ops contact form |
+| `index.html` | Six class rows, four zone names, and sample notes |
+| `members.html` | Six member cards with plan and status filters |
+| `trainers.html` | Four trainer cards |
+| `classes.html` | Six class rows. Seat notes stay on the page |
+| `checkins.html` | Name picker. No gate opens |
+| `memberships.html` | Three plans. No dues are collected |
+| `about.html` | Template notes and tokens |
+| `contact.html` | Note form. Nothing is sent |
 | `documentation.html` | In-template documentation |
 
 ## Features
 
 - Fixed dark sidebar on desktop; overlay drawer on mobile
-- Skip link, live clock on the dashboard, notification indicator
-- Member / trainer / class search and filters
-- Check-in form validation with toast feedback
-- Class book / waitlist / cancel toasts
-- Membership freeze reminders
+- Skip link and a clock label on the dashboard
+- Member, trainer, and class search and filters
+- Check-in form validation with a toast that says no gate opened
+- Class and member notes stay on the page
 - Empty states when filters match nothing
 
 ## File Structure
@@ -74,10 +72,10 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ## Customization
 
-1. Update club name, staff, and sample members in the HTML pages.
+1. Update the club name, staff, and sample members in the HTML pages.
 2. Change theme tokens in `assets/css/style.css` (`:root`).
 3. Keep `data-plan` / `data-status` attributes aligned with filter `<select>` values.
-4. Point forms at your backend when leaving the static demo.
+4. Forms on these pages do not send mail or record a visit.
 
 ## Author
 
