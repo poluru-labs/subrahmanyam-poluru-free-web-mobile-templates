@@ -190,6 +190,7 @@
                 </form>
               </div>
             </div>
+            <p id="laSearchStatus" class="text-center mt-3 mb-0" role="status"></p>
           </div>
         </div>
       </div>
@@ -393,10 +394,11 @@
           <p class="mb-0">The note stays here. Nothing is sent.</p>
         </div>
         <div class="col-lg-6">
-          <form class="d-flex gap-2">
-            <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required />
+          <form class="d-flex gap-2" id="laNoteForm">
+            <input type="email" class="form-control form-control-lg" placeholder="Email for this page" required />
             <button type="submit" class="btn btn-la-red btn-lg">Keep</button>
           </form>
+          <p id="laNoteStatus" class="mt-2 mb-0" role="status"></p>
         </div>
       </div>
     </div>
