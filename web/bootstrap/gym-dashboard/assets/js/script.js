@@ -97,7 +97,7 @@
       return;
     }
     const name = form.elements.namedItem("member")?.value || "Member";
-    showToast(`${name} checked in at Gate A`);
+    showToast(`${name} noted on this page. No gate was opened.`);
     form.reset();
     form.classList.remove("was-validated");
   });
@@ -106,9 +106,9 @@
     btn.addEventListener("click", () => {
       const action = btn.getAttribute("data-class-action");
       const title = btn.getAttribute("data-class-name") || "Class";
-      if (action === "waitlist") showToast(`${title} — added to waitlist`);
-      else if (action === "cancel") showToast(`${title} cancelled for this member`);
-      else showToast(`${title} booked`);
+      if (action === "waitlist") showToast(`${title} waitlist noted here. Nothing was booked.`);
+      else if (action === "cancel") showToast(`${title} note dropped on this page. Nothing was cancelled.`);
+      else showToast(`${title} seat noted here. Nothing was booked.`);
     });
   });
 
@@ -116,7 +116,7 @@
     btn.addEventListener("click", () => {
       const action = btn.getAttribute("data-member-action");
       const name = btn.getAttribute("data-member-name") || "Member";
-      showToast(action === "freeze" ? `${name} membership frozen` : `Check-in started for ${name}`);
+      showToast(action === "freeze" ? `${name} freeze noted here. No membership was changed.` : `${name} noted here. No check-in was recorded.`);
     });
   });
 
@@ -127,7 +127,7 @@
       form.classList.add("was-validated");
       return;
     }
-    showToast("Message sent to club operations");
+    showToast("Note kept here. Nothing was sent.");
     form.reset();
     form.classList.remove("was-validated");
   });
@@ -136,7 +136,7 @@
     if (event.key !== "Enter") return;
     event.preventDefault();
     const q = event.currentTarget.value.trim();
-    if (q) showToast(`Search for “${q}” — open Members or Classes`);
+    if (q) showToast(`“${q}” stays on this page. Open Members or Classes to filter.`);
   });
 
   const docsSections = document.querySelectorAll(".gxd-docs-content section[id]");
