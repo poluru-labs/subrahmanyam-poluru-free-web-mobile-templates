@@ -50,12 +50,6 @@
     }, 3200);
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
-  }
-
   function writeShortlist() {
     try {
       localStorage.setItem(shortlistKey, JSON.stringify(shortlist));
@@ -146,47 +140,55 @@
   function renderShortlistView() {
     var list = document.getElementById("kfShortlistView");
     if (!list) return;
+    list.replaceChildren();
     if (!shortlist.length) {
-      list.innerHTML = '<li class="kf-empty">None yet. Bookmark a project above.</li>';
+      var empty = document.createElement("li");
+      empty.className = "kf-empty";
+      empty.textContent = "None yet. Bookmark a project above.";
+      list.append(empty);
       return;
     }
-    list.innerHTML = shortlist
-      .map(function (id) {
-        return (
-          "<li>" +
-          esc(projectTitles[id] || id) +
-          "</li>"
-        );
-      })
-      .join("");
+    shortlist.forEach(function (id) {
+      var item = document.createElement("li");
+      item.textContent = projectTitles[id] || id;
+      list.append(item);
+    });
   }
 
   function renderQuotes() {
     var list = document.getElementById("kfQuoteList");
     if (!list) return;
+    list.replaceChildren();
     if (!quotes.length) {
-      list.innerHTML = '<li class="kf-empty">No quote requests yet.</li>';
+      var empty = document.createElement("li");
+      empty.className = "kf-empty";
+      empty.textContent = "No quote notes yet.";
+      list.append(empty);
       return;
     }
-    list.innerHTML = quotes
-      .slice()
-      .reverse()
-      .map(function (item, index) {
-        var realIndex = quotes.length - 1 - index;
-        return (
-          '<li><div class="kf-quote-top"><strong>' +
-          esc(item.name) +
-          '</strong><button type="button" class="kf-linkish" data-remove-quote="' +
-          realIndex +
-          '">Remove</button></div><span>' +
-          esc(item.typeLabel) +
-          " · " +
-          esc(item.timelineLabel) +
-          (item.shortlist.length ? " · " + item.shortlist.length + " saved" : "") +
-          "</span></li>"
-        );
-      })
-      .join("");
+    quotes.slice().reverse().forEach(function (item, index) {
+      var realIndex = quotes.length - 1 - index;
+      var li = document.createElement("li");
+      var top = document.createElement("div");
+      top.className = "kf-quote-top";
+
+      var name = document.createElement("strong");
+      name.textContent = item.name || "";
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "kf-linkish";
+      remove.setAttribute("data-remove-quote", String(realIndex));
+      remove.append("Remove");
+
+      var meta = document.createElement("span");
+      var saved = item.shortlist && item.shortlist.length ? " · " + item.shortlist.length + " saved" : "";
+      meta.textContent = (item.typeLabel || "") + " · " + (item.timelineLabel || "") + saved;
+
+      top.append(name, remove);
+      li.append(top, meta);
+      list.append(li);
+    });
   }
 
   function applyProjectFilters() {
@@ -231,10 +233,10 @@
     var idx = shortlist.indexOf(id);
     if (idx === -1) {
       shortlist.push(id);
-      showToast("Shortlisted", projectTitles[id] || "Project saved on this device.");
+      showToast("Shortlisted", (projectTitles[id] || "Project") + " saved on this device. Nothing was sent.");
     } else {
       shortlist.splice(idx, 1);
-      showToast("Removed", "Project left the shortlist.");
+      showToast("Removed", "Project left the shortlist on this device.");
     }
     writeShortlist();
     syncSaveButtons();
@@ -250,7 +252,7 @@
     quotes.splice(index, 1);
     writeQuotes();
     renderQuotes();
-    showToast("Removed", "Demo quote deleted from this browser.");
+    showToast("Removed", "That quote note left this browser.");
   });
 
   var typeLabels = {
@@ -285,16 +287,20 @@
       shortlist: shortlist.slice(),
       at: new Date().toISOString(),
     });
-    writeQuotes();
+    if (!writeQuotes()) {
+      quotes.pop();
+      showToast("Not stored", "Browser storage is unavailable. Nothing was sent.");
+      return;
+    }
     renderQuotes();
     form.reset();
-    showToast("Quote saved", "Demo request stored locally with your shortlist.");
+    showToast("Quote note saved", "Kept in this browser. Nothing was emailed and no bid was opened.");
   });
 
   document.getElementById("kfContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.currentTarget.reset();
-    showToast("Note saved", "Demo only — nothing was emailed.");
+    showToast("Note kept on this page", "Nothing was emailed.");
   });
 
   syncSaveButtons();
