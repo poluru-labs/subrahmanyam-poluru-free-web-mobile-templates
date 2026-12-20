@@ -1,8 +1,6 @@
 # Founder Metrics Dashboard — Blvd
 
-A polished, responsive **founder / investor metrics dashboard** template for board updates, fundraising packs, and operator reporting. Built with **HTML, CSS, JavaScript, Bootstrap 5, Bootstrap Icons**, and **Manrope** (Google Fonts).
-
-Premium SaaS presentation—not a generic admin shell. No heavy chart libraries; visuals use Bootstrap progress bars, CSS sparklines, and lightweight JS.
+A Bootstrap 5 metrics page with eight KPI cards, five growth blocks, five name badges, and three advisor cards. The numbers are sample figures printed on the page. A draft can be copied or saved as a text file. This page does not send mail.
 
 ## Screenshot
 
@@ -12,36 +10,30 @@ Premium SaaS presentation—not a generic admin shell. No heavy chart libraries;
 
 | Token | Value | Use |
 |---|---|---|
-| Primary | `#0D63A5` | Brand, headings, primary CTAs |
-| Secondary | `#21E6C1` | Growth signals, secondary emphasis |
-| Amber | `#C27803` | Fundraising / caution highlights |
+| Primary | `#0D63A5` | Brand, headings, primary buttons |
+| Secondary | `#21E6C1` | Secondary emphasis |
+| Amber | `#C27803` | Caution highlights |
 | Soft bg | `#F2F5F7` | Section contrast |
 
-Solid colors only — no brand-color gradients.
+Solid colors only.
 
 Custom classes use the `fm-` prefix (e.g. `.fm-hero`, `.fm-kpi-card`).
 
 ## Features
 
-- Sticky responsive navbar with smooth scrolling and active section state
+- Sticky navbar with section links
 - Skip-to-content link and back-to-top control
-- Hero summary with company brand, reporting period chips, monthly/quarterly toggle
-- Period toggle swaps live KPI values, trends, and notes
-- Copy KPI summary, download text report, print board view
-- Share Update modal with editable draft + email handoff
-- KPI overview cards (MRR, ARR, customers, churn, CAC, LTV, burn, runway) with trend badges
-- Animated counters for headline values (vanilla JS)
-- Growth blocks with CSS sparklines and scroll-triggered progress bars
-- Fundraising progress panel with lead status and milestone timeline
-- Revenue & expense comparison cards + trailing six-month table + CSV export
-- Segment table search/filter
-- Acquisition channels, trial-to-paid, and market mix
-- Product roadmap, shipping milestones, hiring, wins & blockers
-- Investor update cards + interactive asks checklist (localStorage)
-- Runway calculator with cash / burn scenario modeling
-- Board pack shortcut tools and toast feedback
-- Scroll-reveal animations with reduced-motion support
-- Print-friendly styles for board packs
+- Period chips and a monthly or quarterly view
+- Eight KPI cards. Trend labels read Sample
+- Copy the draft, save a text file, print the page
+- Draft modal. Copying keeps the text here. Opening a mail draft uses the browser mail app
+- Growth blocks with CSS bars
+- Sample raise figures and a milestone list
+- Finance table and a CSV save in the browser
+- Segment table search
+- Asks checklist stored in the browser
+- Cash and burn helper
+- Toast messages say nothing was emailed
 
 ## File Structure
 
@@ -67,25 +59,26 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ## Sections
 
-1. Hero — Blvd brand, tagline, period controls, CTAs  
-2. KPIs — core startup metrics with trends  
-3. Growth — users, revenue, conversion, retention, expansion  
-4. Fundraising — Series A target, commitments, milestones  
-5. Finance — revenue, OpEx, margin, burn + table  
-6. Customers — channels, segments, conversion, regions  
-7. Product & team — roadmap, shipping, hiring, wins/blockers  
-8. Investor update — highlights, risks, asks checklist, timeline  
-9. Backers — investor badges + advisors  
-10. Tools — runway calculator + board pack shortcuts  
-11. CTA — board / fundraising call-to-action  
-12. Footer — contact, nav, copyright  
+1. Hero — Blvd, eight KPI cards, period controls
+2. KPIs — eight sample cards
+3. Growth — five sample trend blocks
+4. Fundraising — sample raise figures
+5. Finance — sample revenue and expense rows
+6. Customers — sample channel and segment rows
+7. Product and team — sample roadmap and hiring notes
+8. Update notes — highlights, risks, asks, milestones
+9. Names — five badges and three advisor cards
+10. Tools — cash and burn helper, draft shortcuts
+11. Draft — copy the sample figures
+12. Footer — contact and copyright
 
 ## Customization
 
-1. Update company name, tagline, and demo metrics in `index.html`.  
-2. Adjust CSS variables in `assets/css/style.css` (`:root`).  
-3. Tweak counter targets via `data-target` / `data-decimals` on `.fm-counter`.  
-4. Set progress widths with `data-progress` on `.progress-bar`.
+1. Update the company name and sample figures in `index.html`.
+2. Adjust CSS variables in `assets/css/style.css` (`:root`).
+3. Change counter targets with `data-target` / `data-decimals` on `.fm-counter`.
+4. Set bar widths with `data-progress` on `.progress-bar`.
+5. Drafts on this page are not emailed by the page.
 
 ## Author
 
