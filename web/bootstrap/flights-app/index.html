@@ -11,8 +11,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Subrahmanyam Poluru" />
-  <meta name="description" content="Liberty Air — Book flights, check in, track flight status and manage trips with the best fares to destinations across the globe." />
-  <title>Liberty Air — Book Flights, Vacations &amp; More</title>
+  <meta name="description" content="Liberty Air sample page with four fare cards and three destination cards. Nothing is booked." />
+  <title>Liberty Air — four fare cards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,25 +22,23 @@
 </head>
 <body>
 
-  <!-- Top utility bar -->
   <div class="la-topbar d-none d-md-block">
     <div class="container d-flex justify-content-between align-items-center">
       <div class="la-topbar-links">
-        <a href="#"><i class="bi bi-geo-alt"></i> Find airports</a>
-        <a href="#"><i class="bi bi-headset"></i> Contact us</a>
-        <a href="#"><i class="bi bi-question-circle"></i> Help center</a>
+        <a href="#destinations"><i class="bi bi-geo-alt"></i> Three destinations</a>
+        <a href="#newsletter"><i class="bi bi-headset"></i> Note form</a>
+        <a href="#status"><i class="bi bi-question-circle"></i> Page notes</a>
       </div>
       <div class="la-topbar-links">
-        <a href="#"><i class="bi bi-globe2"></i> English / USD</a>
-        <a href="#" class="la-topbar-join"><i class="bi bi-star-fill"></i> Join SkyMiles Club</a>
+        <a href="#deals"><i class="bi bi-globe2"></i> English / USD</a>
+        <a href="#club" class="la-topbar-join"><i class="bi bi-star-fill"></i> Club note</a>
       </div>
     </div>
   </div>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg sticky-top la-navbar" id="laNavbar">
     <div class="container">
-      <a class="navbar-brand la-brand" href="#">
+      <a class="navbar-brand la-brand" href="#book">
         <i class="bi bi-airplane-fill"></i> Liberty<span>Air</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#laNavMenu">
@@ -48,32 +46,30 @@
       </button>
       <div class="collapse navbar-collapse" id="laNavMenu">
         <ul class="navbar-nav mx-auto">
-          <li class="nav-item"><a class="nav-link active" href="#book"><i class="bi bi-ticket-perforated"></i> Book</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#book"><i class="bi bi-ticket-perforated"></i> Search</a></li>
           <li class="nav-item"><a class="nav-link" href="#status"><i class="bi bi-broadcast"></i> Flight status</a></li>
           <li class="nav-item"><a class="nav-link" href="#checkin"><i class="bi bi-box-arrow-in-right"></i> Check-in</a></li>
-          <li class="nav-item"><a class="nav-link" href="#deals"><i class="bi bi-tags"></i> Deals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#deals"><i class="bi bi-tags"></i> Fares</a></li>
           <li class="nav-item"><a class="nav-link" href="#destinations"><i class="bi bi-compass"></i> Destinations</a></li>
         </ul>
         <div class="d-flex gap-2">
-          <a href="#" class="btn btn-outline-la"><i class="bi bi-person-circle"></i> Log in</a>
-          <a href="#book" class="btn btn-la-red">Book now</a>
+          <a href="#newsletter" class="btn btn-outline-la"><i class="bi bi-person-circle"></i> Note form</a>
+          <a href="#book" class="btn btn-la-red">Search flights</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
   <header class="la-hero" id="book">
     <div class="container">
       <div class="row">
         <div class="col-lg-9 mx-auto text-center la-hero-text">
-          <span class="la-badge"><i class="bi bi-award"></i> #1 Rated On-Time Airline</span>
-          <h1>Fly farther. Fly for less.</h1>
-          <p>Search and book flights to over 350 destinations worldwide with Liberty Air.</p>
+          <span class="la-badge"><i class="bi bi-award"></i> Four fare cards on this page</span>
+          <h1>Four fare cards and three destinations.</h1>
+          <p>Search fields on this page. Nothing is booked and no ticket is issued.</p>
         </div>
       </div>
 
-      <!-- Search widget -->
       <div class="row">
         <div class="col-12 col-xl-10 mx-auto">
           <div class="la-search-card">
@@ -200,7 +196,6 @@
     </div>
   </header>
 
-  <!-- Quick links -->
   <section class="la-quicklinks">
     <div class="container">
       <div class="row g-4 text-center">
@@ -208,91 +203,90 @@
           <div class="la-quick-item">
             <i class="bi bi-broadcast"></i>
             <h6>Flight status</h6>
-            <p>Track your flight in real time</p>
+            <p>A label on this page. No live status is fetched.</p>
           </div>
         </div>
         <div class="col-6 col-md-3" id="checkin">
           <div class="la-quick-item">
             <i class="bi bi-box-arrow-in-right"></i>
             <h6>Check-in</h6>
-            <p>Online check-in opens 24hrs prior</p>
+            <p>A label on this page. No boarding pass is issued.</p>
           </div>
         </div>
         <div class="col-6 col-md-3">
           <div class="la-quick-item">
             <i class="bi bi-suitcase-lg"></i>
-            <h6>Manage trips</h6>
-            <p>Change, cancel or upgrade</p>
+            <h6>Trips</h6>
+            <p>A label on this page. No trip is changed.</p>
           </div>
         </div>
         <div class="col-6 col-md-3">
           <div class="la-quick-item">
             <i class="bi bi-award"></i>
-            <h6>SkyMiles Club</h6>
-            <p>Earn miles on every trip</p>
+            <h6>Club note</h6>
+            <p>A label on this page. No miles are added.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Deals -->
   <section class="la-section" id="deals">
     <div class="container">
       <div class="la-section-head">
-        <span class="la-eyebrow">Limited-time offers</span>
-        <h2>Top flight deals right now</h2>
-        <p>Fares shown are round trip, per person, taxes &amp; fees included.</p>
+        <span class="la-eyebrow">Four cards</span>
+        <h2>Four sample fares</h2>
+        <p>Sample prices printed on these cards. Nothing is booked from here.</p>
       </div>
       <div class="row g-4">
         <div class="col-md-6 col-lg-3">
           <div class="la-deal-card">
-            <div class="la-deal-img la-bg-1"><span class="la-deal-tag">Best seller</span></div>
+            <div class="la-deal-img la-bg-1"><span class="la-deal-tag">Sample fare</span></div>
             <div class="la-deal-body">
               <h5>New York <i class="bi bi-arrow-right"></i> Miami</h5>
               <p><i class="bi bi-calendar3"></i> Oct 12 – Oct 19</p>
               <div class="d-flex justify-content-between align-items-center">
                 <span class="la-price">$129</span>
-                <a href="#" class="btn btn-sm btn-la-red">Book</a>
+                <a href="#book" class="btn btn-sm btn-la-red">See fare</a>
               </div>
             </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-3">
           <div class="la-deal-card">
-            <div class="la-deal-img la-bg-2"><span class="la-deal-tag">Popular</span></div>
+            <div class="la-deal-img la-bg-2"><span class="la-deal-tag">Sample fare</span></div>
             <div class="la-deal-body">
               <h5>Chicago <i class="bi bi-arrow-right"></i> Denver</h5>
               <p><i class="bi bi-calendar3"></i> Nov 03 – Nov 10</p>
               <div class="d-flex justify-content-between align-items-center">
                 <span class="la-price">$99</span>
-                <a href="#" class="btn btn-sm btn-la-red">Book</a>
+                <a href="#book" class="btn btn-sm btn-la-red">See fare</a>
               </div>
             </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-3">
           <div class="la-deal-card">
-            <div class="la-deal-img la-bg-3"><span class="la-deal-tag">New route</span></div>
+            <div class="la-deal-img la-bg-3"><span class="la-deal-tag">Sample fare</span></div>
             <div class="la-deal-body">
               <h5>Dallas <i class="bi bi-arrow-right"></i> Cancun</h5>
               <p><i class="bi bi-calendar3"></i> Dec 05 – Dec 12</p>
               <div class="d-flex justify-content-between align-items-center">
                 <span class="la-price">$219</span>
-                <a href="#" class="btn btn-sm btn-la-red">Book</a>
+                <a href="#book" class="btn btn-sm btn-la-red">See fare</a>
               </div>
             </div>
           </div>
         </div>
         <div class="col-md-6 col-lg-3">
           <div class="la-deal-card">
-            <div class="la-deal-img la-bg-4"><span class="la-deal-tag">Ends soon</span></div>
+            <div class="la-deal-img la-bg-4"><span class="la-deal-tag">Sample fare</span></div>
             <div class="la-deal-body">
               <h5>Los Angeles <i class="bi bi-arrow-right"></i> London</h5>
               <p><i class="bi bi-calendar3"></i> Jan 08 – Jan 18</p>
               <div class="d-flex justify-content-between align-items-center">
                 <span class="la-price">$439</span>
-                <a href="#" class="btn btn-sm btn-la-red">Book</a>
+                <a href="#book" class="btn btn-sm btn-la-red">See fare</a>
               </div>
             </div>
           </div>
@@ -301,12 +295,11 @@
     </div>
   </section>
 
-  <!-- Destinations -->
   <section class="la-section la-section-alt" id="destinations">
     <div class="container">
       <div class="la-section-head">
-        <span class="la-eyebrow">Where to next</span>
-        <h2>Popular destinations</h2>
+        <span class="la-eyebrow">Three cards</span>
+        <h2>Three destination cards</h2>
       </div>
       <div class="row g-4">
         <div class="col-lg-4">
@@ -337,55 +330,53 @@
     </div>
   </section>
 
-  <!-- Why choose us -->
   <section class="la-section">
     <div class="container">
       <div class="la-section-head">
-        <span class="la-eyebrow">The Liberty Air difference</span>
-        <h2>Why travelers choose us</h2>
+        <span class="la-eyebrow">Four notes</span>
+        <h2>Four notes on this page</h2>
       </div>
       <div class="row g-4 text-center">
         <div class="col-md-3">
           <div class="la-feature">
             <i class="bi bi-shield-check"></i>
-            <h6>Safety first</h6>
-            <p>Industry-leading safety standards on every flight.</p>
+            <h6>Safety</h6>
+            <p>A sample note. No flight is operated from this page.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="la-feature">
             <i class="bi bi-clock-history"></i>
-            <h6>On-time performance</h6>
-            <p>Rated among the most punctual airlines in the country.</p>
+            <h6>Schedule</h6>
+            <p>A sample note. No on-time rating is claimed.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="la-feature">
             <i class="bi bi-star-fill"></i>
-            <h6>Rewarding loyalty</h6>
-            <p>Earn miles on flights, hotels, cars and more.</p>
+            <h6>Club</h6>
+            <p>A sample note. No miles are earned here.</p>
           </div>
         </div>
         <div class="col-md-3">
           <div class="la-feature">
             <i class="bi bi-headset"></i>
-            <h6>24/7 support</h6>
-            <p>Our team is here for you, anytime, anywhere.</p>
+            <h6>Help</h6>
+            <p>A sample note. No support desk is connected.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Loyalty banner -->
-  <section class="la-loyalty">
+  <section class="la-loyalty" id="club">
     <div class="container">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
-          <span class="la-badge la-badge-light"><i class="bi bi-award"></i> SkyMiles Club</span>
-          <h2>Join free. Earn miles on every trip.</h2>
-          <p>Sign up today and get 10,000 bonus miles on your first flight booking.</p>
-          <a href="#" class="btn btn-light btn-lg text-la-navy fw-semibold">Join now — it's free</a>
+          <span class="la-badge la-badge-light"><i class="bi bi-award"></i> Club note</span>
+          <h2>A club note on this page.</h2>
+          <p>No account is created and no miles are added.</p>
+          <a href="#newsletter" class="btn btn-light btn-lg text-la-navy fw-semibold">Open the note form</a>
         </div>
         <div class="col-lg-5 text-center">
           <i class="bi bi-airplane-fill la-loyalty-icon"></i>
@@ -394,73 +385,71 @@
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="la-newsletter">
+  <section class="la-newsletter" id="newsletter">
     <div class="container">
       <div class="row align-items-center g-3">
         <div class="col-lg-6">
-          <h4><i class="bi bi-envelope-heart"></i> Get fare alerts &amp; travel deals</h4>
-          <p class="mb-0">Be the first to know about flash sales and exclusive offers.</p>
+          <h4><i class="bi bi-envelope-heart"></i> Keep an email on this page</h4>
+          <p class="mb-0">The note stays here. Nothing is sent.</p>
         </div>
         <div class="col-lg-6">
           <form class="d-flex gap-2">
             <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required />
-            <button type="submit" class="btn btn-la-red btn-lg">Subscribe</button>
+            <button type="submit" class="btn btn-la-red btn-lg">Keep</button>
           </form>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="la-footer">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-3 col-6">
-          <a class="la-brand la-brand-footer" href="#"><i class="bi bi-airplane-fill"></i> Liberty<span>Air</span></a>
-          <p>Fly farther. Fly for less. Booking flights to 350+ destinations worldwide.</p>
+          <a class="la-brand la-brand-footer" href="#book"><i class="bi bi-airplane-fill"></i> Liberty<span>Air</span></a>
+          <p>Four fare cards and three destination cards. Nothing is booked.</p>
           <div class="la-social">
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-twitter-x"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#book" aria-label="Search"><i class="bi bi-facebook"></i></a>
+            <a href="#deals" aria-label="Fares"><i class="bi bi-twitter-x"></i></a>
+            <a href="#destinations" aria-label="Destinations"><i class="bi bi-instagram"></i></a>
+            <a href="#newsletter" aria-label="Note form"><i class="bi bi-youtube"></i></a>
           </div>
         </div>
         <div class="col-lg-3 col-6">
-          <h6>Book &amp; Travel</h6>
+          <h6>On this page</h6>
           <ul>
-            <li><a href="#">Book a flight</a></li>
-            <li><a href="#">Flight status</a></li>
-            <li><a href="#">Check-in</a></li>
-            <li><a href="#">Vacation packages</a></li>
+            <li><a href="#book">Search</a></li>
+            <li><a href="#status">Flight status</a></li>
+            <li><a href="#checkin">Check-in</a></li>
+            <li><a href="#deals">Four fares</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-6">
-          <h6>SkyMiles Club</h6>
+          <h6>Club note</h6>
           <ul>
-            <li><a href="#">Join now</a></li>
-            <li><a href="#">Redeem miles</a></li>
-            <li><a href="#">Credit cards</a></li>
-            <li><a href="#">Partner airlines</a></li>
+            <li><a href="#club">Club note</a></li>
+            <li><a href="#destinations">Three destinations</a></li>
+            <li><a href="#deals">Sample fares</a></li>
+            <li><a href="#newsletter">Note form</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-6">
-          <h6>Help &amp; Support</h6>
+          <h6>Notes</h6>
           <ul>
-            <li><a href="#">Contact us</a></li>
-            <li><a href="#">Baggage policy</a></li>
-            <li><a href="#">Refunds</a></li>
-            <li><a href="#">Accessibility</a></li>
+            <li><a href="#newsletter">Note form</a></li>
+            <li><a href="#status">Page notes</a></li>
+            <li><a href="#checkin">Check-in label</a></li>
+            <li><a href="#book">Search fields</a></li>
           </ul>
         </div>
       </div>
       <hr />
       <div class="d-flex flex-wrap justify-content-between align-items-center la-footer-bottom">
-        <p class="mb-0">&copy; 2026 Liberty Air. All rights reserved.</p>
+        <p class="mb-0">&copy; 2026 Subrahmanyam Poluru · Liberty Air sample page</p>
         <div class="d-flex gap-3">
-          <a href="#">Privacy policy</a>
-          <a href="#">Terms of use</a>
-          <a href="#">Site map</a>
+          <a href="#book">Search</a>
+          <a href="#deals">Fares</a>
+          <a href="#newsletter">Note form</a>
         </div>
       </div>
     </div>
