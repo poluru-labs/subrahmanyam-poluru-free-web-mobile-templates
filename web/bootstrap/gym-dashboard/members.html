@@ -38,7 +38,7 @@
           <li><a class="gxd-nav-link active" href="members.html" aria-current="page"><i class="bi bi-people"></i><span>Members</span></a></li>
           <li><a class="gxd-nav-link" href="trainers.html"><i class="bi bi-person-badge"></i><span>Trainers</span></a></li>
           <li><a class="gxd-nav-link" href="classes.html"><i class="bi bi-calendar2-week"></i><span>Classes</span></a></li>
-          <li><a class="gxd-nav-link" href="checkins.html"><i class="bi bi-qr-code-scan"></i><span>Check-in</span><span class="gxd-nav-badge">8</span></a></li>
+          <li><a class="gxd-nav-link" href="checkins.html"><i class="bi bi-qr-code-scan"></i><span>Check-in</span></a></li>
           <li><a class="gxd-nav-link" href="memberships.html"><i class="bi bi-credit-card"></i><span>Memberships</span></a></li>
         </ul>
         <p class="gxd-nav-label">Template</p>
@@ -60,7 +60,7 @@
           <i class="bi bi-search" aria-hidden="true"></i>
           <input id="gxdTopSearch" type="search" placeholder="Search members, classes…" aria-label="Search the gym dashboard" />
         </div>
-        <button type="button" class="gxd-icon-btn" aria-label="Notifications, 3 unread"><i class="bi bi-bell"></i><span class="gxd-dot"></span></button>
+        <button type="button" class="gxd-icon-btn" aria-label="Notifications"><i class="bi bi-bell"></i><span class="gxd-dot"></span></button>
         <span class="gxd-avatar">MC</span>
       </header>
       <main id="main-content" class="gxd-content">
@@ -68,9 +68,9 @@
           <div>
             <p class="gxd-kicker">Directory</p>
             <h1>Members</h1>
-            <p class="gxd-lede">Filter by plan and status. Check someone in or freeze a membership from the card.</p>
+            <p class="gxd-lede">Six member cards. Filter by plan and status. A note on a card stays on this page.</p>
           </div>
-          <a class="btn gxd-btn-primary" href="checkins.html"><i class="bi bi-qr-code-scan me-1"></i>Check in</a>
+          <a class="btn gxd-btn-primary" href="checkins.html"><i class="bi bi-qr-code-scan me-1"></i>Front desk</a>
         </div>
         <div class="gxd-toolbar">
           <div class="gxd-search-wrap">
@@ -106,8 +106,8 @@
               <ul class="gxd-tags"><li class="gxd-badge">Unlimited</li><li class="gxd-badge gxd-badge-ok">Active</li></ul>
               <p class="small text-muted mb-0">Last visit today 6:02 AM · 14 check-ins this week</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Jordan Hale">Check in</button>
-                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Jordan Hale">Freeze</button>
+                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Jordan Hale">Note name</button>
+                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Jordan Hale">Note freeze</button>
               </div>
             </article>
           </div>
@@ -120,8 +120,8 @@
               <ul class="gxd-tags"><li class="gxd-badge">3-day</li><li class="gxd-badge gxd-badge-ok">Active</li></ul>
               <p class="small text-muted mb-0">Last visit today 6:08 AM · Strength Lab regular</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Priya Raman">Check in</button>
-                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Priya Raman">Freeze</button>
+                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Priya Raman">Note name</button>
+                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Priya Raman">Note freeze</button>
               </div>
             </article>
           </div>
@@ -134,8 +134,8 @@
               <ul class="gxd-tags"><li class="gxd-badge">PT pack</li><li class="gxd-badge gxd-badge-warn">Expiring</li></ul>
               <p class="small text-muted mb-0">2 sessions left with Elena · renews Sep 12</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Luis Ortega">Check in</button>
-                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Luis Ortega">Freeze</button>
+                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Luis Ortega">Note name</button>
+                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Luis Ortega">Note freeze</button>
               </div>
             </article>
           </div>
@@ -146,9 +146,9 @@
                 <div><strong>Amira Haddad</strong><span>#5118 · Joined Sep 2025</span></div>
               </div>
               <ul class="gxd-tags"><li class="gxd-badge">Student</li><li class="gxd-badge gxd-badge-muted">Frozen</li></ul>
-              <p class="small text-muted mb-0">Freeze until Sep 20 · access paused at gates</p>
+              <p class="small text-muted mb-0">Sample freeze label. No gate is paused.</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-ghost btn-sm" disabled>Check in</button>
+                <button type="button" class="btn gxd-btn-ghost btn-sm" disabled>Note name</button>
                 <a class="btn gxd-btn-primary btn-sm" href="memberships.html">Review plan</a>
               </div>
             </article>
@@ -162,8 +162,8 @@
               <ul class="gxd-tags"><li class="gxd-badge">Unlimited</li><li class="gxd-badge gxd-badge-ok">Active</li></ul>
               <p class="small text-muted mb-0">Ride Club 6:45 PM waitlisted</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Noah Kim">Check in</button>
-                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Noah Kim">Freeze</button>
+                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Noah Kim">Note name</button>
+                <button type="button" class="btn gxd-btn-ghost btn-sm" data-member-action="freeze" data-member-name="Noah Kim">Note freeze</button>
               </div>
             </article>
           </div>
@@ -176,7 +176,7 @@
               <ul class="gxd-tags"><li class="gxd-badge">3-day</li><li class="gxd-badge gxd-badge-warn">Expiring</li></ul>
               <p class="small text-muted mb-0">Card ends Sep 8 · offer Unlimited upgrade</p>
               <div class="d-flex gap-2">
-                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Sofia Reyes">Check in</button>
+                <button type="button" class="btn gxd-btn-primary btn-sm" data-member-action="checkin" data-member-name="Sofia Reyes">Note name</button>
                 <a class="btn gxd-btn-ghost btn-sm" href="memberships.html">Upgrade</a>
               </div>
             </article>
