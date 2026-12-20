@@ -52,12 +52,6 @@
     }, 3200);
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
-  }
-
   function writeBasket() {
     try {
       localStorage.setItem(basketKey, JSON.stringify(basket));
@@ -152,44 +146,63 @@
     });
 
     if (!ids.length) {
-      list.innerHTML = '<li class="fm-empty">Your basket is empty. Add produce from the board.</li>';
+      var empty = document.createElement("li");
+      empty.className = "fm-empty";
+      empty.textContent = "Your basket is empty. Add produce from the board.";
+      list.replaceChildren(empty);
       if (totalEl) totalEl.hidden = true;
       renderBasketCount();
       return;
     }
 
     var total = 0;
-    list.innerHTML = ids
-      .map(function (id) {
-        var item = catalog[id];
-        if (!item) return "";
-        var qty = basket[id];
-        total += item.price * qty;
-        return (
-          '<li><div class="fm-basket-row"><div><strong>' +
-          esc(item.title) +
-          '</strong><br /><span>' +
-          formatMoney(item.price) +
-          " / " +
-          esc(item.unit) +
-          '</span></div><div class="fm-basket-qty"><button type="button" data-qty-minus="' +
-          esc(id) +
-          '" aria-label="Decrease ' +
-          esc(item.title) +
-          '">−</button><span>' +
-          qty +
-          '</span><button type="button" data-qty-plus="' +
-          esc(id) +
-          '" aria-label="Increase ' +
-          esc(item.title) +
-          '">+</button></div></div></li>'
-        );
-      })
-      .join("");
+    var rows = [];
+    ids.forEach(function (id) {
+      var item = catalog[id];
+      if (!item) return;
+      var qty = basket[id];
+      total += item.price * qty;
+
+      var li = document.createElement("li");
+      var row = document.createElement("div");
+      row.className = "fm-basket-row";
+
+      var info = document.createElement("div");
+      var title = document.createElement("strong");
+      title.textContent = item.title;
+      var price = document.createElement("span");
+      price.textContent = formatMoney(item.price) + " / " + item.unit;
+      info.append(title, document.createElement("br"), price);
+
+      var qtyWrap = document.createElement("div");
+      qtyWrap.className = "fm-basket-qty";
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.setAttribute("data-qty-minus", id);
+      minus.setAttribute("aria-label", "Decrease " + item.title);
+      minus.textContent = "−";
+      var qtyEl = document.createElement("span");
+      qtyEl.textContent = String(qty);
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.setAttribute("data-qty-plus", id);
+      plus.setAttribute("aria-label", "Increase " + item.title);
+      plus.textContent = "+";
+      qtyWrap.append(minus, qtyEl, plus);
+
+      row.append(info, qtyWrap);
+      li.append(row);
+      rows.push(li);
+    });
+    list.replaceChildren.apply(list, rows);
 
     if (totalEl) {
       totalEl.hidden = false;
-      totalEl.innerHTML = "Estimated total: <strong>" + formatMoney(total) + "</strong>";
+      totalEl.replaceChildren();
+      totalEl.append("Estimated total: ");
+      var strong = document.createElement("strong");
+      strong.textContent = formatMoney(total);
+      totalEl.append(strong);
     }
     renderBasketCount();
   }
@@ -198,30 +211,37 @@
     var list = document.getElementById("fmPickupList");
     if (!list) return;
     if (!pickups.length) {
-      list.innerHTML = '<li class="fm-empty">No pickup requests yet.</li>';
+      var empty = document.createElement("li");
+      empty.className = "fm-empty";
+      empty.textContent = "No window notes yet.";
+      list.replaceChildren(empty);
       return;
     }
-    list.innerHTML = pickups
+    var rows = [];
+    pickups
       .slice()
       .reverse()
-      .map(function (item, index) {
+      .forEach(function (item, index) {
         var realIndex = pickups.length - 1 - index;
         var lines = item.basketLines || 0;
-        return (
-          '<li><div class="fm-pickup-top"><strong>' +
-          esc(item.name) +
-          '</strong><button type="button" class="fm-linkish" data-remove-pickup="' +
-          realIndex +
-          '">Remove</button></div><span>Sat ' +
-          esc(item.slot) +
-          " · " +
-          lines +
-          " basket line" +
-          (lines === 1 ? "" : "s") +
-          "</span></li>"
-        );
-      })
-      .join("");
+        var li = document.createElement("li");
+        var top = document.createElement("div");
+        top.className = "fm-pickup-top";
+        var name = document.createElement("strong");
+        name.textContent = item.name;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "fm-linkish";
+        remove.setAttribute("data-remove-pickup", String(realIndex));
+        remove.textContent = "Remove";
+        top.append(name, remove);
+        var detail = document.createElement("span");
+        detail.textContent =
+          "Sat " + item.slot + " · " + lines + " basket line" + (lines === 1 ? "" : "s");
+        li.append(top, detail);
+        rows.push(li);
+      });
+    list.replaceChildren.apply(list, rows);
   }
 
   function applyProduceFilters() {
@@ -266,7 +286,7 @@
     basket[id] = (basket[id] || 0) + 1;
     writeBasket();
     renderBasket();
-    showToast("Added", catalog[id].title + " is in your basket.");
+    showToast("Added", catalog[id].title + " is in the basket on this device.");
   });
 
   document.getElementById("fmBasketList")?.addEventListener("click", function (event) {
@@ -292,7 +312,7 @@
     pickups.splice(index, 1);
     writePickups();
     renderPickups();
-    showToast("Removed", "Pickup request deleted from this browser.");
+    showToast("Removed", "Window note deleted from this browser.");
   });
 
   document.getElementById("fmPickupForm")?.addEventListener("submit", function (event) {
@@ -319,13 +339,13 @@
     writePickups();
     renderPickups();
     form.reset();
-    showToast("Pickup saved", "Demo request stored with your basket snapshot.");
+    showToast("Note kept", "Window note kept in this browser. Nothing was reserved.");
   });
 
   document.getElementById("fmContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.currentTarget.reset();
-    showToast("Note saved", "Demo only — nothing was emailed.");
+    showToast("Note kept", "Nothing was emailed.");
   });
 
   renderBasket();
