@@ -42,12 +42,6 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
-  }
-
   var nav = document.querySelector(".sb-nav");
   function onScroll() {
     if (!nav) return;
@@ -126,7 +120,7 @@
       if (serviceSelect) serviceSelect.value = id;
       if (stylist && stylistSelect) stylistSelect.value = stylist;
       document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Service selected", name + " is ready to book.");
+      showToast("Service selected", name + " is on the form. Nothing is booked yet.");
     });
   });
 
@@ -150,32 +144,35 @@
     var list = document.getElementById("sbVisitList");
     var empty = document.getElementById("sbVisitEmpty");
     if (!list) return;
+    list.replaceChildren();
     if (!visits.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       updateVisitCount();
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = visits
-      .slice()
-      .reverse()
-      .map(function (item) {
-        return (
-          '<li><div class="sb-appt-top"><strong>' +
-          esc(item.service) +
-          '</strong><button class="sb-linkish" type="button" data-sb-remove="' +
-          esc(item.id) +
-          '">Remove</button></div><p class="mb-0">' +
-          esc(item.stylist) +
-          " · " +
-          esc(item.when) +
-          " · " +
-          esc(item.slot) +
-          "</p></li>"
-        );
-      })
-      .join("");
+    visits.slice().reverse().forEach(function (item) {
+      var li = document.createElement("li");
+      var top = document.createElement("div");
+      top.className = "sb-appt-top";
+
+      var title = document.createElement("strong");
+      title.textContent = item.service || "";
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "sb-linkish";
+      remove.setAttribute("data-sb-remove", item.id || "");
+      remove.append("Remove");
+
+      var meta = document.createElement("p");
+      meta.className = "mb-0";
+      meta.textContent = [item.stylist, item.when, item.slot].filter(Boolean).join(" · ");
+
+      top.append(title, remove);
+      li.append(top, meta);
+      list.append(li);
+    });
     updateVisitCount();
   }
 
@@ -188,13 +185,13 @@
     });
     writeVisits();
     renderVisits();
-    showToast("Removed", "That demo visit left this browser.");
+    showToast("Removed", "That chair note left this browser.");
   });
 
   document.getElementById("sbBookForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!selectedSlot) {
-      showToast("Choose a time", "Pick one of the open chairs first.");
+      showToast("Choose a time", "Pick one of the sample times first.");
       return;
     }
     var form = event.target;
@@ -213,6 +210,7 @@
     };
     visits.push(record);
     if (!writeVisits()) {
+      visits.pop();
       showToast("Not stored", "Browser storage is unavailable. Nothing was sent.");
       return;
     }
@@ -226,13 +224,13 @@
       slot.setAttribute("aria-pressed", "false");
     });
     renderVisits();
-    showToast("Chair saved", "Demo only. The salon was not contacted.");
+    showToast("Chair note saved", "Kept in this browser. No chair was held and the salon was not contacted.");
   });
 
   document.getElementById("sbContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed to the salon.");
+    showToast("Note kept on this page", "Nothing was emailed to the salon.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
