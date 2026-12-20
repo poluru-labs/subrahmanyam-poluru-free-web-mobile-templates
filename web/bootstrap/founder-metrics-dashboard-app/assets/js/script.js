@@ -269,9 +269,9 @@
     });
     lines.push("");
     lines.push("Highlights:");
-    lines.push("- MRR crossed $248k with durable expansion");
-    lines.push("- Lead investor term sheet executed");
-    lines.push("- Enterprise pipeline up 22% QoQ");
+    lines.push("- MRR card prints $248k");
+    lines.push("- Sample milestone. No term sheet is tracked here.");
+    lines.push("- Sample pipeline note. No percent is measured here.");
     lines.push("");
     lines.push("Asks:");
     document.querySelectorAll("#fmAskChecklist .fm-check-item").forEach((item) => {
@@ -292,11 +292,11 @@
   }
 
   document.getElementById("fmCopyKpis")?.addEventListener("click", () => {
-    copyText(buildKpiSummary(), "KPI summary copied to clipboard.");
+    copyText(buildKpiSummary(), "Draft copied. Nothing was emailed.");
   });
 
   document.getElementById("fmCopySummaryTool")?.addEventListener("click", () => {
-    copyText(buildKpiSummary(), "KPI summary copied to clipboard.");
+    copyText(buildKpiSummary(), "Draft copied. Nothing was emailed.");
   });
 
   /* Download / print ------------------------------------------------------ */
@@ -311,7 +311,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("Report ready", "Text report downloaded.");
+    showToast("File saved", "A text file was saved in this browser. Nothing was emailed.");
   }
 
   document.getElementById("fmDownloadReport")?.addEventListener("click", downloadReport);
@@ -342,7 +342,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("CSV exported", "Finance table downloaded.");
+    showToast("File saved", "The finance table was saved in this browser. Nothing was emailed.");
   });
 
   /* Segment search -------------------------------------------------------- */
@@ -429,7 +429,7 @@
     const draft = buildKpiSummary();
     if (shareText) shareText.value = draft;
     if (mailShare) {
-      const subject = encodeURIComponent(`Blvd investor update — ${activePeriod}`);
+      const subject = encodeURIComponent(`Blvd sample figures — ${activePeriod}`);
       const body = encodeURIComponent(draft);
       mailShare.href = `mailto:mail.spoluru@gmail.com?subject=${subject}&body=${body}`;
     }
@@ -438,6 +438,6 @@
   shareModalEl?.addEventListener("show.bs.modal", refreshShareDraft);
 
   document.getElementById("fmCopyShare")?.addEventListener("click", () => {
-    copyText(shareText?.value || buildKpiSummary(), "Update draft copied.");
+    copyText(shareText?.value || buildKpiSummary(), "Draft copied. Nothing was emailed.");
   });
 })();

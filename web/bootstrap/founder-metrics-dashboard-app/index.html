@@ -39,7 +39,7 @@
           <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
           <li class="nav-item ms-lg-2">
             <button type="button" class="btn fm-btn-primary btn-sm" id="fmShareNav" data-bs-toggle="modal" data-bs-target="#fmShareModal">
-              <i class="bi bi-send me-1"></i>Share Update
+              <i class="bi bi-clipboard me-1"></i>Copy the draft
             </button>
           </li>
         </ul>
@@ -63,10 +63,10 @@
             </p>
             <div class="fm-hero-actions">
               <button type="button" class="btn fm-btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#fmShareModal">
-                <i class="bi bi-share me-2"></i>Share Update
+                <i class="bi bi-clipboard me-2"></i>Copy the draft
               </button>
               <button type="button" class="btn fm-btn-outline btn-lg" id="fmDownloadReport">
-                <i class="bi bi-download me-2"></i>Download Report
+                <i class="bi bi-download me-2"></i>Save a text file
               </button>
               <button type="button" class="btn fm-btn-outline btn-lg" id="fmPrintBoard">
                 <i class="bi bi-printer me-2"></i>Print
@@ -846,7 +846,7 @@
                 <li>
                   <button type="button" class="fm-tool-btn" data-bs-toggle="modal" data-bs-target="#fmShareModal">
                     <i class="bi bi-share"></i>
-                    <span>Compose investor update</span>
+                    <span>Open the draft</span>
                   </button>
                 </li>
                 <li>
@@ -858,7 +858,7 @@
                 <li>
                   <button type="button" class="fm-tool-btn" id="fmDownloadReportTool">
                     <i class="bi bi-download"></i>
-                    <span>Download text report</span>
+                    <span>Save a text file</span>
                   </button>
                 </li>
                 <li>
@@ -887,7 +887,7 @@
             </div>
             <div class="col-lg-4 text-lg-end">
               <button type="button" class="btn fm-btn-light btn-lg mb-2 mb-lg-0 me-lg-2" data-bs-toggle="modal" data-bs-target="#fmShareModal">
-                <i class="bi bi-send me-2"></i>Share Update
+                <i class="bi bi-clipboard me-2"></i>Copy the draft
               </button>
               <a href="mailto:mail.spoluru@gmail.com" class="btn fm-btn-primary-invert btn-lg">
                 <i class="bi bi-envelope me-2"></i>Contact
@@ -948,17 +948,17 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content fm-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="fmShareModalLabel">Share investor update</h2>
+          <h2 class="modal-title fs-5" id="fmShareModalLabel">Draft on this page</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <label class="form-label fm-mini-label" for="fmShareText">Update draft</label>
           <textarea class="form-control fm-input" id="fmShareText" rows="10" aria-label="Investor update draft"></textarea>
-          <p class="fm-muted-note mt-2 mb-0">Generated from current period KPIs, asks, and highlights. Edit before sending.</p>
+          <p class="fm-muted-note mt-2 mb-0">Built from the eight KPI cards and the asks list. Copying keeps the text here. This page does not send mail.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn fm-btn-outline" id="fmCopyShare">Copy text</button>
-          <a class="btn fm-btn-primary" id="fmMailShare" href="mailto:mail.spoluru@gmail.com">Open email</a>
+          <a class="btn fm-btn-primary" id="fmMailShare" href="mailto:mail.spoluru@gmail.com">Open a mail draft</a>
         </div>
       </div>
     </div>
