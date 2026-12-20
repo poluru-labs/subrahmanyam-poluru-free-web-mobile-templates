@@ -65,17 +65,17 @@
     });
   }
 
-  window.addEventListener("scroll", setActiveNav, { passive: true });
-  setActiveNav();
-
-  /* Back to top ----------------------------------------------------------- */
   const backTop = document.getElementById("eaBackTop");
   function updateBackTop() {
     if (!backTop) return;
     backTop.classList.toggle("is-visible", window.scrollY > 480);
   }
-  window.addEventListener("scroll", updateBackTop, { passive: true });
-  updateBackTop();
+  function onScroll() {
+    setActiveNav();
+    updateBackTop();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   backTop?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
@@ -468,10 +468,15 @@
     }
 
     const button = form.querySelector('button[type="submit"]');
-    const original = button ? button.innerHTML : "";
+    function setSubmitLabel(label) {
+      if (!button) return;
+      const icon = document.createElement("i");
+      icon.className = "bi bi-check2 me-2";
+      button.replaceChildren(icon, document.createTextNode(label));
+    }
     if (button) {
       button.disabled = true;
-      button.innerHTML = '<i class="bi bi-check2-circle me-2"></i>Nomination received';
+      setSubmitLabel("Kept on this page");
     }
 
     try {
@@ -480,8 +485,8 @@
       /* ignore */
     }
 
-    if (formStatus) formStatus.textContent = "Thanks — your nomination was received (demo).";
-    showToast("Nomination submitted", "Demo confirmation — connect this form to your API when ready.");
+    if (formStatus) formStatus.textContent = "Nomination kept on this page. Nothing was submitted.";
+    showToast("Note kept on this page", "Nothing was submitted to an awards office.");
 
     setTimeout(() => {
       form.reset();
@@ -489,7 +494,7 @@
       updateCharCount();
       if (button) {
         button.disabled = false;
-        button.innerHTML = original;
+        setSubmitLabel("Keep this nomination");
       }
       if (formStatus) formStatus.textContent = "";
     }, 2200);
