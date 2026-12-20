@@ -1,4 +1,4 @@
-/* Everyday Auto — service filters and demo visits stored on this device. */
+/* Everyday Auto — service filters and visit notes stored on this device. */
 (function () {
   "use strict";
 
