@@ -62,17 +62,17 @@
         <nav class="dc-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Dashboard</span></nav>
         <p class="dc-eyebrow">Account</p>
         <h1>Your DocBoard dashboard</h1>
-        <p>Manage ads, reply to inquiries, and track performance.</p>
+        <p>Three sample ads, two sample messages, and two saved cards.</p>
       </div>
     </header>
 
     <section class="dc-section">
       <div class="container-xxl">
         <div class="row g-3 mb-4">
-          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">4</strong><span class="small text-secondary">Active ads</span></div></div>
-          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">128</strong><span class="small text-secondary">Views (30d)</span></div></div>
-          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">11</strong><span class="small text-secondary">Inquiries</span></div></div>
-          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">6</strong><span class="small text-secondary">Saved</span></div></div>
+          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">3</strong><span class="small text-secondary">Sample ads</span></div></div>
+          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">128</strong><span class="small text-secondary">Sample views on these rows</span></div></div>
+          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">2</strong><span class="small text-secondary">Sample messages</span></div></div>
+          <div class="col-6 col-md-3"><div class="dc-card text-center"><strong class="fs-3 d-block">2</strong><span class="small text-secondary">Saved cards</span></div></div>
         </div>
         <eds-tabs>
           <eds-tab label="My ads" active>
@@ -169,8 +169,8 @@
           </ul>
         </div>
         <div class="col-md-6 col-lg-4">
-          <p class="dc-footer-heading">Stay informed</p>
-          <p class="mb-2">Monthly healthcare hiring and practice insights.</p>
+          <p class="dc-footer-heading">Sample notes</p>
+          <p class="mb-2">This form stays on the page. Nothing is mailed.</p>
           <form class="dc-newsletter" id="dcNewsletter">
             <input type="email" class="form-control" placeholder="you@hospital.org" required aria-label="Email" />
             <eds-button type="submit" variant="primary">Join</eds-button>
@@ -188,11 +188,11 @@
   <button type="button" class="dc-back-top" id="dcBackTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
   <eds-modal id="dcContactModal" heading="Contact poster">
-    <p class="mb-3 text-secondary">Send a professional inquiry. Your message stays on DocBoard until the poster replies.</p>
+    <p class="mb-3 text-secondary">This note stays on the page. Nothing is sent to the poster.</p>
     <eds-textarea label="Message" rows="4" placeholder="Introduce yourself and your interest..."></eds-textarea>
     <div class="dc-eds-actions mt-3">
       <eds-button variant="secondary" id="dcContactCancel">Cancel</eds-button>
-      <eds-button id="dcContactSend" variant="primary">Send message</eds-button>
+      <eds-button id="dcContactSend" variant="primary">Keep this note</eds-button>
     </div>
   </eds-modal>
 
