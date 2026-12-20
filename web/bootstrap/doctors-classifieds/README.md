@@ -1,17 +1,10 @@
 # DocBoard — Doctors Classifieds
 
-A modern, multi-page **doctors classifieds marketplace** template for physicians, clinics, hospitals, recruiters, and medical suppliers. Built with **Bootstrap 5**, **Bootstrap Icons**, **Vite**, and **`@poluru-labs/enterprise-design-system-wc`**.
+A multi-page sample classifieds board with six listing cards for jobs, clinics, equipment, and CME. Built with Bootstrap 5, Bootstrap Icons, Vite, and `@poluru-labs/enterprise-design-system-wc`.
 
 ## Screenshot
 
 ![doctors-classifieds full page preview](assets/images/bootstrap-doctors-classifieds-full-page.png)
-
-
-## Run
-
-<img width="3360" height="7846" alt="doctors-classifieds" src="https://github.com/user-attachments/assets/e344ca2a-a332-47b7-aa39-b5ffed1ae8e3" />
-
-
 
 ## Brand
 
@@ -19,7 +12,7 @@ A modern, multi-page **doctors classifieds marketplace** template for physicians
 |---|---|---|
 | Primary | `#0F766E` | Teal CTAs, links, brand mark |
 | Soft blue | `#EFF6FF` / `#2563EB` | Accents and info surfaces |
-| Green | `#15803D` | Success / verified cues |
+| Green | `#15803D` | Success cues |
 | Canvas | `#F8FAFC` | Light page background |
 | Surface | `#FFFFFF` | Cards and header |
 
@@ -29,21 +22,21 @@ Custom classes use the `dc-` prefix (e.g. `.dc-hero`, `.dc-listing`, `.dc-card`)
 
 | File | Description |
 |---|---|
-| `index.html` | Home: hero search, categories, listings, employers, how-it-works, plans, testimonials, blog, newsletter |
-| `about.html` | Mission and marketplace story |
-| `listings.html` | Filterable classifieds grid |
-| `listing-detail.html` | Detail view with contact sidebar and related ads |
-| `post-classified.html` | Create listing form (EDS inputs/selects) |
-| `categories.html` | Category directory |
-| `jobs.html` | Doctors jobs & locum |
-| `clinics.html` | Clinics & practice opportunities |
-| `equipment.html` | Equipment for sale |
-| `cme-events.html` | CME & events |
-| `pricing.html` | Membership / posting plans |
-| `blog.html` | News & insights |
-| `contact.html` | Contact form |
-| `login.html` / `register.html` | Auth screens |
-| `dashboard.html` | Manage ads, messages, saved listings |
+| `index.html` | Home: search, eight category cards, three sample listings |
+| `about.html` | Sample board notes and counts |
+| `listings.html` | Six filterable classified cards |
+| `listing-detail.html` | Detail view with a local contact note |
+| `post-classified.html` | Sample listing form |
+| `categories.html` | Eight category cards |
+| `jobs.html` | Two job cards |
+| `clinics.html` | Two clinic cards |
+| `equipment.html` | One equipment card |
+| `cme-events.html` | One CME card |
+| `pricing.html` | Three sample plans |
+| `blog.html` | Six sample articles |
+| `contact.html` | Contact form that stays on the page |
+| `login.html` / `register.html` | Auth forms that do not create a session |
+| `dashboard.html` | Three sample ads, two messages, two saved cards |
 | `faq.html` | FAQ accordion |
 | `terms.html` / `privacy.html` | Legal pages |
 
@@ -51,9 +44,9 @@ Custom classes use the `dc-` prefix (e.g. `.dc-hero`, `.dc-listing`, `.dc-card`)
 
 - Sticky header, breadcrumbs on inner pages, skip link, back-to-top
 - Listing filters (specialty, location, category, type, search)
-- Featured / Urgent / New badges; save, share, and contact actions
+- Save, share, and contact actions that stay in this browser
 - EDS web components: buttons, cards, inputs, selects, badges, alerts, tabs, modal, pagination, avatars, empty state
-- Toast feedback for forms, newsletter, and dashboard actions
+- Toast feedback that says nothing was sent, published, or signed in
 - Mobile-first Bootstrap grid and utilities
 
 ## Getting started
@@ -86,10 +79,10 @@ doctors-classifieds/
 
 ## Customization
 
-1. Update brand copy and demo listings in the HTML pages.
+1. Update sample listings in the HTML pages.
 2. Adjust theme tokens in `assets/css/style.css` (`:root`).
 3. Keep listing `data-*` attributes aligned with filter `<select>` values.
-4. Point forms and contact actions at your backend when leaving the static demo.
+4. Contact, newsletter, post, login, and register forms stay on the page in this demo.
 
 ## Author
 
