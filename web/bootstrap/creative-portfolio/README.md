@@ -1,6 +1,6 @@
-# Poluru Studio
+# Poluru Studio — Creative portfolio (Bootstrap 5)
 
-A standalone responsive Bootstrap 5 website implemented from `prompt.md`.
+Fictional studio site with twelve sample projects, five services, four team cards, and six journal articles. The inquiry form stays in the browser.
 
 ## Screenshot
 
@@ -8,37 +8,48 @@ A standalone responsive Bootstrap 5 website implemented from `prompt.md`.
 
 ## Run
 
-From the parent `codex-bootstrap` directory:
+From the repository root:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Open http://localhost:8000/creative-portfolio/. Pages have shareable hash URLs, such as `#/home`. No package install or build is needed. Each project keeps its own assets and can be served independently.
+Open `http://127.0.0.1:8080/web/bootstrap/creative-portfolio/`. Pages use hash URLs such as `#/home`. No package install or build is needed.
 
 ## Features
 
-12 linked project case studies; discipline/search filters with remembered layout; photography lightbox; six complete journal articles; services, team, inquiry preview, studio-profile download, privacy, and 404.
+- Twelve project pages with discipline and search filters
+- Photography gallery with a lightbox
+- Five sample services and four team cards
+- Six journal articles
+- Inquiry preview that does not send or save the form
+- Studio profile text file saved from this browser
 
-## Technology and accessibility
+## Files
 
-Bootstrap 5.3.3, Bootstrap Icons 1.11.3, and Chart.js 4.4.8 are bundled locally. Lato/Roboto and Open Sans load from Google Fonts, with system fallbacks. The design uses solid colors, responsive layouts, visible focus, native dialogs, reduced-motion support, and accessible chart data tables. Local photograph sources and usage notes are in `assets/images/CREDITS.md` where applicable.
+| File | Purpose |
+|------|---------|
+| `index.html` | Shell, navigation, and dialog |
+| `assets/css/style.css` | Layout and studio styles |
+| `assets/js/common.js` | Shared helpers, routing, and form preview |
+| `assets/js/script.js` | Sample projects, journal, and page markup |
+| `assets/images/` | Sample photographs and credits |
+| `assets/vendor/` | Local Bootstrap, icons, and Chart.js |
 
 ## Data and service boundaries
 
-All people, firms, projects, events, and records are fictional examples. No email, payment, booking, exchange, or form submission service is connected. Public contact forms are honest previews and do not save personal information. Dashboard edits and saved preferences remain in this browser; export a backup before a confirmed reset. Crypto prices are explicitly sample data. Calculator outputs are illustrative USD estimates.
-
-Only the five requested projects were edited. The original prompt is retained. The crypto prompt ends mid-sentence; the implementation follows the available complete requirements.
+All people, firms, projects, and records are fictional examples. No email, payment, booking, or form submission service is connected. Gallery preferences stay in this browser. Photograph sources are listed in `assets/images/CREDITS.md`.
 
 ## Checks
-
-JavaScript syntax, local asset references, route rendering, linked detail URLs, validation, and core interactions are checked. The integration test uses jsdom and a Chart.js adapter; it is not a screenshot or visual browser test.
-
-To run after making jsdom available in your development environment:
 
 ```sh
 node tests/integration.cjs
 ```
 
-Or point to an existing installation with `SITE_TEST_JSDOM=/absolute/path/to/jsdom node tests/integration.cjs`. There is no jsdom dependency in the delivered browser application.
+The integration test uses jsdom. Point to an existing install with `SITE_TEST_JSDOM=/absolute/path/to/jsdom node tests/integration.cjs` if needed.
 
+## Author
+
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
+
+Free for personal and commercial use.
