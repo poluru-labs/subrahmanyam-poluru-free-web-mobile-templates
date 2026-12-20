@@ -125,7 +125,7 @@
       if (booking) {
         booking.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       }
-      showToast("Service selected", name + " is ready to book.");
+      showToast("Service selected", name + " is on the form. Nothing is booked yet.");
     });
   });
 
@@ -189,7 +189,7 @@
       });
       writeVisits();
       renderVisits();
-      showToast("Removed", "That demo visit left this browser.");
+      showToast("Removed", "That visit note left this browser.");
     });
   }
 
@@ -221,7 +221,7 @@
       if (serviceSelect) serviceSelect.value = serviceId;
       setEarliestDate();
       renderVisits();
-      showToast("Visit saved", "Demo only. The shop was not contacted.");
+      showToast("Visit note saved", "Kept in this browser. No bay was held and the shop was not contacted.");
     });
   }
 
@@ -230,7 +230,7 @@
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
       contactForm.reset();
-      showToast("Note saved", "Demo only. Nothing was emailed to the shop.");
+      showToast("Note kept on this page", "Nothing was emailed to the shop.");
     });
   }
 
