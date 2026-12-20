@@ -9,18 +9,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fieldrow — From the row to your kitchen table</title>
-  <meta name="description" content="Fieldrow is a fictional Austin farm marketplace: seasonal produce, local vendors, and a demo basket saved in the browser. By Subrahmanyam Poluru." />
+  <title>Fieldrow — eight produce cards</title>
+  <meta name="description" content="Fieldrow sample market with eight produce cards and four grower cards. The basket stays in the browser." />
   <meta name="author" content="Subrahmanyam Poluru" />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#27391C" />
   <link rel="canonical" href="https://polurus.com/templates/farmer-marketplace/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fieldrow — From the row to your kitchen table" />
-  <meta property="og:description" content="Clean farmer marketplace with category filters, basket, and demo pickup requests." />
+  <meta property="og:title" content="Fieldrow — eight produce cards" />
+  <meta property="og:description" content="Eight produce cards, four grower cards, and a basket that stays in the browser." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Fieldrow — From the row to your kitchen table" />
-  <meta name="twitter:description" content="Clean farmer marketplace with category filters, basket, and demo pickup requests." />
+  <meta name="twitter:title" content="Fieldrow — eight produce cards" />
+  <meta name="twitter:description" content="Eight produce cards, four grower cards, and a basket that stays in the browser." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +81,7 @@
             <a class="fm-btn fm-btn-ghost" href="#basket">Basket <span class="fm-count" id="fmBasketCount">0</span></a>
           </li>
           <li class="nav-item ms-lg-1">
-            <a class="fm-btn fm-btn-primary" href="#pickup">Reserve pickup</a>
+            <a class="fm-btn fm-btn-primary" href="#pickup">Note a window</a>
           </li>
         </ul>
       </div>
@@ -94,11 +94,11 @@
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-6 fm-reveal">
             <p class="fm-kicker">Farm marketplace · Austin</p>
-            <h1>From the row to your kitchen table.</h1>
-            <p class="fm-lead">Fieldrow is a fictional market for vegetables, fruit, dairy, and pantry goods from nearby growers. Filter the board, fill a demo basket, and save a pickup slot. Nothing is charged or shipped from this page.</p>
+            <h1>Eight produce cards and four growers.</h1>
+            <p class="fm-lead">Filter the eight cards, add items to a basket on this device, and note a Saturday window. Nothing is charged, shipped, or reserved.</p>
             <div class="fm-actions">
-              <a class="fm-btn fm-btn-primary" href="#produce">Shop the board</a>
-              <a class="fm-btn fm-btn-ghost" href="#pickup">Reserve pickup</a>
+              <a class="fm-btn fm-btn-primary" href="#produce">See the eight cards</a>
+              <a class="fm-btn fm-btn-ghost" href="#pickup">Note a window</a>
             </div>
             <ul class="fm-hero-points">
               <li><i class="bi bi-flower1"></i> Seasonal tags on every card</li>
@@ -125,10 +125,10 @@
     <section class="fm-stats" aria-label="Market metrics">
       <div class="container">
         <ul class="fm-stats-grid fm-reveal">
-          <li><strong>32</strong><span>Vendors in this story</span></li>
-          <li><strong>120+</strong><span>Sample SKUs on the board</span></li>
-          <li><strong>4</strong><span>Categories to filter</span></li>
-          <li><strong>0</strong><span>Platform fees in the demo</span></li>
+          <li><strong>8</strong><span>Produce cards</span></li>
+          <li><strong>4</strong><span>Grower cards</span></li>
+          <li><strong>4</strong><span>Categories</span></li>
+          <li><strong>9</strong><span>Saturday windows</span></li>
         </ul>
       </div>
     </section>
@@ -137,8 +137,8 @@
       <div class="container">
         <div class="fm-section-head fm-reveal">
           <p class="fm-kicker">Produce</p>
-          <h2>What is on the table today</h2>
-          <p>Filter by aisle or search by ingredient. Add items to your basket for a demo pickup request.</p>
+          <h2>Eight cards on the board</h2>
+          <p>Filter by aisle or search by ingredient. Basket items stay in this browser.</p>
         </div>
         <div class="fm-toolbar fm-reveal" role="toolbar" aria-label="Produce filters">
           <div class="fm-filters" id="fmProduceFilters">
@@ -276,7 +276,7 @@
       <div class="container">
         <div class="fm-section-head fm-reveal">
           <p class="fm-kicker">How it works</p>
-          <h2>Market morning, step by step</h2>
+          <h2>Four steps on this page</h2>
         </div>
         <ol class="fm-step-grid fm-reveal">
           <li>
@@ -307,7 +307,7 @@
       <div class="container">
         <div class="fm-section-head fm-reveal">
           <p class="fm-kicker">Vendors</p>
-          <h2>Growers behind the labels</h2>
+          <h2>Four grower cards</h2>
           <p>Fictional Austin-area farms for this layout. Photos are from Unsplash.</p>
         </div>
         <div class="fm-people-grid fm-reveal">
@@ -378,8 +378,8 @@
           </div>
           <div class="col-lg-7 fm-reveal" id="pickup">
             <p class="fm-kicker">Pickup</p>
-            <h2>Reserve a Saturday window</h2>
-            <p>Save a demo request with your basket attached. Stored locally — not sent to vendors.</p>
+            <h2>Note a Saturday window</h2>
+            <p>The note stays in this browser. Nothing is reserved and nothing is sent to a grower.</p>
             <div class="fm-panel fm-panel-compact">
               <h3>Saved on this device</h3>
               <ul class="fm-pickup-list" id="fmPickupList">
@@ -410,8 +410,8 @@
               <label class="fm-field" for="fmPickupNotes">Notes
                 <textarea id="fmPickupNotes" name="notes" placeholder="Allergies, substitute ok, etc."></textarea>
               </label>
-              <button class="fm-btn fm-btn-primary" type="submit">Save demo pickup</button>
-              <p class="fm-form-note">Nothing is emailed. Basket snapshot attaches to the request.</p>
+              <button class="fm-btn fm-btn-primary" type="submit">Keep this note</button>
+              <p class="fm-form-note">Nothing is emailed. Nothing is reserved.</p>
             </form>
           </div>
         </div>
@@ -466,8 +466,8 @@
         <div class="row g-4 g-lg-5">
           <div class="col-lg-5 fm-reveal">
             <p class="fm-kicker">Contact</p>
-            <h2>Want a booth in the story?</h2>
-            <p>Vendor onboarding, SNAP/EBT questions, or accessibility at the market. The form is demo-only.</p>
+            <h2>Write a note</h2>
+            <p>The form stays on this page. Nothing is emailed.</p>
             <p><a href="mailto:hello@fieldrow.demo">hello@fieldrow.demo</a><br />(512) 555-0194</p>
           </div>
           <div class="col-lg-7 fm-reveal">
@@ -481,7 +481,7 @@
               <label class="fm-field" for="fmContactMsg">Message
                 <textarea id="fmContactMsg" name="message" required></textarea>
               </label>
-              <button class="fm-btn fm-btn-primary" type="submit">Send note</button>
+              <button class="fm-btn fm-btn-primary" type="submit">Keep this note</button>
               <p class="fm-form-note">Nothing is emailed.</p>
             </form>
           </div>
@@ -498,13 +498,13 @@
             <span class="fm-mark" aria-hidden="true"><i class="bi bi-basket2"></i></span>
             <span>Fieldrow<em>.</em></span>
           </a>
-          <p>Farmer marketplace template with produce filters, local basket, and demo pickup slots. Fictional Austin market.</p>
+          <p>Eight produce cards and four grower cards. The basket stays in this browser.</p>
         </div>
         <nav aria-label="Shop">
           <h2>Shop</h2>
           <a href="#produce">Produce</a>
           <a href="#basket">Basket</a>
-          <a href="#pickup">Reserve pickup</a>
+          <a href="#pickup">Note a window</a>
         </nav>
         <nav aria-label="Market">
           <h2>Market</h2>
