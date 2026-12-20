@@ -1,6 +1,6 @@
 # Everyday Auto — Auto repair service (Bootstrap 5)
 
-Local-service page on a light background. Brand color **#34A99D**. Hairline rules, a 4px radius, and a shadow on the filled buttons.
+Fictional Austin repair shop with eight sample services, three technicians, and a visit note kept in the browser. Brand color **#34A99D**.
 
 ## Screenshot
 
@@ -13,9 +13,9 @@ Local-service page on a light background. Brand color **#34A99D**. Hairline rule
 ## Features
 
 - Sticky navigation with a mobile menu
-- Service grid with category filters and search
-- Demo visit booking stored in `localStorage`
-- Shop hours, technicians, reviews, FAQ, and contact
+- Eight service cards with category filters and search
+- Visit notes stored in `localStorage`; nothing is booked or emailed
+- Shop hours, three technicians, three sample reviews, four FAQ answers, and contact
 - Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
 
 ## Preview locally
@@ -34,11 +34,11 @@ Open: `http://127.0.0.1:8080/web/bootstrap/auto-repair-service/`
 |------|---------|
 | `index.html` | Page structure and content |
 | `assets/css/style.css` | Layout, brand tokens, components |
-| `assets/js/script.js` | Filters, booking, menu |
+| `assets/js/script.js` | Filters, local visit notes, menu |
 | `assets/favicon.svg` | Brand icon |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use. The shop, technicians, prices, and appointments are fictional. Forms do not send email or take payment.
+Free for personal and commercial use. The shop, technicians, prices, and visit notes are fictional. Forms do not send email, hold a bay, or take payment.
