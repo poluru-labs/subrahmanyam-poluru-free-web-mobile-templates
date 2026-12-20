@@ -21,21 +21,15 @@ document.querySelectorAll('#dcNav a').forEach((link) => {
   });
 });
 
-/* Sticky header elevation */
+/* Sticky header and back-to-top share one scroll listener */
 const header = document.getElementById('dcHeader');
-function syncHeader() {
-  header?.classList.toggle('is-scrolled', window.scrollY > 8);
-}
-window.addEventListener('scroll', syncHeader, { passive: true });
-syncHeader();
-
-/* Back to top */
 const backTop = document.getElementById('dcBackTop');
-function syncBackTop() {
+function syncScrollChrome() {
+  header?.classList.toggle('is-scrolled', window.scrollY > 8);
   backTop?.classList.toggle('is-visible', window.scrollY > 480);
 }
-window.addEventListener('scroll', syncBackTop, { passive: true });
-syncBackTop();
+window.addEventListener('scroll', syncScrollChrome, { passive: true });
+syncScrollChrome();
 backTop?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
@@ -49,7 +43,7 @@ document.getElementById('dcNewsletter')?.addEventListener('submit', (event) => {
     showToast({ title: 'Enter your email', variant: 'warning' });
     return;
   }
-  showToast({ title: 'Subscribed', description: 'Healthcare insights are on the way.', variant: 'success' });
+  showToast({ title: 'Note kept on this page', description: 'Nothing was mailed.', variant: 'success' });
   form.reset();
 });
 
@@ -63,7 +57,8 @@ document.querySelectorAll('[data-save-listing]').forEach((btn) => {
       icon.className = saved ? 'bi bi-bookmark-fill' : 'bi bi-bookmark';
     }
     showToast({
-      title: saved ? 'Listing saved' : 'Removed from saved',
+      title: saved ? 'Saved on this page' : 'Removed from this page',
+      description: 'Nothing was stored on a server.',
       variant: 'success',
     });
   });
@@ -91,7 +86,7 @@ document.querySelectorAll('[data-contact-seller]').forEach((btn) => {
 });
 document.getElementById('dcContactSend')?.addEventListener('click', () => {
   if (contactModal) contactModal.open = false;
-  showToast({ title: 'Message sent', description: 'The poster will reply by email.', variant: 'success' });
+  showToast({ title: 'Note kept on this page', description: 'Nothing was sent to the poster.', variant: 'success' });
 });
 document.getElementById('dcContactCancel')?.addEventListener('click', () => {
   if (contactModal) contactModal.open = false;
@@ -186,17 +181,17 @@ function wireForm(id, successTitle, successDesc) {
   });
 }
 
-wireForm('dcLoginForm', 'Signed in', 'Welcome back to DocBoard.');
-wireForm('dcRegisterForm', 'Account created', 'Verify your email to start posting.');
-wireForm('dcPostForm', 'Listing submitted', 'Your classified is pending review.');
-wireForm('dcContactForm', 'Message delivered', 'Our team will respond within one business day.');
+wireForm('dcLoginForm', 'Form reviewed', 'Nothing was signed in.');
+wireForm('dcRegisterForm', 'Form reviewed', 'No account was created.');
+wireForm('dcPostForm', 'Form reviewed', 'Nothing was published.');
+wireForm('dcContactForm', 'Note kept on this page', 'Nothing was sent.');
 
 /* Dashboard ad actions */
 document.querySelectorAll('[data-dash-action]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const action = btn.getAttribute('data-dash-action');
     showToast({
-      title: action === 'pause' ? 'Listing paused' : action === 'boost' ? 'Boost requested' : 'Listing removed',
+      title: action === 'pause' ? 'Pause noted on this page' : action === 'boost' ? 'Boost noted on this page' : 'Remove noted on this page',
       variant: action === 'delete' ? 'warning' : 'success',
     });
   });
