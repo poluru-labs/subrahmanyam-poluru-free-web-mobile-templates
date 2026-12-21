@@ -1,12 +1,26 @@
-# Workbay — Coworking space booking (Tailwind)
+# Workbay — Coworking space booking
 
-Single-page booking demo for fictional **Harbor Studios** locations.
+Fictional Harbor Studios layout with six sample spaces, three location cards, three plan cards, and a hold note kept in the browser. Brand color **#8D0B41**.
 
 ## Screenshot
 
 ![coworking-space-booking full page preview](assets/images/tailwind-coworking-space-booking-full-page.png)
 
-## Run locally
+## Fonts
+
+- **Roboto** — headings
+- **Lato** — interface
+- **Open Sans** — body
+
+## Features
+
+- Type filters and search across the six sample spaces
+- Bookmarks in `localStorage` when the browser allows it
+- Save hold note keeps a note on this page; no desk is reserved
+- Tour and contact forms stay in the browser; nothing is emailed
+- Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
+
+## Preview locally
 
 From the repository root:
 
@@ -14,16 +28,19 @@ From the repository root:
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080/web/tailwind/coworking-space-booking/`
+Open: `http://127.0.0.1:8080/web/tailwind/coworking-space-booking/`
 
-## Demo behavior
+## Files
 
-- Hero **Find a desk** scrolls to the space grid
-- Type filters, search, bookmarks (localStorage when available)
-- **Book** and tour/contact forms show toasts only
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample spaces |
+| `assets/css/style.css` | Layout, brand tokens, components |
+| `assets/js/script.js` | Filters, bookmarks, local hold notes |
+| `assets/favicon.svg` | Brand icon |
 
 ## Author
 
-**Subrahmanyam Poluru** — [polurus.com](https://polurus.com) · mail.polurus@gmail.com
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use.
+Free for personal and commercial use. The spaces, locations, and hold notes are fictional. Forms do not send email, charge a card, or reserve a desk.
