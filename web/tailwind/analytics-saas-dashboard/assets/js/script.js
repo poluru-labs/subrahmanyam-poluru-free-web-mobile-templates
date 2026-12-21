@@ -239,12 +239,12 @@
 
   document.querySelectorAll("[data-run-report]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showToast("Report queued", `${btn.getAttribute("data-run-report")} is running against harbor_prod (demo).`);
+      showToast("Note kept", `${btn.getAttribute("data-run-report")} stayed on this page. Nothing ran against a warehouse.`);
     });
   });
 
   document.getElementById("glNewReportBtn")?.addEventListener("click", () => {
-    showToast("New report", "Drafts stay in this browser. Nothing is saved to Snowflake.");
+    showToast("New report", "The draft stayed on this page. Nothing was saved to a warehouse.");
   });
 
   document.getElementById("glBellBtn")?.addEventListener("click", () => {
@@ -301,19 +301,33 @@
       const invoice = cells[6]?.textContent || "—";
       if (dialogTitle) dialogTitle.textContent = name;
       if (dialogBody) {
-        dialogBody.innerHTML = `
-          <p>${owner}</p>
-          <dl>
-            <dt>Plan</dt><dd>${plan}</dd>
-            <dt>Office</dt><dd>${office}</dd>
-            <dt>Seats</dt><dd>${seats}</dd>
-            <dt>MRR</dt><dd>${mrr}</dd>
-            <dt>Channel</dt><dd>${channel}</dd>
-            <dt>Last invoice</dt><dd>${invoice}</dd>
-          </dl>
-          <p>Seat adds this month: ${plan === "Starter" ? "0" : plan === "Pro" ? "3" : "7"}. No open invoices.</p>
-          <p class="gl-note">Drill-down is sample data in this browser. No warehouse query is sent.</p>
-        `;
+        dialogBody.replaceChildren();
+        const ownerLine = document.createElement("p");
+        ownerLine.textContent = owner;
+        const list = document.createElement("dl");
+        [
+          ["Plan", plan],
+          ["Office", office],
+          ["Seats", seats],
+          ["MRR", mrr],
+          ["Channel", channel],
+          ["Last invoice", invoice],
+        ].forEach(([label, value]) => {
+          const term = document.createElement("dt");
+          const detail = document.createElement("dd");
+          term.textContent = label;
+          detail.textContent = value || "—";
+          list.append(term, detail);
+        });
+        const seatsNote = document.createElement("p");
+        seatsNote.textContent =
+          "Seat adds this month: " +
+          (plan === "Starter" ? "0" : plan === "Pro" ? "3" : "7") +
+          ". Sample figures only.";
+        const note = document.createElement("p");
+        note.className = "gl-note";
+        note.textContent = "Drill-down is sample data in this browser. No warehouse query is sent.";
+        dialogBody.append(ownerLine, list, seatsNote, note);
       }
       dialog?.showModal();
     });
@@ -336,26 +350,30 @@
     a.download = "gridline-workspaces.csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("CSV downloaded", "Visible rows only. Nothing was sent to Harbor.");
+    showToast("CSV saved", "Visible rows only. The file stayed in this browser. Nothing was sent to Harbor.");
   }
 
   document.getElementById("glExploreExport")?.addEventListener("click", downloadCsv);
 
   document.getElementById("glQueueExport")?.addEventListener("click", () => {
-    showToast("Job queued", "CSV for the current explore filters. Demo only — file is not emailed.");
+    showToast("Job noted", "CSV for the current explore filters. Nothing was emailed.");
   });
 
   document.querySelectorAll("[data-retry]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-retry");
       const label = btn.textContent.trim();
-      showToast(label === "Retry" ? "Retrying" : "Download", `${name} ${label === "Retry" ? "queued against harbor_prod." : "saved in this browser."}`);
+      if (label === "Retry") {
+        showToast("Retry noted", name + " stayed on this page. Nothing ran against a warehouse.");
+      } else {
+        showToast("Download noted", name + " was not fetched. Nothing left this browser.");
+      }
     });
   });
 
   document.querySelectorAll("[data-refresh]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showToast("Sync", `${btn.getAttribute("data-refresh")} refresh requested. Demo only — lag numbers do not change.`);
+      showToast("Refresh noted", `${btn.getAttribute("data-refresh")} stayed on this page. Lag numbers are sample labels.`);
     });
   });
 
