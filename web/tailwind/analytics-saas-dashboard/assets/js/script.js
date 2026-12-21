@@ -363,8 +363,10 @@
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-retry");
       const label = btn.textContent.trim();
-      if (label === "Retry") {
+      if (label === "Note retry") {
         showToast("Retry noted", name + " stayed on this page. Nothing ran against a warehouse.");
+      } else if (label === "Note run") {
+        showToast("Note kept", name + " stayed on this page. Nothing ran against a warehouse.");
       } else {
         showToast("Download noted", name + " was not fetched. Nothing left this browser.");
       }
