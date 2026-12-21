@@ -1,41 +1,37 @@
 # Stride — Fitness Coach Dashboard
 
-A clean, responsive **trainer dashboard** for client workouts, nutrition plans, progress charts, and sessions. Built for coaching desks, studio floors, and private-practice demos.
+Coach desk for Subbu Poluru with three sample clients: Leela Poluru, Kavya Poluru, and Ishaan Poluru. Workout cards, plates, charts, and session notes stay on this page.
 
 ## Screenshot
 
 ![fitness-coach-dashboard full page preview](assets/images/tailwind-fitness-coach-dashboard-full-page.png)
 
-## Template Overview
+## Preview
 
-| Property | Value |
-|---|---|
-| Template Name | Fitness Coach Dashboard (Stride) |
-| Category | Health, Dashboard |
-| Framework | Tailwind CSS |
-| Interaction | Vanilla JavaScript |
-| License | Free to use and customize |
+From the repository root:
 
-## Features
+```bash
+python3 -m http.server 8080
+```
 
-- Sticky navy header with a Warm-up → Strength → Condition → Recover rail
-- Client switcher (Leela, Kavya, Ishaan) and adherence / session meter
-- Coach desk: clients, adherence, next session, calorie target
-- Workout cards with sets and demo logging
-- Nutrition plates plus protein / carb / fat bars
-- Progress: weekly volume, weight sparkline, adherence ring
-- Session book with check-in and move (demo)
-- Hash routing, top search, reduced-motion handling
+Open `http://127.0.0.1:8080/web/tailwind/fitness-coach-dashboard/`
 
 ## Views
 
-1. **Overview** — today’s floor and desk notes
-2. **Workouts** — squat wave, tempo run, press day
-3. **Nutrition** — plates and macros
-4. **Progress** — volume, weight, adherence
+1. **Overview** — today’s floor and desk notes for the three sample clients
+2. **Workouts** — squat wave, tempo run, and press day
+3. **Nutrition** — sample plates and macro grams
+4. **Progress** — weekly volume bars, sample weight lines, and session counts
 5. **Sessions** — today and the rest of the week
 
-## File Structure
+## What stays on the page
+
+- Client switcher for Leela, Kavya, and Ishaan
+- Session counts such as 4 of 5 for the active client
+- Log, check-in, meal, and slot notes. Nothing is booked, and no coaching app is connected.
+- Hash routing, top search, and reduced-motion handling
+
+## Files
 
 ```text
 fitness-coach-dashboard/
@@ -48,33 +44,9 @@ fitness-coach-dashboard/
         └── script.js
 ```
 
-## Getting Started
+Brand color: `#05339C`.
 
-```bash
-cd web/tailwind/fitness-coach-dashboard
-python3 -m http.server 8013
-```
-
-Open [http://localhost:8013](http://localhost:8013) in your browser.
-
-## Customization
-
-1. Replace the coach name, clients, and session times.
-2. Update lifts, plates, and chart values.
-3. Connect log / check-in / book actions to your coaching app.
-4. Adjust colors in `assets/css/style.css` and the Tailwind `@theme` block (`--st-primary` / `--color-brand` is `#05339C`).
-
-## Brand
-
-| Token | Value | Use |
-|---|---|---|
-| Primary | `#05339C` | Header, buttons, rail |
-| Dark | `#03256F` | Button hover |
-| Deep | `#021A4F` | Sidebar, meter |
-| Soft | `#E6EEF8` | Chips, progress track |
-| Canvas | `#F3F6FB` | Page background |
-
-Demo people include **Subbu Poluru** (coach), Leela Poluru, Kavya Poluru, Ishaan Poluru, Maya Poluru, Priya Poluru, Rohan Poluru, Asha Poluru, Tara Poluru, Nila Poluru, Anika Poluru, Dev Poluru, and Kiran Poluru.
+Sample people on this desk: Subbu Poluru (coach), Leela Poluru, Kavya Poluru, Ishaan Poluru, Maya Poluru, Priya Poluru, Rohan Poluru, Asha Poluru, Tara Poluru, Nila Poluru, Anika Poluru, Dev Poluru, and Kiran Poluru.
 
 ## Author
 
