@@ -20,6 +20,7 @@ Fictional Harbor North desk for Meera Poluru. Eight sample reports, ten sample w
 - Row drill-down built as page nodes
 - CSV of visible rows saved in the browser
 - Note run, note download, and note refresh actions; nothing talks to a warehouse
+- Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
 
 ## Preview locally
 
