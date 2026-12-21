@@ -19,11 +19,11 @@
       name: "Leela Poluru",
       short: "Leela",
       block: "strength",
-      adhere: "82%",
+      adhere: "4 of 5",
       next: "6:30",
       nextMeta: "Strength · floor 2",
-      cal: "1,840",
-      complete: "4 / 5",
+      cal: "3",
+      complete: "4 of 5",
       protein: "138 g",
       proteinPct: 74,
       carbs: "180 g",
@@ -35,11 +35,11 @@
       name: "Kavya Poluru",
       short: "Kavya",
       block: "condition",
-      adhere: "74%",
+      adhere: "3 of 4",
       next: "7:15",
       nextMeta: "Condition · track",
-      cal: "1,960",
-      complete: "3 / 4",
+      cal: "3",
+      complete: "3 of 4",
       protein: "112 g",
       proteinPct: 61,
       carbs: "210 g",
@@ -51,11 +51,11 @@
       name: "Ishaan Poluru",
       short: "Ishaan",
       block: "warmup",
-      adhere: "91%",
+      adhere: "5 of 5",
       next: "8:00",
       nextMeta: "Push · floor 1",
-      cal: "2,420",
-      complete: "5 / 5",
+      cal: "3",
+      complete: "5 of 5",
       protein: "176 g",
       proteinPct: 88,
       carbs: "260 g",
@@ -190,7 +190,7 @@
     });
 
     const meter = document.getElementById("stMeter");
-    if (meter) meter.textContent = `${client.short} · ${client.complete} · ${client.adhere}`;
+    if (meter) meter.textContent = `${client.short} · ${client.complete} sessions`;
 
     const label = document.getElementById("stClientLabel");
     if (label) label.textContent = client.name;
@@ -210,7 +210,7 @@
     const ring = document.getElementById("stMacroRing");
     if (ring) ring.style.setProperty("--st-ring", String(client.proteinPct));
     const pct = document.getElementById("stMacroPct");
-    if (pct) pct.textContent = `${client.proteinPct}%`;
+    if (pct) pct.textContent = client.protein;
 
     const pro = document.getElementById("stProVal");
     const proBar = document.getElementById("stProBar");
@@ -237,7 +237,7 @@
   document.querySelectorAll("[data-log]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const name = btn.getAttribute("data-log");
-      showToast("Lift logged", `${name} is on Subbu Poluru’s desk (demo).`);
+      showToast("Lift noted", `${name} is noted on this desk.`);
     });
   });
 
@@ -250,13 +250,13 @@
         status.className = "st-status is-live";
         status.textContent = "On floor";
       }
-      showToast("Checked in", `${name} is on the floor.`);
+      showToast("Check-in noted", `${name} is marked on this desk.`);
     });
   });
 
   document.querySelectorAll("[data-move]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      showToast("Slot moved", `${btn.getAttribute("data-move")} was shifted (demo).`);
+      showToast("Slot note", `${btn.getAttribute("data-move")} has a slot note on this desk.`);
     });
   });
 
@@ -267,15 +267,15 @@
   });
 
   document.getElementById("stConfirmMeal")?.addEventListener("click", () => {
-    showToast("Meal in", `${clients[currentClient].name}’s lunch is confirmed.`);
+    showToast("Meal noted", `${clients[currentClient].name}’s lunch is noted on this desk.`);
   });
 
   document.getElementById("stAdjustBtn")?.addEventListener("click", () => {
-    showToast("Macros", `Asha Poluru will retune ${clients[currentClient].short}’s plate.`);
+    showToast("Macros", `Sample macro note for ${clients[currentClient].short} stays on this desk.`);
   });
 
   document.getElementById("stBookBtn")?.addEventListener("click", () => {
-    showToast("Booked", `Anika Poluru held a late slot for ${clients[currentClient].name}.`);
+    showToast("Slot note", `A late-slot note for ${clients[currentClient].name} stays on this desk. Nothing was booked.`);
   });
 
   document.getElementById("stTopSearchForm")?.addEventListener("submit", (event) => {
