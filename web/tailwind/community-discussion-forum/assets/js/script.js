@@ -1,5 +1,6 @@
 /**
  * Commonroom — Community discussion forum
+ * Filters, local bookmarks, local drafts, contact note
  */
 (function () {
   "use strict";
@@ -47,10 +48,10 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function setBookmarkIcon(btn, filled) {
+    var icon = document.createElement("i");
+    icon.className = filled ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+    btn.replaceChildren(icon);
   }
 
   var navToggle = document.getElementById("crNavToggle");
@@ -143,19 +144,19 @@
     savedToggle.classList.toggle("bg-brand-soft", savedOnly);
     savedToggle.classList.toggle("border-brand-ink", savedOnly);
     applyFilter();
-    showToast(savedOnly ? "Saved only" : "All threads", savedOnly ? "Showing bookmarked discussions." : "Full board is visible.");
+    showToast(savedOnly ? "Saved only" : "All threads", savedOnly ? "Showing bookmarks from this browser." : "The eight sample threads are visible.");
   });
 
   document.querySelectorAll("[data-cr-save]").forEach(function (btn) {
     var id = btn.getAttribute("data-cr-save") || "";
     if (saved.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+      setBookmarkIcon(btn, active);
       if (active && saved.indexOf(id) < 0) saved.push(id);
       if (!active) {
         saved = saved.filter(function (x) {
@@ -175,7 +176,7 @@
       var select = document.getElementById("crPostThread");
       if (select) select.value = id;
       document.getElementById("compose")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Thread selected", "Draft your reply in the compose form.");
+      showToast("Thread selected", "The draft stays on this page. Nothing is posted.");
     });
   });
 
@@ -183,36 +184,45 @@
     var list = document.getElementById("crPostList");
     var empty = document.getElementById("crPostEmpty");
     if (!list) return;
+    list.replaceChildren();
     if (!posts.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = posts
+    posts
       .slice()
       .reverse()
-      .map(function (item) {
-        return (
-          '<li class="rounded-xl border border-line bg-white p-4">' +
-          '<div class="flex flex-wrap items-start justify-between gap-2">' +
-          '<strong class="font-display">' +
-          esc(item.title) +
-          "</strong>" +
-          '<button class="font-ui text-sm font-bold text-brand-ink hover:text-ink" type="button" data-cr-remove="' +
-          esc(item.id) +
-          '">Remove</button></div>' +
-          '<p class="mt-2 text-sm text-muted">' +
-          esc(item.category) +
-          " · " +
-          esc(item.author) +
-          "</p>" +
-          '<p class="mt-2 text-sm text-ink">' +
-          esc(item.body) +
-          "</p></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item) {
+        var li = document.createElement("li");
+        li.className = "rounded-xl border border-line bg-white p-4";
+
+        var head = document.createElement("div");
+        head.className = "flex flex-wrap items-start justify-between gap-2";
+
+        var title = document.createElement("strong");
+        title.className = "font-display";
+        title.textContent = item.title;
+
+        var remove = document.createElement("button");
+        remove.className = "font-ui text-sm font-bold text-brand-ink hover:text-ink";
+        remove.type = "button";
+        remove.setAttribute("data-cr-remove", item.id);
+        remove.textContent = "Remove";
+
+        head.append(title, remove);
+
+        var meta = document.createElement("p");
+        meta.className = "mt-2 text-sm text-muted";
+        meta.textContent = item.category + " · " + item.author;
+
+        var body = document.createElement("p");
+        body.className = "mt-2 text-sm text-ink";
+        body.textContent = item.body;
+
+        li.append(head, meta, body);
+        list.appendChild(li);
+      });
   }
 
   document.getElementById("crPostList")?.addEventListener("click", function (event) {
@@ -230,6 +240,11 @@
   document.getElementById("crPostForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      showToast("Add details", "Title, name, and message are required. Nothing is posted.");
+      return;
+    }
     var data = new FormData(form);
     var threadSelect = document.getElementById("crPostThread");
     var threadId = String(data.get("thread") || "");
@@ -242,24 +257,30 @@
       category: threadOption ? threadOption.textContent.split(" · ")[0] : "New topic",
       threadId: threadId
     };
-    if (!record.title || !record.body) {
-      showToast("Add details", "Title and message are required.");
-      return;
-    }
     posts.push(record);
     if (!writeList(postKey, posts)) {
-      showToast("Not stored", "Browser storage is unavailable.");
+      showToast("Not stored", "Browser storage is unavailable. Nothing was posted.");
       return;
     }
     form.reset();
+    form.classList.remove("was-validated");
     renderPosts();
-    showToast("Draft saved", "Demo only. Nothing was posted to a live forum.");
+    showToast("Draft saved", "The draft stayed on this page. Nothing was posted to a live forum.");
   });
 
   document.getElementById("crContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed.");
+    var form = event.target;
+    var note = document.getElementById("crContactNote");
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      if (note) note.textContent = "Fill the contact fields to review the note. Nothing is emailed.";
+      return;
+    }
+    if (note) note.textContent = "Note kept on this page. Nothing was emailed.";
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Note kept", "Nothing was emailed.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
