@@ -42,4 +42,4 @@ Open: `http://127.0.0.1:8080/web/tailwind/budget-planner-dashboard/`
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use. The balances, merchants, and transactions are fictional. Export does not send a report or move money.
+Free for personal and commercial use. The balances, merchants, and transactions are fictional. Save CSV does not send a report or move money.
