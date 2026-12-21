@@ -249,7 +249,7 @@
 
   document.getElementById("glBellBtn")?.addEventListener("click", () => {
     showView("overview");
-    showToast("Flags", "Pro annual checkout is 33%. HubSpot lag is 41 minutes.");
+    showToast("Sample flags", "Two sample flags are listed on Overview. Nothing is pulled from a live source.");
   });
 
   function applyExploreFilter() {
