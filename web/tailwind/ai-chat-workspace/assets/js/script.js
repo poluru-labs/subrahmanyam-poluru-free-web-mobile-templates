@@ -54,21 +54,22 @@
   }
 
   var form = document.querySelector(".acw-form");
+  var formNote = document.getElementById("acw-form-note");
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var btn = form.querySelector('[type="submit"]');
-      if (!btn) {
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        if (formNote) {
+          formNote.textContent = "Enter a work email to review the note. Nothing is emailed.";
+        }
         return;
       }
-      var original = btn.textContent;
-      btn.textContent = "Request saved (demo)";
-      btn.disabled = true;
-      setTimeout(function () {
-        btn.textContent = original;
-        btn.disabled = false;
-        form.reset();
-      }, 2800);
+      if (formNote) {
+        formNote.textContent = "Note kept on this page. Nothing was emailed, and no trial was opened.";
+      }
+      form.reset();
+      form.classList.remove("was-validated");
     });
   }
 
