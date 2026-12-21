@@ -1,5 +1,6 @@
 /**
  * Workbay — Coworking space booking
+ * Filters, local bookmarks, hold notes, tour and contact notes
  */
 (function () {
   "use strict";
@@ -22,6 +23,30 @@
     toastTimer = window.setTimeout(function () {
       toastEl?.classList.remove("is-visible");
     }, 3200);
+  }
+
+  function setBookmarkIcon(btn, filled) {
+    var icon = document.createElement("i");
+    icon.className = filled ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+    icon.setAttribute("aria-hidden", "true");
+    btn.replaceChildren(icon);
+  }
+
+  function bindLocalForm(formId, noteId, emptyMessage, keptMessage) {
+    var form = document.getElementById(formId);
+    var note = document.getElementById(noteId);
+    form?.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        if (note) note.textContent = emptyMessage;
+        return;
+      }
+      if (note) note.textContent = keptMessage;
+      form.reset();
+      form.classList.remove("was-validated");
+      showToast("Note kept", keptMessage);
+    });
   }
 
   var navToggle = document.getElementById("cwNavToggle");
@@ -110,48 +135,50 @@
     var id = btn.getAttribute("data-cw-save");
     if (saved.includes(id)) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill" aria-hidden="true"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var pressed = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", pressed ? "true" : "false");
-      btn.innerHTML = pressed
-        ? '<i class="bi bi-bookmark-fill" aria-hidden="true"></i>'
-        : '<i class="bi bi-bookmark" aria-hidden="true"></i>';
+      setBookmarkIcon(btn, pressed);
       if (pressed && !saved.includes(id)) saved.push(id);
-      if (!pressed) saved = saved.filter(function (x) {
-        return x !== id;
-      });
+      if (!pressed) {
+        saved = saved.filter(function (x) {
+          return x !== id;
+        });
+      }
       writeSaved(saved);
-      showToast(pressed ? "Saved" : "Removed", id);
+      showToast(pressed ? "Saved" : "Removed", pressed ? "Bookmark stayed in this browser." : "Bookmark removed.");
     });
   });
 
   document.querySelectorAll("[data-cw-book]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-cw-book") || "Space";
-      showToast("Hold placed (demo)", name + " — no payment or calendar sync.");
+      showToast("Hold note kept", name + " stayed on this page. No desk was reserved.");
     });
   });
 
   document.getElementById("cwBookForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    var loc = document.getElementById("cwLocation")?.value || "Austin";
-    showToast("Search ready", "Showing spaces in " + loc + ".");
+    var loc = document.getElementById("cwLocation")?.value || "Austin Downtown";
+    showToast("Spaces shown", "The sample board lists spaces for " + loc + ". No desk was reserved.");
     document.getElementById("spaces")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  document.getElementById("cwContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Community team was not emailed.");
-  });
+  bindLocalForm(
+    "cwContactForm",
+    "cwContactNote",
+    "Enter an email and message to review the note. Nothing is emailed.",
+    "Note kept on this page. Nothing was emailed."
+  );
 
-  document.getElementById("cwTourForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Tour requested (demo)", "Nothing was sent to the front desk.");
-  });
+  bindLocalForm(
+    "cwTourForm",
+    "cwTourNote",
+    "Enter an email to review the tour note. Nothing is emailed.",
+    "Tour note kept on this page. Nothing was sent to a front desk."
+  );
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
