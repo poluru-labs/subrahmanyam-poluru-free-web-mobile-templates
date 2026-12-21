@@ -1,87 +1,46 @@
-# Gridline — Analytics / BI Dashboard
+# Gridline — Analytics SaaS dashboard
 
-A responsive **analytics desk** for reports, saved filters, workspace drill-downs, and CSV exports. Built for SaaS finance reviews, board packs, and warehouse demos.
+Fictional Harbor North desk for Meera Poluru. Eight sample reports, ten sample workspaces, five export jobs, and four source cards. Brand color **#C45C26**.
 
 ## Screenshot
 
 ![analytics-saas-dashboard full page preview](assets/images/tailwind-analytics-saas-dashboard-full-page.png)
 
-## Template Overview
+## Fonts
 
-| Property | Value |
-|---|---|
-| Template Name | Analytics SaaS Dashboard (Gridline) |
-| Category | Analytics, BI, Dashboard |
-| Framework | Tailwind CSS |
-| Interaction | Vanilla JavaScript |
-| License | Free to use and customize |
+- **Roboto** — headings
+- **Open Sans** — body and interface
 
 ## Features
 
-- Sticky sidebar with mobile drawer and skip link
-- Date-range chips (7d, 30d, Q3, FY26) that rewrite KPIs and the bar chart
-- Overview: revenue, paying workspaces, net new MRR, logo churn, office mix, funnel, flags, seat heatmap
-- Report library with Board / Growth / Finance / Product filters and search
-- Explore fact table with office, plan, channel, and text filters
-- Row drill-down dialog (plan, seats, MRR, last invoice)
-- Export jobs list with retry / download toasts
-- Warehouse sources with freshness notes
-- Hash routing, CSV download of visible rows, reduced-motion handling
+- Sidebar with five views: Overview, Reports, Explore, Exports, Sources
+- Date-range chips that rewrite the sample KPIs and bar chart
+- Report filters and search across eight sample packs
+- Explore table with office, plan, channel, and text filters
+- Row drill-down built as page nodes
+- CSV of visible rows saved in the browser
+- Note run, note download, and note refresh actions; nothing talks to a warehouse
 
-## Views
+## Preview locally
 
-1. **Overview** — Harbor North close, KPIs, revenue bars, office mix, trial funnel
-2. **Reports** — eight saved packs (board pack, funnel, seat mix, cohorts, NPS, expansion, churn, feature usage)
-3. **Explore** — paying workspaces; click a row to drill down
-4. **Exports** — scheduled PDF/CSV/XLSX jobs
-5. **Sources** — Snowflake, Segment, Stripe, HubSpot
-
-## File Structure
-
-```text
-analytics-saas-dashboard/
-├── index.html
-├── README.md
-└── assets/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── script.js
-```
-
-## Getting Started
+From the repository root:
 
 ```bash
-cd web/tailwind/analytics-saas-dashboard
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in the browser.
+Open: `http://127.0.0.1:8080/web/tailwind/analytics-saas-dashboard/`
 
-## Customization
+## Files
 
-1. Replace Harbor North, office names, and the analyst line.
-2. Swap workspace rows, MRR, and report owners.
-3. Point Run / Export / Refresh actions at your warehouse.
-4. Adjust colors in `assets/css/style.css` and the Tailwind `@theme` block (`--gl-primary` / `--color-brand` is `#C45C26`).
-
-## Brand
-
-| Token | Value | Use |
-|---|---|---|
-| Primary | `#C45C26` | Buttons, peak bars, badges |
-| Deep | `#6B2E10` | Heatmap peak |
-| Soft | `#F4E0D2` | Tracks, chips |
-| Night | `#1C1914` | Sidebar, focus KPI |
-| Canvas | `#F4EFE8` | Page background |
-
-Demo people include **Meera Poluru** (analyst), Kavya Poluru, Kiran Poluru, Leela Poluru, Ravi Poluru, Nila Poluru, Ishaan Poluru, Tara Poluru, Priya Poluru, and Subbu Poluru.
-
-Sample workspaces: Ridge Medical, Cedar Payroll, Northline Freight, Stride Athletics, Ashbury Academy, Alder Hall, Mira Clinics, Quill Press, Kavya Studio, Oak & Thread.
+| File | Purpose |
+|------|---------|
+| `index.html` | Desk layout and sample figures |
+| `assets/css/style.css` | Layout, brand tokens, components |
+| `assets/js/script.js` | Views, filters, drill-down, local CSV |
 
 ## Author
 
-**Subrahmanyam Poluru**
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Website: https://polurus.com  
-Email: mail.polurus@gmail.com
+Free for personal and commercial use. Harbor North, the workspaces, and the report owners are fictional. Run, export, and refresh actions do not query a warehouse or send a file.
