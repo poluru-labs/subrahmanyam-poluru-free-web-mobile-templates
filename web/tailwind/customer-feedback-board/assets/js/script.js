@@ -1,5 +1,6 @@
 /**
  * Signaldesk — Customer feedback board
+ * Filters, local bookmarks, sample tallies, local submissions, contact note
  */
 (function () {
   "use strict";
@@ -51,10 +52,11 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function setBookmarkIcon(btn, filled) {
+    var icon = document.createElement("i");
+    icon.className = filled ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+    icon.setAttribute("aria-hidden", "true");
+    btn.replaceChildren(icon);
   }
 
   var navToggle = document.getElementById("fbNavToggle");
@@ -169,19 +171,19 @@
     savedToggle.classList.toggle("bg-brand-soft", savedOnly);
     savedToggle.classList.toggle("border-brand-ink", savedOnly);
     applyFilter();
-    showToast(savedOnly ? "Saved only" : "All ideas", savedOnly ? "Showing bookmarked feedback." : "Full board is visible.");
+    showToast(savedOnly ? "Saved only" : "All ideas", savedOnly ? "Showing bookmarks from this browser." : "The eight sample ideas are visible.");
   });
 
   document.querySelectorAll("[data-fb-save]").forEach(function (btn) {
     var id = btn.getAttribute("data-fb-save") || "";
     if (saved.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+      setBookmarkIcon(btn, active);
       if (active && saved.indexOf(id) < 0) saved.push(id);
       if (!active) {
         saved = saved.filter(function (x) {
@@ -200,7 +202,7 @@
       var id = btn.getAttribute("data-fb-vote") || "";
       if (!id) return;
       if (btn.getAttribute("aria-pressed") === "true") {
-        showToast("Already counted", "Your vote for this idea is already saved here.");
+        showToast("Already counted", "This local tally is already saved in this browser.");
         return;
       }
       votes[id] = (votes[id] || 0) + 1;
@@ -212,7 +214,7 @@
         var label = card.querySelector("[data-fb-vote-count]");
         if (label) label.textContent = String(voteTotal(card));
       }
-      showToast("Vote added", "Demo tally updated in this browser.");
+      showToast("Tally added", "The extra count stayed in this browser. Nothing was sent.");
     });
   });
 
@@ -222,7 +224,7 @@
       var select = document.getElementById("fbSubmitRelated");
       if (select) select.value = id;
       document.getElementById("submit")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Related idea", "Form prefilled — add your own details before saving.");
+      showToast("Related idea", "The form is prefilled. The submission stays on this page.");
     });
   });
 
@@ -230,36 +232,45 @@
     var list = document.getElementById("fbSubmitList");
     var empty = document.getElementById("fbSubmitEmpty");
     if (!list) return;
+    list.replaceChildren();
     if (!submissions.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = submissions
+    submissions
       .slice()
       .reverse()
-      .map(function (item) {
-        return (
-          '<li class="rounded-xl border border-line bg-white p-4">' +
-          '<div class="flex flex-wrap items-start justify-between gap-2">' +
-          '<strong class="font-display">' +
-          esc(item.title) +
-          "</strong>" +
-          '<button class="font-ui text-sm font-bold text-brand-ink hover:text-ink" type="button" data-fb-remove="' +
-          esc(item.id) +
-          '">Remove</button></div>' +
-          '<p class="mt-2 text-sm text-muted">' +
-          esc(item.type) +
-          " · " +
-          esc(item.name) +
-          "</p>" +
-          '<p class="mt-2 text-sm text-ink">' +
-          esc(item.detail) +
-          "</p></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item) {
+        var li = document.createElement("li");
+        li.className = "rounded-xl border border-line bg-white p-4";
+
+        var head = document.createElement("div");
+        head.className = "flex flex-wrap items-start justify-between gap-2";
+
+        var title = document.createElement("strong");
+        title.className = "font-display";
+        title.textContent = item.title;
+
+        var remove = document.createElement("button");
+        remove.className = "font-ui text-sm font-bold text-brand-ink hover:text-ink";
+        remove.type = "button";
+        remove.setAttribute("data-fb-remove", item.id);
+        remove.textContent = "Remove";
+
+        head.append(title, remove);
+
+        var meta = document.createElement("p");
+        meta.className = "mt-2 text-sm text-muted";
+        meta.textContent = item.type + " · " + item.name;
+
+        var detail = document.createElement("p");
+        detail.className = "mt-2 text-sm text-ink";
+        detail.textContent = item.detail;
+
+        li.append(head, meta, detail);
+        list.appendChild(li);
+      });
   }
 
   document.getElementById("fbSubmitList")?.addEventListener("click", function (event) {
@@ -277,6 +288,11 @@
   document.getElementById("fbSubmitForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      showToast("Add details", "Title, name, and details are required. Nothing is sent.");
+      return;
+    }
     var data = new FormData(form);
     var record = {
       id: String(Date.now()),
@@ -286,24 +302,30 @@
       type: String(data.get("type") || "Feature"),
       related: String(data.get("related") || "")
     };
-    if (!record.title || !record.detail) {
-      showToast("Add details", "Title and description are required.");
-      return;
-    }
     submissions.push(record);
     if (!writeJson(submitKey, submissions)) {
-      showToast("Not stored", "Browser storage is unavailable.");
+      showToast("Not stored", "Browser storage is unavailable. Nothing was sent.");
       return;
     }
     form.reset();
+    form.classList.remove("was-validated");
     renderSubmissions();
-    showToast("Feedback saved", "Demo only. Nothing was sent to a product team.");
+    showToast("Submission kept", "The note stayed on this page. Nothing was sent to a product team.");
   });
 
   document.getElementById("fbContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed.");
+    var form = event.target;
+    var note = document.getElementById("fbContactNote");
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      if (note) note.textContent = "Fill the contact fields to review the note. Nothing is emailed.";
+      return;
+    }
+    if (note) note.textContent = "Note kept on this page. Nothing was emailed.";
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Note kept", "Nothing was emailed.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
