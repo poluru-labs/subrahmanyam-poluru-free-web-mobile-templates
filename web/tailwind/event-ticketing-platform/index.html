@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Tickets — Event ticketing platform</title>
-  <meta name="description" content="Discover live events, pick seats, and get mobile tickets in seconds.">
+  <title>Poluru Tickets — Six sample events and a local cart</title>
+  <meta name="description" content="Fictional ticketing layout with six sample events, three venue cards, and a cart kept in the browser.">
   <meta name="theme-color" content="#BD114A">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
         <a href="#how-it-works">How it works</a>
       </nav>
       <div class="ticket-header-actions">
-        <button class="secondary" type="button" data-action="modal" data-title="Your tickets" data-kind="View tickets">My tickets</button>
-        <button class="primary" type="button" data-action="modal" data-title="Your cart" data-kind="View cart">Cart · 0</button>
+        <button class="secondary" type="button" data-action="modal" data-title="Sample tickets on this page" data-kind="View tickets">Sample tickets</button>
+        <button class="primary" type="button" data-action="modal" data-title="Sample cart" data-kind="View cart">Cart · 0</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -42,7 +42,7 @@
       <a href="#categories">Categories</a>
       <a href="#venues">Venues</a>
       <a href="#how-it-works">How it works</a>
-      <button class="primary" type="button" data-action="modal" data-title="Your cart" data-kind="View cart">Cart · 0</button>
+      <button class="primary" type="button" data-action="modal" data-title="Sample cart" data-kind="View cart">Cart · 0</button>
     </div>
   </header>
 
@@ -51,17 +51,18 @@
       <div class="container ticket-hero-grid">
         <div class="ticket-hero-copy">
           <p class="eyebrow">EVENT TICKETING PLATFORM</p>
-          <h1>Live moments.<br>One simple checkout.</h1>
-          <p>Browse concerts, sports, comedy, and festivals near you—transparent fees, instant mobile tickets, and easy transfers.</p>
+          <h1>Six sample events<br>on this page</h1>
+          <p>Poluru Tickets is a fictional catalog. Filter the six sample events, save a favorite, and keep a cart in this browser. The cart stays on this page.</p>
           <form class="ticket-search" role="search" aria-label="Search events">
             <label class="sr-only" for="event-search">Search events</label>
             <input class="search ticket-search-input" id="event-search" type="search" placeholder="Artist, team, city, or venue…" autocomplete="off">
-            <button class="primary" type="submit">Find events</button>
+            <button class="primary" type="submit">Filter events</button>
           </form>
           <ul class="ticket-chips">
-            <li>This weekend</li>
-            <li>Under $50</li>
-            <li>Family friendly</li>
+            <li>Music</li>
+            <li>Sports</li>
+            <li>Comedy</li>
+            <li>Arts</li>
           </ul>
         </div>
         <aside class="ticket-hero-featured">
@@ -69,7 +70,7 @@
           <div>
             <span class="event-date">NOV 8 · AUSTIN, TX</span>
             <strong>Poluru Live Sessions</strong>
-            <p class="small" style="margin:0">Featured headliner · From $45 · Mobile entry</p>
+            <p class="small" style="margin:0">Sample listing · From $45</p>
           </div>
         </aside>
       </div>
@@ -78,28 +79,28 @@
     <section id="about" class="feature-grid ticket-features">
       <div>
         <b>01 /</b>
-        <h3>Honest pricing</h3>
-        <p>See the full total upfront—no surprise fees at checkout.</p>
+        <h3>Sample prices</h3>
+        <p>Each card shows a sample starting price for this layout.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Mobile-first tickets</h3>
-        <p>QR codes in your wallet, plus easy transfer to friends.</p>
+        <h3>Local cart</h3>
+        <p>Adding an event updates the cart count in this browser.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Trusted venues</h3>
-        <p>Partner venues and organizers verified by Poluru Tickets.</p>
+        <h3>Venue cards</h3>
+        <p>Three sample venues. Opening a card shows a local preview.</p>
       </div>
     </section>
 
     <section id="events" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">UPCOMING</p>
-          <h2 id="categories">Events near you.</h2>
+          <p class="eyebrow">CATALOG</p>
+          <h2 id="categories">Six sample events</h2>
         </div>
-        <p>Filter by category or search the catalog. Save favorites for later.</p>
+        <p>Filter by category or search the titles. Favorites stay in this browser when storage allows it.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -122,7 +123,7 @@
             <h3>Poluru Live Sessions</h3>
             <div class="card-bottom">
               <strong>From $45</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="Poluru Live Sessions" data-kind="View event" data-price="45">Get tickets</button>
+              <button class="text-button" type="button" data-action="modal" data-title="Poluru Live Sessions" data-kind="View event" data-price="45">Open listing</button>
             </div>
           </div>
         </article>
@@ -138,7 +139,7 @@
             <h3>Subra FC Home Match</h3>
             <div class="card-bottom">
               <strong>From $32</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="Subra FC Home Match" data-kind="View event" data-price="32">Get tickets</button>
+              <button class="text-button" type="button" data-action="modal" data-title="Subra FC Home Match" data-kind="View event" data-price="32">Open listing</button>
             </div>
           </div>
         </article>
@@ -154,7 +155,7 @@
             <h3>Subbu Stand-Up Night</h3>
             <div class="card-bottom">
               <strong>From $28</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="Subbu Stand-Up Night" data-kind="View event" data-price="28">Get tickets</button>
+              <button class="text-button" type="button" data-action="modal" data-title="Subbu Stand-Up Night" data-kind="View event" data-price="28">Open listing</button>
             </div>
           </div>
         </article>
@@ -169,8 +170,8 @@
             <p class="small">Poluru Gallery · Houston, TX</p>
             <h3>Modern Gallery Opening</h3>
             <div class="card-bottom">
-              <strong>Free · RSVP</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="Modern Gallery Opening" data-kind="View event" data-price="0">Reserve spot</button>
+              <strong>Sample RSVP</strong>
+              <button class="text-button" type="button" data-action="modal" data-title="Modern Gallery Opening" data-kind="View event" data-price="0">Open listing</button>
             </div>
           </div>
         </article>
@@ -186,7 +187,7 @@
             <h3>Indie Night Vol. 3</h3>
             <div class="card-bottom">
               <strong>From $22</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="Indie Night Vol. 3" data-kind="View event" data-price="22">Get tickets</button>
+              <button class="text-button" type="button" data-action="modal" data-title="Indie Night Vol. 3" data-kind="View event" data-price="22">Open listing</button>
             </div>
           </div>
         </article>
@@ -202,7 +203,7 @@
             <h3>College Hoops Showcase</h3>
             <div class="card-bottom">
               <strong>From $18</strong>
-              <button class="text-button" type="button" data-action="modal" data-title="College Hoops Showcase" data-kind="View event" data-price="18">Get tickets</button>
+              <button class="text-button" type="button" data-action="modal" data-title="College Hoops Showcase" data-kind="View event" data-price="18">Open listing</button>
             </div>
           </div>
         </article>
@@ -214,28 +215,28 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">VENUES</p>
-          <h2>Popular places.</h2>
+          <h2>Three sample venues</h2>
         </div>
-        <p>Partner venues with reserved seating maps and accessible entry.</p>
+        <p>Sample venue cards for this layout. Opening a card shows a local preview.</p>
       </div>
       <div class="venue-grid">
         <article class="venue-card">
           <h3>Moody Theater</h3>
-          <p class="small">Austin, TX · 2,750 capacity</p>
-          <p class="small">Concerts, awards shows, and touring acts downtown.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Moody Theater" data-kind="View venue">View events</button>
+          <p class="small">Austin, TX · sample concert venue</p>
+          <p class="small">Sample card for concerts and touring acts downtown.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Moody Theater" data-kind="View venue">Open venue</button>
         </article>
         <article class="venue-card">
           <h3>Poluru Stadium</h3>
-          <p class="small">Dallas, TX · 18,000 capacity</p>
-          <p class="small">Soccer, festivals, and large-scale sporting events.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Poluru Stadium" data-kind="View venue">View events</button>
+          <p class="small">Dallas, TX · sample stadium</p>
+          <p class="small">Sample card for soccer and large sporting events.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Poluru Stadium" data-kind="View venue">Open venue</button>
         </article>
         <article class="venue-card">
           <h3>Cap City Comedy</h3>
-          <p class="small">Austin, TX · 300 capacity</p>
-          <p class="small">Intimate stand-up rooms with table service.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Cap City Comedy" data-kind="View venue">View events</button>
+          <p class="small">Austin, TX · sample comedy room</p>
+          <p class="small">Sample card for stand-up nights with table seating.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Cap City Comedy" data-kind="View venue">Open venue</button>
         </article>
       </div>
     </section>
@@ -244,35 +245,35 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">HOW IT WORKS</p>
-          <h2>Three steps to your seat.</h2>
+          <h2>Three sample steps</h2>
         </div>
-        <p>A calm checkout flow designed for mobile and desktop.</p>
+        <p>The catalog, cart, and ticket list stay in this browser.</p>
       </div>
       <div class="steps-row">
         <article class="step-card">
           <div class="step-num">1</div>
-          <h3>Pick your event</h3>
-          <p class="small">Search, filter, and compare sections with clear seat maps.</p>
+          <h3>Open a listing</h3>
+          <p class="small">Search or filter the six sample events, then open a card.</p>
         </article>
         <article class="step-card">
           <div class="step-num">2</div>
-          <h3>Checkout securely</h3>
-          <p class="small">Review fees upfront and pay with card or wallet—demo only here.</p>
+          <h3>Add to the cart</h3>
+          <p class="small">The cart count updates in this browser. Payment is not connected.</p>
         </article>
         <article class="step-card">
           <div class="step-num">3</div>
-          <h3>Show your pass</h3>
-          <p class="small">Mobile QR entry, transfers, and order history in one place.</p>
+          <h3>Review sample tickets</h3>
+          <p class="small">The ticket list shows events already in the local cart.</p>
         </article>
       </div>
     </section>
 
     <section class="banner ticket-banner" id="contact">
       <div>
-        <h2>Hosting an event?</h2>
-        <p>List on Poluru Tickets—ticketing tools, payouts, and attendee support for independent organizers.</p>
+        <h2>Leave an organizer note</h2>
+        <p>The form checks the fields in the browser. The note stays on this page.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="List your event on Poluru Tickets" data-kind="List event">List your event</button>
+      <button class="primary" type="button" data-action="modal" data-title="Leave an organizer note" data-kind="List event">Open the note form</button>
     </section>
   </main>
 
@@ -280,14 +281,14 @@
     <div class="container ticket-footer-grid">
       <div class="ticket-footer-brand">
         <span class="brand">Poluru Tickets<span style="color:var(--brand)">.</span></span>
-        <p class="small">Event ticketing platform template. Events, venues, and prices are fictional demo content.</p>
+        <p class="small">Ticketing template with six sample events, three venue cards, and a local cart.</p>
       </div>
       <div class="ticket-footer-links">
         <p class="footer-label">Explore</p>
         <a href="#events">Events</a>
         <a href="#venues">Venues</a>
         <a href="#how-it-works">How it works</a>
-        <a href="#contact">For organizers</a>
+        <a href="#contact">Organizer note</a>
       </div>
       <div class="ticket-footer-author">
         <p class="footer-label">Author</p>
@@ -298,7 +299,7 @@
     </div>
     <div class="container ticket-footer-bottom">
       <span>© 2026 Poluru Tickets</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
