@@ -9,18 +9,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workbay — Book desks, offices, and meeting rooms</title>
-  <meta name="description" content="Workbay is a fictional coworking booking app for Harbor Studios: hot desks, private offices, and meeting rooms. Designed by Subrahmanyam Poluru." />
+  <title>Workbay — Six sample spaces and a local hold note</title>
+  <meta name="description" content="Workbay is a fictional Harbor Studios layout with six sample spaces, three location cards, and a hold note kept in the browser. By Subrahmanyam Poluru." />
   <meta name="author" content="Subrahmanyam Poluru" />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#8D0B41" />
   <link rel="canonical" href="https://polurus.com/templates/coworking-space-booking/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Workbay — Book desks, offices, and meeting rooms" />
-  <meta property="og:description" content="A clean coworking booking site with space filters, locations, and demo holds." />
+  <meta property="og:title" content="Workbay — Six sample spaces and a local hold note" />
+  <meta property="og:description" content="Six sample spaces, three location cards, and a hold note that stays in this browser." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Workbay — Book desks, offices, and meeting rooms" />
-  <meta name="twitter:description" content="A clean coworking booking site with space filters, locations, and demo holds." />
+  <meta name="twitter:title" content="Workbay — Six sample spaces and a local hold note" />
+  <meta name="twitter:description" content="Six sample spaces, three location cards, and a hold note that stays in this browser." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,8 +48,8 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Workbay — Book desks, offices, and meeting rooms",
-        "description": "Fictional coworking booking template by Subrahmanyam Poluru. No live reservations.",
+        "name": "Workbay — Six sample spaces and a local hold note",
+        "description": "Fictional coworking booking template by Subrahmanyam Poluru. Hold notes stay in the browser.",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -66,7 +66,7 @@
             "name": "Does Workbay charge my card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Book and tour forms in this demo show toasts only."
+              "text": "No. Hold notes and tour notes stay in this browser. Nothing is sent to a payment processor."
             }
           }
         ]
@@ -80,10 +80,10 @@
 
   <div class="font-ui bg-ink text-white/85 text-sm">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-2">
-      <span><span class="inline-block h-2 w-2 rounded-full bg-brand-soft mr-2 align-middle" aria-hidden="true"></span>12 meeting rooms free today · Austin &amp; Hyderabad studios open</span>
+      <span><span class="inline-block h-2 w-2 rounded-full bg-brand-soft mr-2 align-middle" aria-hidden="true"></span>Six sample spaces on this page · Austin, Hyderabad, and London listed</span>
       <div class="flex flex-wrap items-center gap-4">
         <a class="font-bold text-white hover:text-brand-soft" href="tel:+15125550218"><i class="bi bi-telephone"></i> (512) 555-0218</a>
-        <span class="hidden sm:inline">Harbor Studios · day passes welcome</span>
+        <span class="hidden sm:inline">Harbor Studios · sample desk hours</span>
       </div>
     </div>
   </div>
@@ -105,7 +105,7 @@
         <a class="hover:text-ink" href="#faq">FAQ</a>
         <a class="hover:text-ink" href="#contact">Contact</a>
       </nav>
-      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark md:inline-flex" href="#spaces">Book a desk</a>
+      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark md:inline-flex" href="#spaces">Browse spaces</a>
     </div>
     <div class="cw-nav-open border-t border-line bg-canvas md:hidden" id="cwNavPanel">
       <nav class="font-ui flex flex-col gap-1 px-5 py-3 text-sm font-bold text-muted" aria-label="Mobile">
@@ -115,7 +115,7 @@
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#pricing">Pricing</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#faq">FAQ</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#contact">Contact</a>
-        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-white" href="#spaces">Book a desk</a>
+        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-white" href="#spaces">Browse spaces</a>
       </nav>
     </div>
   </header>
@@ -125,8 +125,8 @@
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-2 lg:py-16">
         <div class="cw-reveal">
           <p class="font-ui mb-3 text-xs font-black uppercase tracking-[0.14em] text-brand">Harbor Studios</p>
-          <h1 class="font-display text-4xl font-black leading-tight sm:text-5xl lg:text-[3.25rem]">Your desk,<br />when you need it.</h1>
-          <p class="mt-4 max-w-lg text-lg text-muted">Workbay books hot desks, offices, and meeting rooms across Harbor Studios—hourly or monthly. This demo never charges a card or blocks a real calendar.</p>
+          <h1 class="font-display text-4xl font-black leading-tight sm:text-5xl lg:text-[3.25rem]">Six sample spaces<br />on this page</h1>
+          <p class="mt-4 max-w-lg text-lg text-muted">Workbay is a fictional Harbor Studios layout. Filter the six spaces and save a hold note in this browser. No card is charged, and no desk is reserved.</p>
           <form class="mt-6 grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2 lg:grid-cols-4" id="cwBookForm">
             <label class="font-ui grid gap-1 text-xs font-bold text-muted sm:col-span-2 lg:col-span-1">
               Location
@@ -149,24 +149,24 @@
                 <option>Day pass</option>
               </select>
             </label>
-            <button class="font-ui rounded-xl bg-brand px-4 py-2.5 text-sm font-black text-white hover:bg-brand-dark sm:col-span-2 lg:col-span-1 lg:self-end" type="submit">Find a desk</button>
+            <button class="font-ui rounded-xl bg-brand px-4 py-2.5 text-sm font-black text-white hover:bg-brand-dark sm:col-span-2 lg:col-span-1 lg:self-end" type="submit">Show spaces</button>
           </form>
           <ul class="mt-8 flex flex-wrap gap-6 text-sm">
-            <li><strong class="font-display block text-2xl text-ink">38</strong><span class="font-ui font-bold text-muted">studios in network</span></li>
-            <li><strong class="font-display block text-2xl text-ink">1 Gbps</strong><span class="font-ui font-bold text-muted">Wi‑Fi included</span></li>
-            <li><strong class="font-display block text-2xl text-ink">24/7</strong><span class="font-ui font-bold text-muted">member access tiers</span></li>
+            <li><strong class="font-display block text-2xl text-ink">6</strong><span class="font-ui font-bold text-muted">sample spaces</span></li>
+            <li><strong class="font-display block text-2xl text-ink">3</strong><span class="font-ui font-bold text-muted">location cards</span></li>
+            <li><strong class="font-display block text-2xl text-ink">3</strong><span class="font-ui font-bold text-muted">plan cards</span></li>
           </ul>
         </div>
         <div class="cw-reveal">
           <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_rgba(26,15,20,0.06)]">
             <div class="font-ui flex items-center justify-between border-b border-line px-4 py-3 text-sm font-bold">
-              <span class="text-muted">Today · Austin Downtown</span>
-              <span class="rounded-md bg-brand-soft px-2 py-0.5 text-xs text-brand">8 desks open</span>
+              <span class="text-muted">Sample · Austin Downtown</span>
+              <span class="rounded-md bg-brand-soft px-2 py-0.5 text-xs text-brand">Sample space</span>
             </div>
             <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Bright coworking lounge with desks" width="1200" height="780" loading="eager" />
             <div class="grid gap-3 p-4 sm:grid-cols-3">
               <div class="rounded-xl bg-canvas p-3">
-                <p class="font-ui text-xs font-bold uppercase text-muted">Next booking</p>
+                <p class="font-ui text-xs font-bold uppercase text-muted">Sample space</p>
                 <p class="font-display font-bold">Sunroom desk</p>
               </div>
               <div class="rounded-xl bg-canvas p-3">
@@ -186,24 +186,24 @@
     <section class="mx-auto max-w-6xl px-5 py-14">
       <div class="cw-reveal max-w-2xl">
         <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Why Workbay</p>
-        <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Flexible space, clear terms.</h2>
-        <p class="mt-3 text-muted">Book by the hour or join as a member. Solid layouts, honest pricing copy—no gradient hero blobs.</p>
+          <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Three sample notes on this layout</h2>
+        <p class="mt-3 text-muted">Each card names a control this page would show. None of them talk to a live booking desk.</p>
       </div>
       <div class="mt-8 grid gap-4 md:grid-cols-3 cw-reveal">
         <article class="rounded-2xl border border-line bg-white p-5">
           <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><i class="bi bi-calendar-check"></i></div>
-          <h3 class="font-display mt-3 text-lg font-bold">Instant holds</h3>
-          <p class="mt-2 text-sm text-muted">See real-time availability in the sample grid. Production would sync to door access.</p>
+          <h3 class="font-display mt-3 text-lg font-bold">Hold notes</h3>
+          <p class="mt-2 text-sm text-muted">Save hold note keeps a note on this page. No calendar is blocked.</p>
         </article>
         <article class="rounded-2xl border border-line bg-white p-5">
           <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><i class="bi bi-people"></i></div>
-          <h3 class="font-display mt-3 text-lg font-bold">Teams welcome</h3>
-          <p class="mt-2 text-sm text-muted">Offices for 1–12 with whiteboards, monitors, and guest Wi‑Fi policies you control.</p>
+          <h3 class="font-display mt-3 text-lg font-bold">Office cards</h3>
+          <p class="mt-2 text-sm text-muted">Sample copy for a private office. This page does not assign a room.</p>
         </article>
         <article class="rounded-2xl border border-line bg-white p-5">
           <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><i class="bi bi-cup-hot"></i></div>
-          <h3 class="font-display mt-3 text-lg font-bold">Studio amenities</h3>
-          <p class="mt-2 text-sm text-muted">Coffee, phone booths, and print credits included on every plan in this fictional book.</p>
+          <h3 class="font-display mt-3 text-lg font-bold">Amenity labels</h3>
+          <p class="mt-2 text-sm text-muted">Sample copy for coffee, booths, and print credits. Nothing is issued from this page.</p>
         </article>
       </div>
     </section>
@@ -213,8 +213,8 @@
         <div class="cw-reveal flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Spaces</p>
-            <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Pick your setup.</h2>
-            <p class="mt-2 max-w-xl text-muted">Filter by type, search by neighborhood, save favorites, and tap Book for a demo hold.</p>
+            <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Six spaces on the sample board</h2>
+            <p class="mt-2 max-w-xl text-muted">Filter by type, search by neighborhood, save a bookmark in this browser, and keep a hold note on this page.</p>
           </div>
           <p class="font-ui text-sm font-bold text-muted" id="cwSpaceCount">6 spaces</p>
         </div>
@@ -244,7 +244,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">The Sunroom</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">$25<span class="text-sm font-normal text-muted"> / day</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="The Sunroom">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="The Sunroom">Save hold note</button>
               </div>
             </div>
           </article>
@@ -259,7 +259,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">Quiet Corner</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">$85<span class="text-sm font-normal text-muted"> / day</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Quiet Corner">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Quiet Corner">Save hold note</button>
               </div>
             </div>
           </article>
@@ -274,7 +274,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">The Common Room</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">$40<span class="text-sm font-normal text-muted"> / hr</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="The Common Room">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="The Common Room">Save hold note</button>
               </div>
             </div>
           </article>
@@ -289,7 +289,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">HITEC Focus Desk</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">₹899<span class="text-sm font-normal text-muted"> / day</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="HITEC Focus Desk">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="HITEC Focus Desk">Save hold note</button>
               </div>
             </div>
           </article>
@@ -304,7 +304,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">Shoreditch Day Pass</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">£32<span class="text-sm font-normal text-muted"> / day</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Shoreditch Day Pass">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Shoreditch Day Pass">Save hold note</button>
               </div>
             </div>
           </article>
@@ -319,7 +319,7 @@
               <h3 class="font-display mt-1 text-lg font-bold">Harbor Boardroom</h3>
               <div class="mt-4 flex items-center justify-between gap-2">
                 <strong class="font-display">$95<span class="text-sm font-normal text-muted"> / hr</span></strong>
-                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Harbor Boardroom">Book</button>
+                <button class="font-ui rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-dark" type="button" data-cw-book="Harbor Boardroom">Save hold note</button>
               </div>
             </div>
           </article>
@@ -331,39 +331,39 @@
     <section class="mx-auto max-w-6xl px-5 py-14" id="locations">
       <div class="cw-reveal max-w-2xl">
         <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Locations</p>
-        <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Studios across three cities.</h2>
+        <h2 class="font-display mt-2 text-3xl font-black sm:text-4xl">Three sample location cards</h2>
       </div>
       <div class="mt-8 grid gap-4 md:grid-cols-3 cw-reveal">
         <article class="rounded-2xl border border-line bg-white overflow-hidden">
           <div class="border-b border-line bg-canvas px-4 py-3 font-ui text-sm font-bold">Austin · Downtown</div>
           <div class="p-4">
-            <p class="text-sm text-muted">Congress &amp; 2nd · 120 desks · Meera Poluru, studio lead</p>
+            <p class="text-sm text-muted">Sample Austin desk hours · Meera Poluru listed as studio lead</p>
             <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Open</dt><dd class="font-display font-bold">7:00</dd></div>
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Close</dt><dd class="font-display font-bold">22:00</dd></div>
-              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Free</dt><dd class="font-display font-bold">8</dd></div>
+              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Spaces</dt><dd class="font-display font-bold">4</dd></div>
             </dl>
           </div>
         </article>
         <article class="rounded-2xl border border-line bg-white overflow-hidden">
           <div class="border-b border-line bg-canvas px-4 py-3 font-ui text-sm font-bold">Hyderabad · HITEC</div>
           <div class="p-4">
-            <p class="text-sm text-muted">Gate 4 · 80 desks · Ravi Poluru, community</p>
+            <p class="text-sm text-muted">Sample Hyderabad desk hours · Ravi Poluru listed for community</p>
             <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Open</dt><dd class="font-display font-bold">8:00</dd></div>
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Close</dt><dd class="font-display font-bold">21:00</dd></div>
-              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Free</dt><dd class="font-display font-bold">14</dd></div>
+              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Spaces</dt><dd class="font-display font-bold">1</dd></div>
             </dl>
           </div>
         </article>
         <article class="rounded-2xl border border-line bg-white overflow-hidden">
           <div class="border-b border-line bg-canvas px-4 py-3 font-ui text-sm font-bold">London · Shoreditch</div>
           <div class="p-4">
-            <p class="text-sm text-muted">Brick Ln · 64 desks · Kavya Poluru, ops</p>
+            <p class="text-sm text-muted">Sample London desk hours · Kavya Poluru listed for ops</p>
             <dl class="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Open</dt><dd class="font-display font-bold">8:30</dd></div>
               <div class="rounded-lg bg-canvas p-2"><dt class="text-muted">Close</dt><dd class="font-display font-bold">19:00</dd></div>
-              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Free</dt><dd class="font-display font-bold">5</dd></div>
+              <div class="rounded-lg bg-brand-soft p-2"><dt class="text-muted">Spaces</dt><dd class="font-display font-bold">1</dd></div>
             </dl>
           </div>
         </article>
@@ -375,17 +375,17 @@
         <div class="grid gap-8 lg:grid-cols-2 cw-reveal">
           <div>
             <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Amenities</p>
-            <h2 class="font-display mt-2 text-3xl font-black">Everything on every booking.</h2>
+            <h2 class="font-display mt-2 text-3xl font-black">Four sample amenity labels</h2>
             <ul class="mt-6 space-y-3 text-sm text-muted">
-              <li class="flex gap-2"><i class="bi bi-wifi text-brand"></i> Member Wi‑Fi with VLAN for teams</li>
-              <li class="flex gap-2"><i class="bi bi-printer text-brand"></i> 200 print pages / month on Flex</li>
-              <li class="flex gap-2"><i class="bi bi-mic-mute text-brand"></i> Phone booths · first come, 30 min fair use</li>
-              <li class="flex gap-2"><i class="bi bi-bicycle text-brand"></i> Bike storage &amp; showers at downtown Austin</li>
+              <li class="flex gap-2"><i class="bi bi-wifi text-brand"></i> Sample Wi‑Fi label</li>
+              <li class="flex gap-2"><i class="bi bi-printer text-brand"></i> Sample print-credit label</li>
+              <li class="flex gap-2"><i class="bi bi-mic-mute text-brand"></i> Sample phone-booth label</li>
+              <li class="flex gap-2"><i class="bi bi-bicycle text-brand"></i> Sample bike-storage label</li>
             </ul>
           </div>
           <div class="rounded-2xl border border-line bg-canvas p-6">
             <h3 class="font-display text-lg font-bold">Community desk hours</h3>
-            <p class="mt-2 text-sm text-muted">Front desk staffed for tours and deliveries. After hours, mobile key in the member app (described here for UX only).</p>
+            <p class="mt-2 text-sm text-muted">Sample desk hours for this layout. There is no member app or door key on this page.</p>
             <p class="mt-4 font-ui text-sm font-bold">Mon–Fri 7:00–21:00 · Sat 9:00–17:00</p>
           </div>
         </div>
@@ -395,16 +395,16 @@
     <section class="mx-auto max-w-6xl px-5 py-14" id="pricing">
       <div class="cw-reveal max-w-2xl">
         <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Pricing</p>
-        <h2 class="font-display mt-2 text-3xl font-black">Day passes or monthly flex.</h2>
+        <h2 class="font-display mt-2 text-3xl font-black">Three sample plan cards</h2>
       </div>
       <div class="mt-8 grid gap-4 md:grid-cols-3 cw-reveal">
         <article class="rounded-2xl border border-line bg-white p-6">
           <h3 class="font-display font-bold">Drop-in</h3>
           <p class="font-display mt-2 text-3xl font-black">Pay daily</p>
           <ul class="mt-4 space-y-2 text-sm text-muted">
-            <li>Book any open desk</li>
-            <li>2 meeting hrs / mo</li>
-            <li>Guest Wi‑Fi only</li>
+            <li>Sample drop-in line</li>
+            <li>Sample meeting-hour line</li>
+            <li>Sample Wi‑Fi line</li>
           </ul>
           <a class="font-ui mt-6 inline-flex rounded-xl border border-line px-4 py-2 text-sm font-bold hover:bg-brand-soft" href="#spaces">Browse spaces</a>
         </article>
@@ -412,40 +412,40 @@
           <h3 class="font-display font-bold">Flex member</h3>
           <p class="font-display mt-2 text-3xl font-black">$249<span class="text-base font-normal text-white/70"> / mo</span></p>
           <ul class="mt-4 space-y-2 text-sm text-white/75">
-            <li>Unlimited hot desk</li>
-            <li>20 meeting hrs</li>
-            <li>24/7 access tier</li>
+            <li>Sample flex desk line</li>
+            <li>Sample meeting-hour line</li>
+            <li>Sample access line</li>
           </ul>
-          <a class="font-ui mt-6 inline-flex rounded-xl bg-brand px-4 py-2 text-sm font-black text-white hover:bg-brand-dark" href="#contact">Talk to sales</a>
+          <a class="font-ui mt-6 inline-flex rounded-xl bg-brand px-4 py-2 text-sm font-black text-white hover:bg-brand-dark" href="#contact">Open contact form</a>
         </article>
         <article class="rounded-2xl border border-line bg-white p-6">
           <h3 class="font-display font-bold">Team office</h3>
           <p class="font-display mt-2 text-3xl font-black">Custom</p>
           <ul class="mt-4 space-y-2 text-sm text-muted">
-            <li>Dedicated suite</li>
-            <li>Branding wall</li>
-            <li>IT closet option</li>
+            <li>Sample suite line</li>
+            <li>Sample branding line</li>
+            <li>Sample closet line</li>
           </ul>
-          <a class="font-ui mt-6 inline-flex rounded-xl border border-line px-4 py-2 text-sm font-bold hover:bg-brand-soft" href="#tour">Book a tour</a>
+          <a class="font-ui mt-6 inline-flex rounded-xl border border-line px-4 py-2 text-sm font-bold hover:bg-brand-soft" href="#tour">Open tour form</a>
         </article>
       </div>
     </section>
 
     <section class="border-t border-line bg-canvas" id="faq">
       <div class="mx-auto max-w-6xl px-5 py-14">
-        <h2 class="font-display cw-reveal text-3xl font-black">Questions before you book.</h2>
+        <h2 class="font-display cw-reveal text-3xl font-black">Three sample questions</h2>
         <div class="mt-6 grid gap-3 cw-reveal">
           <details class="rounded-2xl border border-line bg-white p-4" open>
             <summary class="cursor-pointer font-ui font-bold">Does Workbay charge my card?</summary>
-            <p class="mt-2 text-sm text-muted">No. Book and tour forms in this demo show toasts only. No payment processor is connected.</p>
+            <p class="mt-2 text-sm text-muted">No. Hold notes and tour notes stay in this browser. Nothing is sent to a payment processor.</p>
           </details>
           <details class="rounded-2xl border border-line bg-white p-4">
             <summary class="cursor-pointer font-ui font-bold">Can I cancel a hold?</summary>
-            <p class="mt-2 text-sm text-muted">In production, members would cancel before the start window. Here, refresh the page to reset sample state.</p>
+            <p class="mt-2 text-sm text-muted">A hold note stays on this page. Refreshing does not cancel a real booking because none is made.</p>
           </details>
           <details class="rounded-2xl border border-line bg-white p-4">
             <summary class="cursor-pointer font-ui font-bold">Do you offer dedicated desks?</summary>
-            <p class="mt-2 text-sm text-muted">Flex members get reserved zones; private offices are listed separately in the space grid.</p>
+            <p class="mt-2 text-sm text-muted">The sample grid lists private offices separately. This page does not reserve a zone.</p>
           </details>
         </div>
       </div>
@@ -455,10 +455,10 @@
       <div class="grid gap-10 lg:grid-cols-2 cw-reveal">
         <div>
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Tour</p>
-          <h2 class="font-display mt-2 text-3xl font-black">See a studio in person.</h2>
-          <p class="mt-3 text-muted">Request a walkthrough with the community team. Demo form only.</p>
+          <h2 class="font-display mt-2 text-3xl font-black">Leave a tour note on this page</h2>
+          <p class="mt-3 text-muted">The form checks the email in the browser. Nothing is sent to a front desk.</p>
         </div>
-        <form class="grid gap-3 rounded-2xl border border-line bg-white p-5" id="cwTourForm">
+        <form class="grid gap-3 rounded-2xl border border-line bg-white p-5" id="cwTourForm" novalidate>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Email
             <input class="rounded-xl border border-line px-3 py-2.5 font-normal" type="email" name="email" required maxlength="120" />
           </label>
@@ -469,7 +469,8 @@
               <option>London Shoreditch</option>
             </select>
           </label>
-          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-white hover:bg-brand-dark" type="submit">Request demo tour</button>
+          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-white hover:bg-brand-dark" type="submit">Review note</button>
+          <p class="text-xs text-muted" id="cwTourNote">Nothing is emailed. The note stays on this page.</p>
         </form>
       </div>
     </section>
@@ -478,17 +479,19 @@
       <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 lg:grid-cols-2 cw-reveal">
         <div>
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Contact</p>
-          <h2 class="font-display mt-2 text-3xl font-black">Community &amp; teams.</h2>
-          <p class="mt-3 text-muted">hello@workbay.example · (512) 555-0218</p>
+          <h2 class="font-display mt-2 text-3xl font-black">Leave a note on this page</h2>
+          <p class="mt-3 text-muted">Ask about a sample space, a plan card, or a location. The form stays in this browser.</p>
+          <p class="mt-3 text-sm">hello@workbay.example · (512) 555-0218</p>
         </div>
-        <form class="grid gap-3 rounded-2xl border border-line bg-canvas p-5" id="cwContactForm">
+        <form class="grid gap-3 rounded-2xl border border-line bg-canvas p-5" id="cwContactForm" novalidate>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Email
             <input class="rounded-xl border border-line bg-white px-3 py-2.5 font-normal" type="email" name="email" required maxlength="120" />
           </label>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Message
             <textarea class="min-h-28 rounded-xl border border-line bg-white px-3 py-2.5 font-normal" name="message" required maxlength="2000"></textarea>
           </label>
-          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-white hover:bg-brand-dark" type="submit">Send demo message</button>
+          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-white hover:bg-brand-dark" type="submit">Review note</button>
+          <p class="text-xs text-muted" id="cwContactNote">Nothing is emailed. The note stays on this page.</p>
         </form>
       </div>
     </section>
@@ -501,7 +504,7 @@
           <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand text-white" aria-hidden="true"><i class="bi bi-building"></i></span>
           Workbay.
         </a>
-        <p class="mt-3 max-w-xs text-sm">Coworking booking template for desks, offices, and meeting rooms. Fictional Harbor Studios network.</p>
+        <p class="mt-3 max-w-xs text-sm">Coworking template with six sample spaces, three location cards, and local hold notes. Fictional Harbor Studios book.</p>
       </div>
       <nav aria-label="Product">
         <p class="font-ui text-xs font-black uppercase tracking-widest text-white/40">Product</p>
@@ -544,8 +547,8 @@
   <div class="cw-toast" id="cwToast" role="status" aria-live="polite">
     <i class="bi bi-check-circle-fill text-brand" aria-hidden="true"></i>
     <div>
-      <strong class="font-display text-sm" id="cwToastTitle">Done</strong>
-      <p class="text-xs text-muted" id="cwToastBody">Action completed.</p>
+      <strong class="font-display text-sm" id="cwToastTitle">Note</strong>
+      <p class="text-xs text-muted" id="cwToastBody">The hold note stays on this page.</p>
     </div>
   </div>
 
