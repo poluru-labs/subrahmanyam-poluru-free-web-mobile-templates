@@ -1,20 +1,21 @@
 /**
- * PlateHarbor — Food delivery app UI
+ * PlateHarbor
+ * Dish filters, favorites, and a local cart count
  */
 (function () {
   "use strict";
 
   document.documentElement.classList.add("js");
 
-  var year = document.getElementById("year");
+  const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  var toastEl = document.getElementById("fdToast");
-  var toastTimer;
-  var cartKey = "plateharbor:cart-count";
-  var favKey = "plateharbor:favorites";
-  var cartCount = 0;
-  var favorites = [];
+  const toastEl = document.getElementById("fdToast");
+  let toastTimer;
+  const cartKey = "plateharbor:cart-count";
+  const favKey = "plateharbor:favorites";
+  let cartCount = 0;
+  let favorites = [];
 
   try {
     cartCount = parseInt(localStorage.getItem(cartKey) || "0", 10) || 0;
@@ -24,15 +25,15 @@
     favorites = [];
   }
 
-  var cartBadge = document.getElementById("fdCartCount");
+  const cartBadge = document.getElementById("fdCartCount");
   function updateCartBadge() {
     if (cartBadge) cartBadge.textContent = String(cartCount);
   }
   updateCartBadge();
 
   function showToast(title, body) {
-    var titleEl = document.getElementById("fdToastTitle");
-    var bodyEl = document.getElementById("fdToastBody");
+    const titleEl = document.getElementById("fdToastTitle");
+    const bodyEl = document.getElementById("fdToastBody");
     if (titleEl) titleEl.textContent = title;
     if (bodyEl) bodyEl.textContent = body;
     toastEl?.classList.add("is-visible");
@@ -42,12 +43,18 @@
     }, 3200);
   }
 
-  var navToggle = document.getElementById("fdNavToggle");
-  var navPanel = document.getElementById("fdNavPanel");
+  function setHeartIcon(button, filled) {
+    const icon = document.createElement("i");
+    icon.className = filled ? "bi bi-heart-fill" : "bi bi-heart";
+    button.replaceChildren(icon);
+  }
+
+  const navToggle = document.getElementById("fdNavToggle");
+  const navPanel = document.getElementById("fdNavPanel");
   navToggle?.addEventListener("click", function () {
-    var open = navPanel?.classList.toggle("is-open");
+    const open = navPanel?.classList.toggle("is-open");
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    var icon = navToggle.querySelector("i");
+    const icon = navToggle.querySelector("i");
     if (icon) {
       icon.classList.toggle("bi-list", !open);
       icon.classList.toggle("bi-x-lg", open);
@@ -58,7 +65,7 @@
     link.addEventListener("click", function () {
       navPanel?.classList.remove("is-open");
       navToggle?.setAttribute("aria-expanded", "false");
-      var icon = navToggle?.querySelector("i");
+      const icon = navToggle?.querySelector("i");
       if (icon) {
         icon.classList.add("bi-list");
         icon.classList.remove("bi-x-lg");
@@ -66,7 +73,7 @@
     });
   });
 
-  var header = document.getElementById("fdHeader");
+  const header = document.getElementById("fdHeader");
   function onScroll() {
     if (!header) return;
     header.classList.toggle("shadow-sm", window.scrollY > 6);
@@ -76,62 +83,67 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   document.querySelectorAll("[data-fd-fav]").forEach(function (btn) {
-    var id = btn.getAttribute("data-fd-fav") || "";
+    const id = btn.getAttribute("data-fd-fav") || "";
     if (favorites.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+      setHeartIcon(btn, true);
     }
     btn.addEventListener("click", function () {
-      var active = btn.getAttribute("aria-pressed") !== "true";
+      const active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+      setHeartIcon(btn, active);
       if (active && favorites.indexOf(id) < 0) favorites.push(id);
-      if (!active) favorites = favorites.filter(function (x) {
-        return x !== id;
-      });
+      if (!active) {
+        favorites = favorites.filter(function (item) {
+          return item !== id;
+        });
+      }
       try {
         localStorage.setItem(favKey, JSON.stringify(favorites));
       } catch {
-        /* ignore */
+        /* storage may be blocked */
       }
-      showToast(active ? "Saved" : "Removed", active ? "Restaurant added to favorites (demo)." : "Removed from favorites.");
+      showToast(
+        active ? "Saved" : "Removed",
+        active ? "Favorite kept in this browser." : "Removed from favorites."
+      );
     });
   });
 
-  var filter = "all";
-  var searchInput = document.getElementById("fdSearch");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".fd-restaurant"));
+  let filter = "all";
+  const searchInput = document.getElementById("fdSearch");
+  const cards = Array.prototype.slice.call(document.querySelectorAll(".fd-restaurant"));
 
   function applyFilter() {
-    var q = (searchInput && searchInput.value ? searchInput.value : "").trim().toLowerCase();
-    var visible = 0;
+    const q = (searchInput && searchInput.value ? searchInput.value : "").trim().toLowerCase();
+    let visible = 0;
     cards.forEach(function (card) {
-      var cat = card.getAttribute("data-category") || "";
-      var catOk = filter === "all" || cat === filter;
-      var hay = (card.getAttribute("data-search") || "") + " " + card.textContent;
-      var queryOk = !q || hay.toLowerCase().includes(q);
-      var show = catOk && queryOk;
+      const cat = card.getAttribute("data-category") || "";
+      const catOk = filter === "all" || cat === filter;
+      const hay = (card.getAttribute("data-search") || "") + " " + card.textContent;
+      const queryOk = !q || hay.toLowerCase().includes(q);
+      const show = catOk && queryOk;
       card.classList.toggle("is-hidden", !show);
       if (show) visible += 1;
     });
-    var count = document.getElementById("fdResultCount");
-    var empty = document.getElementById("fdEmpty");
-    if (count) count.textContent = visible + " spot" + (visible === 1 ? "" : "s");
+    const count = document.getElementById("fdResultCount");
+    const empty = document.getElementById("fdEmpty");
+    if (count) count.textContent = visible + " dish" + (visible === 1 ? "" : "es");
     if (empty) empty.hidden = visible > 0;
   }
 
   document.querySelectorAll("[data-fd-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       filter = btn.getAttribute("data-fd-filter") || "all";
-      document.querySelectorAll("[data-fd-filter]").forEach(function (b) {
-        var active = b === btn;
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-        b.classList.toggle("bg-brand", active);
-        b.classList.toggle("border-brand", active);
-        b.classList.toggle("text-white", active);
-        b.classList.toggle("border-line", !active);
-        b.classList.toggle("bg-white", !active);
-        b.classList.toggle("text-muted", !active);
+      document.querySelectorAll("[data-fd-filter]").forEach(function (other) {
+        const active = other === btn;
+        other.setAttribute("aria-pressed", active ? "true" : "false");
+        other.classList.toggle("bg-brand", active);
+        other.classList.toggle("border-brand", active);
+        other.classList.toggle("text-white", active);
+        other.classList.toggle("border-line", !active);
+        other.classList.toggle("bg-white", !active);
+        other.classList.toggle("text-muted", !active);
       });
       applyFilter();
     });
@@ -141,42 +153,53 @@
 
   document.querySelectorAll("[data-fd-add]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var name = btn.getAttribute("data-fd-add") || "Meal";
+      const name = btn.getAttribute("data-fd-add") || "Dish";
       cartCount += 1;
       try {
         localStorage.setItem(cartKey, String(cartCount));
       } catch {
-        /* ignore */
+        /* storage may be blocked */
       }
       updateCartBadge();
-      showToast("Added to cart", name + " — checkout is not connected.");
+      showToast("Added to cart", name + " is in the local cart. Nothing was ordered.");
     });
   });
 
   document.getElementById("fdHeroForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    var addr = document.getElementById("fdAddress")?.value || "";
+    const addr = document.getElementById("fdAddress")?.value || "";
     if (searchInput) searchInput.value = addr;
     applyFilter();
     document.getElementById("restaurants")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Delivery area set", addr ? "Showing restaurants near “" + addr.trim() + "” (demo)." : "Browse all kitchens below.");
+    showToast(
+      "Search copied",
+      addr.trim() ? "Showing dishes that match “" + addr.trim() + "”." : "Showing the six sample dishes."
+    );
   });
 
-  document.getElementById("fdContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Support was not notified.");
-  });
+  function bindLocalForm(formId, savedTitle, savedBody) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    form.noValidate = true;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      form.reset();
+      form.classList.remove("was-validated");
+      showToast(savedTitle, savedBody);
+    });
+  }
 
-  document.getElementById("fdPartnerForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Partner request noted", "Demo signup for restaurant partners.");
-  });
+  bindLocalForm("fdContactForm", "Note kept", "The support note stays on this page. Nothing was sent.");
+  bindLocalForm("fdPartnerForm", "Note kept", "The kitchen note stays on this page. Nothing was sent.");
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {

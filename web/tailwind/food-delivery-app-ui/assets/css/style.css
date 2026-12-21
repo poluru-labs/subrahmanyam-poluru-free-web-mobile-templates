@@ -121,6 +121,11 @@
   }
 }
 
+form.was-validated input:invalid,
+form.was-validated textarea:invalid {
+  border-color: #b42318;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
