@@ -1,5 +1,6 @@
 /**
  * Stackforge — Coding bootcamp landing
+ * Filters, local bookmarks, sample syllabus, apply and contact notes
  */
 (function () {
   "use strict";
@@ -22,6 +23,13 @@
     toastTimer = window.setTimeout(function () {
       toastEl?.classList.remove("is-visible");
     }, 3200);
+  }
+
+  function setBookmarkIcon(btn, filled) {
+    var icon = document.createElement("i");
+    icon.className = filled ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+    icon.setAttribute("aria-hidden", "true");
+    btn.replaceChildren(icon);
   }
 
   var navToggle = document.getElementById("cbNavToggle");
@@ -109,30 +117,30 @@
     var id = btn.getAttribute("data-cb-save");
     if (saved.includes(id)) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill" aria-hidden="true"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var pressed = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", pressed ? "true" : "false");
-      btn.innerHTML = pressed
-        ? '<i class="bi bi-bookmark-fill" aria-hidden="true"></i>'
-        : '<i class="bi bi-bookmark" aria-hidden="true"></i>';
+      setBookmarkIcon(btn, pressed);
       if (pressed && !saved.includes(id)) saved.push(id);
-      if (!pressed) saved = saved.filter(function (x) {
-        return x !== id;
-      });
+      if (!pressed) {
+        saved = saved.filter(function (x) {
+          return x !== id;
+        });
+      }
       writeSaved(saved);
-      showToast(pressed ? "Saved program" : "Removed", id);
+      showToast(pressed ? "Saved program" : "Removed", "Bookmark stayed in this browser.");
     });
   });
 
   var syllabus = {
-    "web-foundations": ["HTML semantics & accessibility", "CSS layout (flex + grid)", "JavaScript DOM basics", "Deploy a static portfolio"],
-    "full-stack": ["Node APIs & validation", "PostgreSQL & migrations", "React routing", "Capstone: team marketplace"],
-    "design-dev": ["Figma handoff checklist", "Design tokens in CSS", "Component library in React", "Ship a landing page"],
-    "data-python": ["Python for data wrangling", "SQL joins & aggregates", "Notebooks & storytelling", "Dashboard mini-project"],
-    "career-lab": ["Resume & portfolio audit", "Mock technical interviews", "Negotiation scripts", "Offer comparison worksheet"],
-    "evening-js": ["Evening JS fundamentals", "Async & fetch", "Mini apps each week", "Final: API-powered UI"],
+    "web-foundations": ["HTML semantics and accessibility", "CSS layout with flex and grid", "JavaScript DOM basics", "Sample static portfolio"],
+    "full-stack": ["Node APIs and validation", "PostgreSQL and migrations", "React routing", "Sample team marketplace"],
+    "design-dev": ["Figma handoff checklist", "Design tokens in CSS", "Component library in React", "Sample landing page"],
+    "data-python": ["Python for data wrangling", "SQL joins and aggregates", "Notebooks and storytelling", "Sample dashboard project"],
+    "career-lab": ["Resume and portfolio notes", "Sample interview practice", "Sample negotiation notes", "Offer comparison worksheet"],
+    "evening-js": ["Evening JS fundamentals", "Async and fetch", "Mini apps each week", "Sample API-powered UI"]
   };
 
   document.querySelectorAll("[data-cb-syllabus]").forEach(function (btn) {
@@ -145,12 +153,14 @@
       var bodyEl = document.getElementById("cbSyllabusBody");
       if (titleEl) titleEl.textContent = title;
       if (bodyEl) {
-        bodyEl.innerHTML =
-          "<ol class='mt-2 list-decimal space-y-2 pl-5 text-sm text-muted'>" +
-          list.map(function (item) {
-            return "<li>" + item + "</li>";
-          }).join("") +
-          "</ol>";
+        var ol = document.createElement("ol");
+        ol.className = "mt-2 list-decimal space-y-2 pl-5 text-sm text-muted";
+        list.forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item;
+          ol.appendChild(li);
+        });
+        bodyEl.replaceChildren(ol);
       }
       panel?.classList.add("is-open");
       panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -161,17 +171,36 @@
     document.getElementById("cbSyllabusPanel")?.classList.remove("is-open");
   });
 
-  document.getElementById("cbApplyForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Application saved", "Demo only. Nothing was sent to admissions.");
-  });
+  function bindLocalForm(formId, noteId, emptyMessage, keptMessage) {
+    var form = document.getElementById(formId);
+    var note = document.getElementById(noteId);
+    form?.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        if (note) note.textContent = emptyMessage;
+        return;
+      }
+      if (note) note.textContent = keptMessage;
+      form.reset();
+      form.classList.remove("was-validated");
+      showToast("Note kept", keptMessage);
+    });
+  }
 
-  document.getElementById("cbContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Advisors were not emailed.");
-  });
+  bindLocalForm(
+    "cbApplyForm",
+    "cbApplyNote",
+    "Fill the apply fields to review the note. Nothing is emailed.",
+    "Note kept on this page. Nothing was emailed, and no seat was reserved."
+  );
+
+  bindLocalForm(
+    "cbContactForm",
+    "cbContactNote",
+    "Enter an email and message to review the note. Nothing is emailed.",
+    "Note kept on this page. Nothing was emailed to advisors."
+  );
 
   document.querySelectorAll("[data-cb-week]").forEach(function (btn) {
     btn.addEventListener("click", function () {
