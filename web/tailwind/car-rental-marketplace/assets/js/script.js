@@ -107,19 +107,24 @@
 
   searchInput?.addEventListener("input", applyFleetFilter);
 
+  function setHeart(btn, pressed) {
+    btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    btn.replaceChildren();
+    var icon = document.createElement("i");
+    icon.className = pressed ? "bi bi-heart-fill" : "bi bi-heart";
+    icon.setAttribute("aria-hidden", "true");
+    btn.append(icon);
+  }
+
   var favorites = readFavorites();
   document.querySelectorAll("[data-cr-fav]").forEach(function (btn) {
     var id = btn.getAttribute("data-cr-fav");
     if (favorites.includes(id)) {
-      btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-heart-fill" aria-hidden="true"></i>';
+      setHeart(btn, true);
     }
     btn.addEventListener("click", function () {
       var pressed = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
-      btn.innerHTML = pressed
-        ? '<i class="bi bi-heart-fill" aria-hidden="true"></i>'
-        : '<i class="bi bi-heart" aria-hidden="true"></i>';
+      setHeart(btn, pressed);
       if (pressed && !favorites.includes(id)) favorites.push(id);
       if (!pressed) favorites = favorites.filter(function (x) {
         return x !== id;
@@ -135,7 +140,7 @@
   document.querySelectorAll("[data-cr-book]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-cr-book") || "Vehicle";
-      showToast("Demo hold", name + " — checkout stays in this browser only.");
+      showToast("Hold note kept", name + " stayed on this page. No vehicle was reserved and no card was charged.");
     });
   });
 
@@ -149,8 +154,15 @@
 
   document.getElementById("crContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Nothing was emailed to hosts.");
+    var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      showToast("Check the form", "Name, email, and message are required. Nothing was emailed.");
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Note kept", "Nothing was emailed to hosts.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
