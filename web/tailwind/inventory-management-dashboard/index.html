@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Stock — Inventory management dashboard</title>
-  <meta name="description" content="Track SKUs, stock levels, warehouses, and replenishment in one workspace.">
+  <title>Poluru Stock — Six sample SKUs and three warehouse cards</title>
+  <meta name="description" content="Fictional inventory dashboard with six sample SKUs, three warehouse cards, three alert rows, and a local restock note.">
   <meta name="theme-color" content="#161E54">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,32 +48,32 @@
       <div class="dash-heading">
         <div>
           <p class="eyebrow">INVENTORY MANAGEMENT DASHBOARD</p>
-          <h1>Stock you can trust.</h1>
-          <p>Real-time counts, reorder signals, and warehouse visibility—without spreadsheet chaos.</p>
+          <h1>Six sample SKUs on this table</h1>
+          <p>Poluru Stock is a fictional warehouse layout. Search the six sample SKUs, open the three warehouse cards, and leave a local restock note. Nothing is ordered from a supplier.</p>
         </div>
-        <button class="secondary" type="button" data-action="export">Export CSV ↗</button>
+        <button class="secondary" type="button" data-action="export">Export stock table</button>
       </div>
 
       <div class="stats" id="overview">
         <article class="stat">
-          <span class="small">Total SKUs</span>
-          <div class="metric">1,842</div>
-          <span class="trend">↗ 24 added this month</span>
-        </article>
-        <article class="stat">
-          <span class="small">Units on hand</span>
-          <div class="metric">284,500</div>
-          <span class="trend">↗ 3.2% vs. last month</span>
-        </article>
-        <article class="stat">
-          <span class="small">Low stock items</span>
-          <div class="metric">18</div>
-          <span class="trend warn">Needs reorder</span>
-        </article>
-        <article class="stat">
-          <span class="small">Incoming shipments</span>
+          <span class="small">Sample SKUs</span>
           <div class="metric">6</div>
-          <span class="trend">ETA within 7 days</span>
+          <span class="trend">On this table</span>
+        </article>
+        <article class="stat">
+          <span class="small">Low stock rows</span>
+          <div class="metric">3</div>
+          <span class="trend warn">SKU-8842, SKU-3310, SKU-1099</span>
+        </article>
+        <article class="stat">
+          <span class="small">Warehouse cards</span>
+          <div class="metric">3</div>
+          <span class="trend">Austin, Dallas, Houston</span>
+        </article>
+        <article class="stat">
+          <span class="small">Alert rows</span>
+          <div class="metric">3</div>
+          <span class="trend">On this page</span>
         </article>
       </div>
 
@@ -81,15 +81,15 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Inventory movement</h3>
-              <p>Units shipped vs. received</p>
+              <h3>Sample movement</h3>
+              <p>Twelve monthly bars for this layout</p>
             </div>
             <select aria-label="Chart period" data-chart-period>
               <option>This year</option>
               <option>Last year</option>
             </select>
           </div>
-          <div class="chart" role="img" aria-label="Monthly inventory activity chart">
+          <div class="chart" role="img" aria-label="Monthly sample inventory bars">
             <div class="bar" style="--height:35%"><span>Jan</span></div>
             <div class="bar" style="--height:48%"><span>Feb</span></div>
             <div class="bar" style="--height:42%"><span>Mar</span></div>
@@ -108,29 +108,29 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Stock health</h3>
-              <p>By category</p>
+              <h3>Sample categories</h3>
+              <p>Two SKUs in each group</p>
             </div>
           </div>
           <div class="stock-card">
             <div class="stock-row">
               <span>Electronics</span>
-              <strong>92% in range</strong>
+              <strong>2 SKUs</strong>
             </div>
-            <div class="progress" style="--progress:92%"><span></span></div>
+            <div class="progress" style="--progress:100%"><span></span></div>
             <div class="stock-row">
               <span>Apparel</span>
-              <strong>78% in range</strong>
+              <strong>2 SKUs</strong>
             </div>
-            <div class="progress" style="--progress:78%"><span></span></div>
+            <div class="progress" style="--progress:100%"><span></span></div>
             <div class="stock-row">
-              <span>Home &amp; garden</span>
-              <strong>64% in range</strong>
+              <span>Home</span>
+              <strong>2 SKUs</strong>
             </div>
-            <div class="progress" style="--progress:64%"><span></span></div>
+            <div class="progress" style="--progress:100%"><span></span></div>
           </div>
           <div class="stock-card" style="margin-top:16px">
-            <h4>Top reorder priority</h4>
+            <h4>Three low stock rows</h4>
             <div class="stock-row"><span>SKU-8842 · USB-C hub</span><strong>12 left</strong></div>
             <div class="stock-row"><span>SKU-3310 · Work gloves (L)</span><strong>48 left</strong></div>
             <div class="stock-row"><span>SKU-1099 · Filter packs</span><strong>6 left</strong></div>
@@ -141,10 +141,10 @@
       <section class="panel" id="inventory">
         <div class="panel-head">
           <div>
-            <h3>Stock catalog</h3>
-            <p>Search and filter active SKUs</p>
+            <h3>Six sample SKUs</h3>
+            <p>Search and filter the table</p>
           </div>
-          <button class="primary" type="button" data-action="modal" data-title="Create purchase order" data-kind="Restock">Create PO</button>
+          <button class="primary" type="button" data-action="modal" data-title="Local restock note" data-kind="Restock">Leave a restock note</button>
         </div>
         <div class="filters">
           <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -223,30 +223,27 @@
       <section class="panel" id="warehouses">
         <div class="panel-head">
           <div>
-            <h3>Warehouses</h3>
-            <p>Capacity and utilization by site</p>
+            <h3>Three warehouse cards</h3>
+            <p>Sample sites for this layout</p>
           </div>
         </div>
         <div class="warehouse-grid">
           <article class="warehouse-card">
             <h3>Austin · Central</h3>
-            <p class="small">Primary fulfillment · 42,000 sq ft</p>
-            <p class="small"><strong>Utilization:</strong> 81%</p>
-            <div class="progress" style="--progress:81%"><span></span></div>
+            <p class="small">Primary fulfillment site on this page</p>
+            <p class="small">Sample bins for the six SKUs</p>
             <button class="text-button" type="button" data-action="modal" data-title="Austin · Central" data-kind="View warehouse">View bins</button>
           </article>
           <article class="warehouse-card">
             <h3>Dallas · North</h3>
-            <p class="small">Overflow &amp; bulk · 28,000 sq ft</p>
-            <p class="small"><strong>Utilization:</strong> 67%</p>
-            <div class="progress" style="--progress:67%"><span></span></div>
+            <p class="small">Overflow site on this page</p>
+            <p class="small">Sample bins for bulk rows</p>
             <button class="text-button" type="button" data-action="modal" data-title="Dallas · North" data-kind="View warehouse">View bins</button>
           </article>
           <article class="warehouse-card">
             <h3>Houston · Gulf</h3>
-            <p class="small">Regional hub · 19,500 sq ft</p>
-            <p class="small"><strong>Utilization:</strong> 54%</p>
-            <div class="progress" style="--progress:54%"><span></span></div>
+            <p class="small">Regional site on this page</p>
+            <p class="small">Sample bins for the Gulf card</p>
             <button class="text-button" type="button" data-action="modal" data-title="Houston · Gulf" data-kind="View warehouse">View bins</button>
           </article>
         </div>
@@ -255,8 +252,8 @@
       <section class="panel" id="alerts">
         <div class="panel-head">
           <div>
-            <h3>Alerts</h3>
-            <p>Items needing attention today</p>
+            <h3>Three alert rows</h3>
+            <p>Sample notes for this layout</p>
           </div>
         </div>
         <ul class="alert-list">
@@ -265,14 +262,14 @@
               <strong>Below reorder point</strong>
               <p class="small">SKU-1099 · HEPA filter · 6 units remaining</p>
             </div>
-            <button class="text-button" type="button" data-action="modal" data-title="Restock SKU-1099" data-kind="Restock">Restock</button>
+            <button class="text-button" type="button" data-action="modal" data-title="Restock SKU-1099" data-kind="Restock">Leave a note</button>
           </li>
           <li>
             <div>
-              <strong>Shipment delayed</strong>
-              <p class="small">PO-4481 from Poluru Supply · ETA +2 days</p>
+              <strong>Shipment note</strong>
+              <p class="small">PO-4481 from Poluru Supply · sample ETA</p>
             </div>
-            <button class="text-button" type="button" data-action="modal" data-title="PO-4481" data-kind="View shipment">Track</button>
+            <button class="text-button" type="button" data-action="modal" data-title="PO-4481" data-kind="View shipment">Open note</button>
           </li>
           <li>
             <div>
@@ -289,7 +286,7 @@
       <div class="inv-footer-grid">
         <div>
           <span class="brand">Poluru Stock<span style="color:var(--brand)">.</span></span>
-          <p class="small" style="margin-top:12px">Inventory management dashboard template. All SKUs, counts, and sites are fictional demo data.</p>
+          <p class="small" style="margin-top:12px">Fictional inventory dashboard. The six SKUs, three warehouses, and three alerts are sample content.</p>
         </div>
         <div class="inv-footer-links">
           <p class="footer-label">Dashboard</p>
@@ -301,13 +298,13 @@
         <div>
           <p class="footer-label">Author</p>
           <p><strong>Subrahmanyam Poluru</strong></p>
-          <p class="small">Designer &amp; developer · Poluru Labs</p>
+          <p class="small">Designer and developer · Poluru Labs</p>
           <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
         </div>
       </div>
       <div class="inv-footer-bottom">
         <span>© 2026 Poluru Stock</span>
-        <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+        <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
       </div>
     </footer>
   </div>
