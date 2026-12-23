@@ -47,10 +47,14 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function setHeartIcon(btn, active) {
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.appendChild(icon);
+    }
+    icon.className = active ? "bi bi-heart-fill" : "bi bi-heart";
   }
 
   var navToggle = document.getElementById("rsNavToggle");
@@ -149,13 +153,11 @@
   document.querySelectorAll("[data-rs-save]").forEach(function (btn) {
     var id = btn.getAttribute("data-rs-save") || "";
     if (saved.indexOf(id) >= 0) {
-      btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+      setHeartIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+      setHeartIcon(btn, active);
       if (active && saved.indexOf(id) < 0) saved.push(id);
       if (!active) {
         saved = saved.filter(function (x) {
@@ -183,33 +185,35 @@
     var list = document.getElementById("rsShareList");
     var empty = document.getElementById("rsShareEmpty");
     if (!list) return;
+    list.replaceChildren();
     if (!shares.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = shares
+    shares
       .slice()
       .reverse()
-      .map(function (item) {
-        return (
-          '<li class="rounded-xl border border-line bg-white p-4">' +
-          '<div class="flex flex-wrap items-start justify-between gap-2">' +
-          '<strong class="font-display">' +
-          esc(item.title) +
-          "</strong>" +
-          '<button class="font-ui text-sm font-bold text-brand-ink hover:text-ink" type="button" data-rs-remove="' +
-          esc(item.id) +
-          '">Remove</button></div>' +
-          '<p class="mt-2 text-sm text-muted">' +
-          esc(item.recipe) +
-          " · " +
-          esc(item.cook) +
-          "</p></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item) {
+        var row = document.createElement("li");
+        row.className = "rounded-xl border border-line bg-white p-4";
+        var head = document.createElement("div");
+        head.className = "flex flex-wrap items-start justify-between gap-2";
+        var title = document.createElement("strong");
+        title.className = "font-display";
+        title.textContent = item.title;
+        var remove = document.createElement("button");
+        remove.className = "font-ui text-sm font-bold text-brand-ink hover:text-ink";
+        remove.type = "button";
+        remove.setAttribute("data-rs-remove", item.id);
+        remove.textContent = "Remove";
+        head.append(title, remove);
+        var meta = document.createElement("p");
+        meta.className = "mt-2 text-sm text-muted";
+        meta.textContent = item.recipe + " · " + item.cook;
+        row.append(head, meta);
+        list.append(row);
+      });
   }
 
   document.getElementById("rsShareList")?.addEventListener("click", function (event) {
@@ -221,12 +225,17 @@
     });
     writeList(shareKey, shares);
     renderShares();
-    showToast("Removed", "That demo note left this browser.");
+    showToast("Removed", "That local cooking note left this browser.");
   });
 
   document.getElementById("rsShareForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     var data = new FormData(form);
     var recipeSelect = document.getElementById("rsShareRecipe");
     var recipeId = String(data.get("recipe") || "");
@@ -247,14 +256,22 @@
       return;
     }
     form.reset();
+    form.classList.remove("was-validated");
     renderShares();
-    showToast("Note saved", "Demo only. Nothing was posted to a feed.");
+    showToast("Cooking note kept", "The note stayed in this browser. Nothing was posted.");
   });
 
   document.getElementById("rsContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed.");
+    var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
