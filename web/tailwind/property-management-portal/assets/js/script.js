@@ -252,7 +252,7 @@
       priority: String(data.get("priority") || "Normal")
     };
     if (!record.title) {
-      showToast("Add a title", "Name the maintenance request first.");
+      showToast("Add a title", "Name the maintenance note first.");
       return;
     }
     tickets.push(record);
