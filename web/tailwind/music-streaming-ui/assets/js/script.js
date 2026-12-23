@@ -1,5 +1,5 @@
 /**
- * WaveHarbor — Music streaming UI
+ * WaveHarbor — Six sample mixes, saved hearts, and a local ambient preview
  */
 (function () {
   "use strict";
@@ -102,16 +102,25 @@
 
   searchInput?.addEventListener("input", applyFilter);
 
+  function setHeart(btn, filled) {
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.replaceChildren(icon);
+    }
+    icon.className = filled ? "bi bi-heart-fill" : "bi bi-heart";
+  }
+
   document.querySelectorAll("[data-ms-fav]").forEach(function (btn) {
     var id = btn.getAttribute("data-ms-fav") || "";
     if (favorites.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+      setHeart(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+      setHeart(btn, active);
       if (active && favorites.indexOf(id) < 0) favorites.push(id);
       if (!active) favorites = favorites.filter(function (x) {
         return x !== id;
@@ -121,7 +130,7 @@
       } catch {
         /* ignore */
       }
-      showToast(active ? "Saved mix" : "Removed", "Library updated in this browser only.");
+      showToast(active ? "Saved mix" : "Removed", "The heart stayed in this browser only.");
     });
   });
 
@@ -160,12 +169,12 @@
         playing = true;
       }
       if (playBtn) {
-        playBtn.innerHTML = playing
-          ? '<i class="bi bi-pause-fill"></i> Pause'
-          : '<i class="bi bi-play-fill"></i> Play';
+        var icon = document.createElement("i");
+        icon.className = playing ? "bi bi-pause-fill" : "bi bi-play-fill";
+        playBtn.replaceChildren(icon, document.createTextNode(playing ? " Pause" : " Play"));
       }
       if (playing && title) {
-        showToast("Now playing (demo)", "Low-volume ambient preview in your browser.");
+        showToast("Preview playing", "Low-volume ambient preview in this browser. Nothing was billed.");
       }
     } catch {
       showToast("Audio unavailable", "Your browser blocked the demo preview.");
@@ -185,16 +194,25 @@
     });
   });
 
+  function keepLocalForm(form, title, body) {
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast(title, body);
+  }
+
   document.getElementById("msContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only.");
+    keepLocalForm(event.target, "Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   document.getElementById("msSignupForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Welcome (demo)", "No account was created.");
+    keepLocalForm(event.target, "Signup note kept", "The note stayed in this browser. No account was created.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
