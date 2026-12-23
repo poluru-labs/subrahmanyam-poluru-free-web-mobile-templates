@@ -414,7 +414,7 @@
         showPledges();
         return;
       }
-      if (kind === "Donate now") {
+      if (kind === "Pledge note") {
         showPledgeForm(title, false);
         return;
       }
