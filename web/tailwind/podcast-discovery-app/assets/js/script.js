@@ -1,63 +1,418 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-const genreFilters=['Technology','Business','Culture','Science','News'];
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');items.forEach(item=>{const cat=item.dataset.category;const genreOk=!cat||filter==='All'||(genreFilters.includes(filter)?cat===filter:true);const match=genreOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#podcast-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.cast-search')?.addEventListener('submit',event=>{event.preventDefault();search();const q=$('#podcast-search')?.value?.trim();if(q)toast('Showing results for “'+q+'”.')});
-function setNowPlaying(label){if(!label)return;$('#track-name')&&( $('#track-name').textContent=label);$$('.cast-now-playing').forEach(el=>{el.textContent=label})}
-function localForm(title){show(title,`<p class="small">Leave your details and a short note. This template saves a demo request in this browser; nothing is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label><label>Your note<textarea name="note" placeholder="Tell us about your show or idea…" maxlength="2000"></textarea></label><button class="primary" type="submit">Save demo request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({title,...data});if(write('requests',requests)){dialog.close();toast('Demo request saved in this browser. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1].textContent=`${n} / ${bs.length}`;const pct=Math.round(n/bs.length*100);$('.ring strong').textContent=pct+'%';$('.ring').style.background=`conic-gradient(var(--brand) 0 ${pct}%,var(--soft) ${pct}% 100%)`}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart').setAttribute('aria-label',event.target.value+' monthly activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(trigger){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx?.suspend();$$('[data-action="play"]').forEach(b=>{if(b.classList.contains('cast-player-btn'))b.textContent='▶ Play';else if(!b.classList.contains('episode-play'))b.textContent='▶ Play episode'});toast('Playback paused.')}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach(f=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.022;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true;$$('[data-action="play"]').forEach(b=>{if(b.classList.contains('cast-player-btn'))b.textContent='Ⅱ Pause';else if(!b.classList.contains('episode-play'))b.textContent='Ⅱ Pause'});const label=trigger?.dataset?.title;const show=trigger?.dataset?.show;if(label&&show)setNowPlaying(show+' · '+label);else if(label)setNowPlaying(label);toast('Playing demo preview audio.')}}catch{toast('Audio is unavailable in this browser.')}}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='At offer stage ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Opportunity moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play(b)}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Show,Status\nDemo,OK';const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='View show'){show(title,'<p class="eyebrow">SHOW</p><p class="small">Hosted on Poluru Cast · Demo listing</p><h3>About this show</h3><p>Episode notes, transcripts, and links to support the hosts. Replace with your RSS metadata and creator bio.</p><ul><li>Latest: Oct 26, 2026</li><li>~45 min avg length</li><li>Family friendly</li></ul><button class="primary" type="button" data-action="modal" data-title="'+esc(title)+'" data-kind="Subscribe">Follow show</button><p class="small">No streaming licenses or accounts in this template.</p>')}
-else if(kind==='Play episode'){const show=b.dataset.show||'Poluru Cast';const q=read('queue',[]);q.push({episode:title,show});if(write('queue',q)){toast('“'+title+'” added to your demo queue.')}else toast('Browser storage is unavailable.');setNowPlaying(show+' · '+title);if(!playing)await play({dataset:{title,show}})}
-else if(kind==='Subscribe'){const subs=read('subscriptions',[]);if(!subs.includes(title))subs.push(title);if(write('subscriptions',subs)){toast('Following '+title+' in this browser.')}else toast('Browser storage is unavailable.')}
-else if(kind==='View library'){const subs=read('subscriptions',[]);const q=read('queue',[]);const fav=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label').replace(/^Follow /,''));show(title,'<p class="small">Your demo library in this browser.</p><h3>Following</h3>'+(subs.length?'<ul>'+subs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="small">No follows yet.</p>')+'<h3>Queue</h3>'+(q.length?'<ul>'+q.map(x=>'<li>'+esc(x.show)+' · '+esc(x.episode)+'</li>').join('')+'</ul>':'<p class="small">Queue is empty.</p>')+'<h3>Saved from hearts</h3>'+(fav.length?'<ul>'+fav.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="small">No saved shows yet.</p>'))}
-else if(kind==='View playlist'){show(title,'<p class="small">Curated list preview.</p><p>Replace with your editorial CMS or algorithmic mix. This template shows layout only.</p><ol><li>Episode one — 18 min</li><li>Episode two — 22 min</li><li>Episode three — 15 min</li></ol>')}
-else if(kind==='View creator'){show(title,'<p class="eyebrow">CREATOR</p><p class="small">Poluru Cast partner · Demo profile</p><p>Host bio, social links, and shows they publish. Connect to your creator directory in production.</p>')}
-else if(kind==='Contact team')localForm(title)
-else if(kind==='Play mix'){if($('#track-name'))setNowPlaying(title);if(!playing)await play(b);toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart))toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo cart.');else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='View property'||kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='View property'?'A thoughtfully maintained property with bright shared spaces, a welcoming community, and a dedicated team. Your property contact is Subra.':kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else localForm(title)}
-});
-totals();
+/**
+ * Poluru Cast — podcast discovery page
+ */
+(function () {
+  "use strict";
+
+  var storeKey = "poluru:podcast-discovery-app:";
+  var dialog = document.querySelector("dialog");
+  var dialogTitle = document.getElementById("dialog-title");
+  var dialogBody = document.getElementById("dialog-body");
+  var toastTimer;
+  var filter = "All";
+  var genreFilters = ["Technology", "Business", "Culture", "Science", "News"];
+  var audioCtx;
+  var oscillators = [];
+  var playing = false;
+
+  function read(name, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function toast(message) {
+    document.querySelector(".toast")?.remove();
+    var node = document.createElement("div");
+    node.className = "toast";
+    node.setAttribute("role", "status");
+    node.textContent = message;
+    document.body.append(node);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      node.remove();
+    }, 4500);
+  }
+
+  function clearDialog() {
+    if (dialogBody) dialogBody.replaceChildren();
+  }
+
+  function addText(parent, tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showDialog(title) {
+    if (dialogTitle) dialogTitle.textContent = title;
+    clearDialog();
+    dialog?.showModal();
+  }
+
+  function setNowPlaying(label) {
+    if (!label) return;
+    var featured = document.getElementById("track-name");
+    if (featured) featured.textContent = label;
+    document.querySelectorAll(".cast-now-playing").forEach(function (el) {
+      el.textContent = label;
+    });
+  }
+
+  function searchValue() {
+    var hero = document.getElementById("podcast-search");
+    var filterInput = document.querySelector(".filters .search");
+    return ((hero && hero.value) || (filterInput && filterInput.value) || "").trim().toLowerCase();
+  }
+
+  function search() {
+    var query = searchValue();
+    document.querySelectorAll("[data-search]").forEach(function (item) {
+      var category = item.getAttribute("data-category");
+      var genreOk = !category || filter === "All" || (genreFilters.indexOf(filter) >= 0 ? category === filter : true);
+      var haystack = (item.getAttribute("data-search") || "").toLowerCase();
+      item.hidden = !(genreOk && haystack.indexOf(query) >= 0);
+    });
+    document.querySelectorAll(".empty").forEach(function (empty) {
+      var scope = empty.closest(".collection");
+      if (!scope) return;
+      var visible = Array.prototype.filter.call(scope.querySelectorAll("[data-search]"), function (el) {
+        return !el.hidden;
+      }).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  function stopPreview() {
+    oscillators.forEach(function (osc) {
+      try {
+        osc.stop();
+      } catch {
+        /* already stopped */
+      }
+    });
+    oscillators = [];
+    playing = false;
+    if (audioCtx) audioCtx.suspend();
+    document.querySelectorAll('[data-action="play"]').forEach(function (btn) {
+      if (btn.classList.contains("cast-player-btn")) btn.textContent = "▶ Play";
+      else if (!btn.classList.contains("episode-play")) btn.textContent = "▶ Play preview";
+    });
+  }
+
+  async function playPreview(trigger) {
+    try {
+      if (playing) {
+        stopPreview();
+        toast("Preview paused.");
+        return;
+      }
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      await audioCtx.resume();
+      [130.81, 164.81, 196].forEach(function (freq) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.frequency.value = freq;
+        osc.type = "sine";
+        gain.gain.value = 0.022;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        oscillators.push(osc);
+      });
+      playing = true;
+      document.querySelectorAll('[data-action="play"]').forEach(function (btn) {
+        if (btn.classList.contains("cast-player-btn")) btn.textContent = "Ⅱ Pause";
+        else if (!btn.classList.contains("episode-play")) btn.textContent = "Ⅱ Pause";
+      });
+      var label = trigger && trigger.dataset ? trigger.dataset.title : "";
+      var showName = trigger && trigger.dataset ? trigger.dataset.show : "";
+      if (label && showName) setNowPlaying(showName + " · " + label);
+      else if (label) setNowPlaying(label);
+      toast("Local preview started. Nothing was billed.");
+    } catch {
+      toast("Audio is unavailable in this browser.");
+    }
+  }
+
+  function showHostNote(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "The note stays in this browser. Nothing is sent, and no show is published.");
+    var form = document.createElement("form");
+    form.id = "request-form";
+    form.noValidate = true;
+
+    function field(labelText, control) {
+      var label = document.createElement("label");
+      label.append(document.createTextNode(labelText), control);
+      form.append(label);
+    }
+
+    var name = document.createElement("input");
+    name.name = "name";
+    name.autocomplete = "name";
+    name.required = true;
+    name.maxLength = 100;
+    field("Your name", name);
+
+    var email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.autocomplete = "email";
+    email.required = true;
+    field("Email address", email);
+
+    var note = document.createElement("textarea");
+    note.name = "note";
+    note.maxLength = 2000;
+    field("Your note", note);
+
+    var submit = document.createElement("button");
+    submit.className = "primary";
+    submit.type = "submit";
+    submit.textContent = "Keep this host note";
+    form.append(submit);
+    dialogBody.append(form);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form));
+      var requests = read("requests", []);
+      requests.push({ title: title, name: data.name, email: data.email, note: data.note });
+      if (write("requests", requests)) {
+        dialog.close();
+        toast("Host note kept in this browser. Nothing was sent.");
+      } else {
+        toast("Browser storage is unavailable.");
+      }
+    });
+  }
+
+  function showShow(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "eyebrow", "SHOW");
+    addText(dialogBody, "p", "small", "Sample listing on Poluru Cast");
+    addText(dialogBody, "h3", "", "About this show");
+    addText(dialogBody, "p", "", "This dialog lists the sample show name. There is no RSS feed or account on this page.");
+    var follow = document.createElement("button");
+    follow.className = "primary";
+    follow.type = "button";
+    follow.setAttribute("data-action", "modal");
+    follow.setAttribute("data-title", title);
+    follow.setAttribute("data-kind", "Subscribe");
+    follow.textContent = "Follow show";
+    dialogBody.append(follow);
+  }
+
+  function showLibrary(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "Your library in this browser.");
+    addText(dialogBody, "h3", "", "Following");
+    var subs = read("subscriptions", []);
+    if (subs.length) {
+      var subList = document.createElement("ul");
+      subs.forEach(function (item) {
+        addText(subList, "li", "", item);
+      });
+      dialogBody.append(subList);
+    } else {
+      addText(dialogBody, "p", "small", "No follows yet.");
+    }
+    addText(dialogBody, "h3", "", "Queue");
+    var queue = read("queue", []);
+    if (queue.length) {
+      var queueList = document.createElement("ul");
+      queue.forEach(function (item) {
+        addText(queueList, "li", "", item.show + " · " + item.episode);
+      });
+      dialogBody.append(queueList);
+    } else {
+      addText(dialogBody, "p", "small", "Queue is empty.");
+    }
+    addText(dialogBody, "h3", "", "Saved from hearts");
+    var favs = Array.prototype.filter
+      .call(document.querySelectorAll(".favorite"), function (btn) {
+        return btn.getAttribute("aria-pressed") === "true";
+      })
+      .map(function (btn) {
+        return (btn.getAttribute("aria-label") || "").replace(/^Follow /, "");
+      });
+    if (favs.length) {
+      var favList = document.createElement("ul");
+      favs.forEach(function (item) {
+        addText(favList, "li", "", item);
+      });
+      dialogBody.append(favList);
+    } else {
+      addText(dialogBody, "p", "small", "No saved shows yet.");
+    }
+  }
+
+  function showPlaylist(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "Sample list on this page.");
+    var list = document.createElement("ol");
+    ["Roadmaps without drama", "Q3 burn rate check", "Neuroscience of focus"].forEach(function (item) {
+      addText(list, "li", "", item);
+    });
+    dialogBody.append(list);
+  }
+
+  function showCreator(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "eyebrow", "CREATOR");
+    addText(dialogBody, "p", "small", "Sample host on Poluru Cast");
+    addText(dialogBody, "p", "", title + " is listed with the sample shows on this page.");
+  }
+
+  document.querySelector(".close")?.addEventListener("click", function () {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener("click", function (event) {
+    if (event.target !== dialog) return;
+    var rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
+    }
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filter = btn.getAttribute("data-filter") || "All";
+      document.querySelectorAll("[data-filter]").forEach(function (other) {
+        other.classList.toggle("active", other === btn);
+        other.setAttribute("aria-pressed", String(other === btn));
+      });
+      search();
+    });
+  });
+
+  document.getElementById("podcast-search")?.addEventListener("input", function (event) {
+    var filterInput = document.querySelector(".filters .search");
+    if (filterInput) filterInput.value = event.target.value;
+    search();
+  });
+
+  document.querySelector(".filters .search")?.addEventListener("input", function (event) {
+    var hero = document.getElementById("podcast-search");
+    if (hero) hero.value = event.target.value;
+    search();
+  });
+
+  document.querySelector(".cast-search")?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    search();
+    var query = document.getElementById("podcast-search")?.value.trim();
+    if (query) toast("Showing results for “" + query + "”.");
+  });
+
+  var saved = read("favorites", []);
+  document.querySelectorAll(".favorite").forEach(function (btn) {
+    if (saved.indexOf(btn.getAttribute("aria-label")) >= 0) {
+      btn.setAttribute("aria-pressed", "true");
+      btn.textContent = "♥";
+    }
+  });
+
+  document.addEventListener("click", async function (event) {
+    var btn = event.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+    var title = btn.getAttribute("data-title") || "";
+
+    if (action === "favorite") {
+      var active = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = active ? "♥" : "♡";
+      var all = Array.prototype.filter
+        .call(document.querySelectorAll(".favorite"), function (item) {
+          return item.getAttribute("aria-pressed") === "true";
+        })
+        .map(function (item) {
+          return item.getAttribute("aria-label");
+        });
+      if (!write("favorites", all)) toast("Saved for this visit; browser storage is unavailable.");
+      return;
+    }
+
+    if (action === "play") {
+      await playPreview(btn);
+      return;
+    }
+
+    if (action === "menu") {
+      var nav = document.getElementById("mobile-nav");
+      if (!nav) return;
+      var open = nav.hidden;
+      nav.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      return;
+    }
+
+    if (action !== "modal") return;
+    var kind = btn.getAttribute("data-kind") || "";
+
+    if (kind === "View show") {
+      showShow(title);
+      return;
+    }
+
+    if (kind === "Play episode") {
+      var showName = btn.getAttribute("data-show") || "Poluru Cast";
+      var queue = read("queue", []);
+      queue.push({ episode: title, show: showName });
+      if (write("queue", queue)) toast("“" + title + "” was added to the local queue.");
+      else toast("Browser storage is unavailable.");
+      setNowPlaying(showName + " · " + title);
+      if (!playing) await playPreview({ dataset: { title: title, show: showName } });
+      return;
+    }
+
+    if (kind === "Subscribe") {
+      var subs = read("subscriptions", []);
+      if (subs.indexOf(title) < 0) subs.push(title);
+      if (write("subscriptions", subs)) toast("Follow for " + title + " kept in this browser.");
+      else toast("Browser storage is unavailable.");
+      return;
+    }
+
+    if (kind === "View library") {
+      showLibrary(title);
+      return;
+    }
+
+    if (kind === "View playlist") {
+      showPlaylist(title);
+      return;
+    }
+
+    if (kind === "View creator") {
+      showCreator(title);
+      return;
+    }
+
+    if (kind === "Contact team") {
+      showHostNote(title);
+    }
+  });
 })();
