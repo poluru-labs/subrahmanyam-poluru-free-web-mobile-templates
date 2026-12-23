@@ -1,6 +1,6 @@
 # WaveHarbor — Music streaming UI (Tailwind v4)
 
-Single-page music streaming product site for **Harbor Audio**. Brand color **#FFCED8**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
+Fictional music page for **Harbor Audio** with six sample mixes, three artist cards, and a local ambient preview. Brand color **#FFCED8**. Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
 ## Screenshot
 
@@ -9,9 +9,9 @@ Single-page music streaming product site for **Harbor Audio**. Brand color **#FF
 ## Features
 
 - Sticky navigation with mobile menu
-- **Mix catalog** with mood filters, search, favorites (localStorage)
-- Fixed **player bar** with optional low-volume ambient demo (Web Audio)
-- Artists, pricing, signup, FAQ, contact
+- Mix catalog with mood filters, search, and hearts kept in this browser
+- Fixed player bar with a local low-volume ambient preview
+- Three artist cards, three sample plans, a local signup note, FAQ, and a local contact note
 - Author footer with [polurus.com](https://polurus.com)
 
 ## Preview locally
@@ -23,6 +23,10 @@ python3 -m http.server 8080
 ```
 
 Open `http://localhost:8080/web/tailwind/music-streaming-ui/`
+
+## Page behavior
+
+The six mixes are sample catalog cards. Play mix starts a synthesized preview in this browser. No licensed track is streamed and nothing is billed. Signup and contact notes stay in this browser.
 
 ## Author
 

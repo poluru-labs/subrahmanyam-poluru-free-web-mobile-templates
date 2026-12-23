@@ -1,6 +1,6 @@
 # Poluru Give — Nonprofit donation platform
 
-Light-themed donation portal for browsing campaigns, tracking impact, and saving demo pledges locally.
+Fictional giving desk with six sample campaigns, four sample gift rows, three sample reports, and a local pledge note.
 
 ## Screenshot
 
@@ -14,16 +14,26 @@ Light-themed donation portal for browsing campaigns, tracking impact, and saving
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/nonprofit-donation-platform/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080/web/tailwind/nonprofit-donation-platform/`
 
 ## Features
 
-- Sticky header with mobile menu and giving summary
+- Sticky header with mobile menu and a local giving count
 - Hero search synced with campaign filters
-- Campaign grid with cause filters, favorites, and flat funding bars
-- Impact metrics and transparency table (CSV export)
-- Demo donate / monthly / matching forms (localStorage only)
+- Six sample campaigns with cause filters and hearts kept in this browser
+- Four sample gift rows and CSV export
+- Local pledge, monthly, and matching notes
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Page behavior
+
+Campaigns, gift rows, and reports are fictional. Pledge notes stay in localStorage. Export keeps the gift table as a CSV in the browser. No payment is processed.
 
 ## Author
 

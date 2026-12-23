@@ -1,6 +1,6 @@
 # Poluru Track — Logistics shipment tracker
 
-Clean, light-themed logistics portal template for tracking shipments, reviewing hub metrics, and booking demo loads.
+Fictional shipment desk with five sample tracking rows, three hub cards, six sample guides, and a local shipment note.
 
 ## Screenshot
 
@@ -14,16 +14,26 @@ Clean, light-themed logistics portal template for tracking shipments, reviewing 
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/logistics-shipment-tracker/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080/web/tailwind/logistics-shipment-tracker/`
 
 ## Features
 
 - Sticky header with mobile menu
-- Hero tracking lookup (synced with table/resource search)
-- Shipment board with status filters and CSV export
-- Hub capacity cards (flat progress bars, no gradients)
-- Resource guides and new-shipment demo forms (localStorage only)
+- Board search synced with the shipment table
+- Five sample shipments with status filters and CSV export
+- Three sample hub cards
+- Six sample guides and a local shipment note
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Page behavior
+
+Shipments, carriers, and dates are fictional. The shipment note stays in localStorage. Export keeps the table as a CSV in the browser. Nothing is booked with a carrier.
 
 ## Author
 

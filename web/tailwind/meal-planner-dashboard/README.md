@@ -1,6 +1,6 @@
 # MealHarbor — Meal planner dashboard (Tailwind v4)
 
-Single-page meal planning product site for **Harbor Households**. Brand color **#FF0000**, no gradients, Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
+Fictional meal planner for **Harbor Households** with six sample dinners, seven grocery items, and three sample plans. Brand color **#FF0000**. Google Fonts **Roboto** (headings), **Lato** (UI), **Open Sans** (body).
 
 ## Screenshot
 
@@ -9,9 +9,9 @@ Single-page meal planning product site for **Harbor Households**. Brand color **
 ## Features
 
 - Sticky navigation with mobile menu
-- **Weekly meal grid** with swap meal demo (title + image toggle)
-- **Grocery list** with localStorage checkboxes and progress count
-- Pricing, signup, FAQ, contact (demo toasts)
+- Weekly meal grid with a swap control for title and photo
+- Grocery list with checkbox state kept in this browser
+- Three sample plans, a local signup note, FAQ, and a local contact note
 - Author footer with [polurus.com](https://polurus.com)
 
 ## Preview locally
@@ -23,6 +23,10 @@ python3 -m http.server 8080
 ```
 
 Open `http://localhost:8080/web/tailwind/meal-planner-dashboard/`
+
+## Page behavior
+
+The six dinners and seven grocery items are sample content. Signup and contact notes stay in this browser. No account is created and nothing is sent.
 
 ## Author
 
