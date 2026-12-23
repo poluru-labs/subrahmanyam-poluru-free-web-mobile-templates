@@ -218,7 +218,7 @@
     follow.type = "button";
     follow.setAttribute("data-action", "modal");
     follow.setAttribute("data-title", title);
-    follow.setAttribute("data-kind", "Subscribe");
+    follow.setAttribute("data-kind", "Follow");
     follow.textContent = "Follow show";
     dialogBody.append(follow);
   }
@@ -388,7 +388,7 @@
       return;
     }
 
-    if (kind === "Subscribe") {
+    if (kind === "Follow") {
       var subs = read("subscriptions", []);
       if (subs.indexOf(title) < 0) subs.push(title);
       if (write("subscriptions", subs)) toast("Follow for " + title + " kept in this browser.");
