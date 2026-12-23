@@ -31,6 +31,15 @@
   }
   updateBadge();
 
+  function setHeartIcon(btn, filled) {
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.appendChild(icon);
+    }
+    icon.className = filled ? "bi bi-heart-fill" : "bi bi-heart";
+  }
+
   function showToast(title, body) {
     var titleEl = document.getElementById("ptToastTitle");
     var bodyEl = document.getElementById("ptToastBody");
@@ -107,12 +116,12 @@
     var id = btn.getAttribute("data-pt-fav") || "";
     if (favorites.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-heart-fill"></i>';
+      setHeartIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+      setHeartIcon(btn, active);
       if (active && favorites.indexOf(id) < 0) favorites.push(id);
       if (!active) favorites = favorites.filter(function (x) {
         return x !== id;
@@ -152,10 +161,15 @@
   document.getElementById("ptBookingForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     var trainerOpt = trainerSelect?.selectedOptions[0];
     var trainerName = trainerOpt ? trainerOpt.textContent.trim() : "Coach";
     if (!selectedSlot) {
-      showToast("Pick a time", "Select an available slot before confirming.");
+      showToast("Pick a time", "Select a sample slot before keeping the note.");
       return;
     }
     var entry = {
@@ -180,18 +194,26 @@
     bookingCount = list.length;
     updateBadge();
     form.reset();
+    form.classList.remove("was-validated");
     selectedSlot = "";
     document.querySelectorAll("[data-pt-slot]").forEach(function (b) {
       b.classList.remove("is-selected");
       b.setAttribute("aria-pressed", "false");
     });
-    showToast("Session booked (demo)", trainerName + " · " + entry.slot + " — no calendar sync.");
+    showToast("Session note kept", trainerName + " · " + entry.slot + ". Nothing was booked.");
   });
 
   document.getElementById("ptContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only — no email sent.");
+    var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
