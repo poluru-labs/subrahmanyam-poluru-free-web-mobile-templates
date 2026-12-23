@@ -47,12 +47,6 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
-  }
-
   var navToggle = document.getElementById("plNavToggle");
   var navPanel = document.getElementById("plNavPanel");
 
@@ -179,9 +173,13 @@
     var id = btn.getAttribute("data-pl-fav");
     function paint(active) {
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active
-        ? '<i class="bi bi-heart-fill" aria-hidden="true"></i>'
-        : '<i class="bi bi-heart" aria-hidden="true"></i>';
+      var icon = btn.querySelector("i");
+      if (!icon) {
+        icon = document.createElement("i");
+        icon.setAttribute("aria-hidden", "true");
+        btn.appendChild(icon);
+      }
+      icon.className = active ? "bi bi-heart-fill" : "bi bi-heart";
     }
     paint(favorites.indexOf(id) !== -1);
     btn.addEventListener("click", function () {
@@ -220,27 +218,35 @@
     var list = document.getElementById("plInquiryList");
     var empty = document.getElementById("plInquiryEmpty");
     if (!list) return;
+    list.replaceChildren();
     if (!inquiries.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = inquiries
+    inquiries
       .slice()
       .reverse()
-      .map(function (item) {
-        return (
-          '<li class="rounded-xl border border-line bg-canvas px-4 py-3">' +
-          '<div class="flex items-start justify-between gap-3">' +
-          '<p class="font-display font-bold text-ink">' + esc(item.petName) + "</p>" +
-          '<button class="font-ui text-xs font-bold text-brand-ink" type="button" data-pl-remove="' + esc(item.id) + '">Remove</button>' +
-          "</div>" +
-          '<p class="mt-1 text-sm text-muted">' + esc(item.name) + " · " + esc(item.home) + " · " + esc(item.when) + "</p>" +
-          "</li>"
-        );
-      })
-      .join("");
+      .forEach(function (item) {
+        var row = document.createElement("li");
+        row.className = "rounded-xl border border-line bg-canvas px-4 py-3";
+        var head = document.createElement("div");
+        head.className = "flex items-start justify-between gap-3";
+        var title = document.createElement("p");
+        title.className = "font-display font-bold text-ink";
+        title.textContent = item.petName;
+        var remove = document.createElement("button");
+        remove.className = "font-ui text-xs font-bold text-brand-ink";
+        remove.type = "button";
+        remove.setAttribute("data-pl-remove", item.id);
+        remove.textContent = "Remove";
+        head.append(title, remove);
+        var meta = document.createElement("p");
+        meta.className = "mt-1 text-sm text-muted";
+        meta.textContent = item.name + " · " + item.home + " · " + item.when;
+        row.append(head, meta);
+        list.append(row);
+      });
   }
 
   document.getElementById("plInquiryList")?.addEventListener("click", function (event) {
@@ -252,12 +258,17 @@
     });
     writeList(inquiryKey, inquiries);
     renderInquiries();
-    showToast("Removed", "That demo request is gone from this browser.");
+    showToast("Removed", "That local meet note left this browser.");
   });
 
   document.getElementById("plApplyForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     var data = new FormData(form);
     var petId = String(data.get("pet") || "");
     var option = petSelect?.querySelector('option[value="' + petId + '"]');
@@ -276,15 +287,23 @@
       return;
     }
     form.reset();
+    form.classList.remove("was-validated");
     if (petSelect) petSelect.value = petId;
     renderInquiries();
-    showToast("Request saved", "Demo only. " + record.petName + " was not contacted.");
+    showToast("Meet note kept", record.petName + " was not contacted. Nothing was sent.");
   });
 
   document.getElementById("plContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed to the shelter.");
+    var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
