@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Claims — Insurance claims portal</title>
-  <meta name="description" content="File, track, and manage insurance claims in one secure member portal.">
+  <title>Poluru Claims — Three sample claims and six sample guides</title>
+  <meta name="description" content="Fictional claims portal with three sample claims, six sample guides, three file-claim cards, and a local claim note.">
   <meta name="theme-color" content="#077A7D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
         <a href="#support">Support</a>
       </nav>
       <div class="claims-header-actions">
-        <button class="secondary" type="button" data-action="export">Download summary</button>
-        <button class="primary" type="button" data-action="modal" data-title="Start a new claim" data-kind="File claim">File claim</button>
+        <button class="secondary" type="button" data-action="export">Export claims table</button>
+        <button class="primary" type="button" data-action="modal" data-title="Local claim note" data-kind="Local claim note">Leave a claim note</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -42,7 +42,7 @@
       <a href="#file">File a claim</a>
       <a href="#guides">Guides</a>
       <a href="#support">Support</a>
-      <button class="primary" type="button" data-action="modal" data-title="Start a new claim" data-kind="File claim">File claim</button>
+      <button class="primary" type="button" data-action="modal" data-title="Local claim note" data-kind="Local claim note">Leave a claim note</button>
     </div>
   </header>
 
@@ -51,25 +51,25 @@
       <div class="container claims-hero-grid">
         <div class="claims-hero-copy">
           <p class="eyebrow">INSURANCE CLAIMS PORTAL</p>
-          <h1>Claims made clear.<br>Progress you can see.</h1>
-          <p>File a new claim, upload documents, and follow every step—from first notice to settlement—in one calm dashboard.</p>
+          <h1>Three sample claims on this portal</h1>
+          <p>Poluru Claims is a fictional member layout. Search the three sample claims, open the six sample guides, and leave a local claim note. Nothing is filed with a carrier.</p>
           <form class="claims-lookup" role="search" aria-label="Look up a claim">
             <label class="sr-only" for="claim-search">Claim number</label>
-            <input class="search claims-lookup-input" id="claim-search" type="search" placeholder="Search by claim # or policy…" autocomplete="off">
-            <button class="primary" type="submit">Track claim</button>
+            <input class="search claims-lookup-input" id="claim-search" type="search" placeholder="Search by claim number or type…" autocomplete="off">
+            <button class="primary" type="submit">Search claims</button>
           </form>
           <div class="claims-kpi">
             <div>
-              <strong>2</strong>
-              <span>Open claims</span>
+              <strong>3</strong>
+              <span>Sample claims</span>
             </div>
             <div>
-              <strong>48h</strong>
-              <span>Avg first response</span>
+              <strong>6</strong>
+              <span>Sample guides</span>
             </div>
             <div>
-              <strong>Policy</strong>
-              <span>PL-8842-Subra</span>
+              <strong>PL-8842</strong>
+              <span>Sample policy</span>
             </div>
           </div>
         </div>
@@ -101,12 +101,12 @@
             <li>
               <span class="claims-timeline-dot" aria-hidden="true"></span>
               <div>
-                <strong>Estimate &amp; settlement</strong>
+                <strong>Estimate and settlement</strong>
                 <time datetime="2026-10-30">Estimated</time>
               </div>
             </li>
           </ol>
-          <button class="text-button" type="button" data-action="modal" data-title="Claim #CLM-2026-1842" data-kind="View claim">View full claim</button>
+          <button class="text-button" type="button" data-action="modal" data-title="Claim #CLM-2026-1842" data-kind="View claim">View claim note</button>
         </aside>
       </div>
     </section>
@@ -114,18 +114,18 @@
     <section id="about" class="feature-grid claims-features">
       <div>
         <b>01 /</b>
-        <h3>Guided filing</h3>
-        <p>Step-by-step flows for auto, home, and health—with plain-language prompts.</p>
+        <h3>Three sample claims</h3>
+        <p>CLM-2026-1842, CLM-2026-1798, and CLM-2026-1602. Filter by status or search by claim number.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Secure documents</h3>
-        <p>Upload photos, police reports, and receipts; track what we still need.</p>
+        <h3>Six sample guides</h3>
+        <p>Auto, home, documents, deductibles, health, and adjuster notes for this layout.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Human support</h3>
-        <p>Message your adjuster or call the care line when you want a person.</p>
+        <h3>Local claim note</h3>
+        <p>The form stays in this browser. Nothing is filed with a carrier.</p>
       </div>
     </section>
 
@@ -133,9 +133,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">MY CLAIMS</p>
-          <h2>Your active files.</h2>
+          <h2>Three sample claims</h2>
         </div>
-        <p>Demo data for layout—filter or open details for each claim.</p>
+        <p>Filter by status or open a claim note.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -181,16 +181,16 @@
         </table>
         <p class="empty" hidden>No claims match your filter.</p>
       </div>
-      <p class="claims-disclaimer">Demo portal only. Not an insurance product. Do not use for emergencies—for urgent help, contact your insurer or local services directly.</p>
+      <p class="claims-disclaimer">Sample portal only. This template is not an insurance product and does not handle emergencies. For urgent help, contact your insurer or local services directly.</p>
     </section>
 
     <section id="guides" class="section">
       <div class="section-head">
         <div>
           <p class="eyebrow">GUIDES</p>
-          <h2>What to prepare.</h2>
+          <h2>Six sample guides</h2>
         </div>
-        <p>Checklists and FAQs before you file or upload documents.</p>
+        <p>Checklists for the sample claims on this page.</p>
       </div>
       <div class="grid collection">
         <article class="guide-card" data-search="Auto accident checklist photos police report Guides">
@@ -204,7 +204,7 @@
           <span class="doc-icon" aria-hidden="true">🏠</span>
           <p class="small">Home · Checklist</p>
           <h3>Home damage first steps</h3>
-          <p class="small">Mitigate further loss, document damage, and keep receipts for temporary repairs.</p>
+          <p class="small">Limit further loss, document damage, and keep receipts for temporary repairs.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Home damage first steps" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Upload documents photos PDF Guides">
@@ -217,15 +217,15 @@
         <article class="guide-card" data-search="Deductible coverage FAQ policy Guides">
           <span class="doc-icon" aria-hidden="true">📋</span>
           <p class="small">Policy · FAQ</p>
-          <h3>Deductibles &amp; coverage</h3>
-          <p class="small">How deductibles apply, rental coverage, and what your policy may exclude.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Deductibles &amp; coverage" data-kind="View guide">Read guide</button>
+          <h3>Deductibles and coverage</h3>
+          <p class="small">How deductibles apply, rental coverage, and what a sample policy may exclude.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Deductibles and coverage" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Health claim medical bills Guides">
           <span class="doc-icon" aria-hidden="true">🩺</span>
           <p class="small">Health · Overview</p>
           <h3>Health claim basics</h3>
-          <p class="small">EOBs, out-of-network care, and coordinating with your provider.</p>
+          <p class="small">EOBs, out-of-network care, and coordinating with a sample provider.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Health claim basics" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Contact adjuster message support Guides">
@@ -243,35 +243,35 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">FILE A CLAIM</p>
-          <h2>Start in minutes.</h2>
+          <h2>Three sample claim types</h2>
         </div>
-        <p>Choose a line of business—demo forms save locally only.</p>
+        <p>Auto, home, and health. The form stays in this browser.</p>
       </div>
       <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
         <article class="guide-card">
           <h3>Auto</h3>
           <p class="small">Collision, glass, theft, and roadside events.</p>
-          <button class="primary" type="button" data-action="modal" data-title="File auto claim" data-kind="File claim">Start auto claim</button>
+          <button class="primary" type="button" data-action="modal" data-title="Auto claim note" data-kind="Local claim note">Leave an auto note</button>
         </article>
         <article class="guide-card">
           <h3>Home</h3>
           <p class="small">Water, fire, weather, and property damage.</p>
-          <button class="primary" type="button" data-action="modal" data-title="File home claim" data-kind="File claim">Start home claim</button>
+          <button class="primary" type="button" data-action="modal" data-title="Home claim note" data-kind="Local claim note">Leave a home note</button>
         </article>
         <article class="guide-card">
           <h3>Health</h3>
           <p class="small">Medical bills and out-of-network care.</p>
-          <button class="primary" type="button" data-action="modal" data-title="File health claim" data-kind="File claim">Start health claim</button>
+          <button class="primary" type="button" data-action="modal" data-title="Health claim note" data-kind="Local claim note">Leave a health note</button>
         </article>
       </div>
     </section>
 
     <section class="banner claims-banner" id="support">
       <div>
-        <h2>Questions about a claim?</h2>
-        <p>Member services can help with status, documents, and policy questions—demo contact only.</p>
+        <h2>Leave a local support note</h2>
+        <p>The form stays in this browser. Nothing is sent to member services.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Contact member services" data-kind="Contact support">Contact support</button>
+      <button class="primary" type="button" data-action="modal" data-title="Local support note" data-kind="Contact support">Leave a local note</button>
     </section>
   </main>
 
@@ -279,7 +279,7 @@
     <div class="container claims-footer-grid">
       <div class="claims-footer-brand">
         <span class="brand">Poluru Claims<span style="color:var(--brand)">.</span></span>
-        <p class="small">Insurance claims portal template. Claims, policies, and timelines are fictional demo content.</p>
+        <p class="small">Fictional claims portal. The three claims, six guides, and policy number are sample content.</p>
       </div>
       <div class="claims-footer-links">
         <p class="footer-label">Portal</p>
@@ -291,13 +291,13 @@
       <div class="claims-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
+        <p class="small">Designer and developer · Poluru Labs</p>
         <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
       </div>
     </div>
     <div class="container claims-footer-bottom">
       <span>© 2026 Poluru Claims</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
