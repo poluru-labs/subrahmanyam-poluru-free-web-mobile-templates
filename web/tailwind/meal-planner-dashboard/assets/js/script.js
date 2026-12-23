@@ -1,5 +1,5 @@
 /**
- * MealHarbor — Meal planner dashboard
+ * MealHarbor — Six sample dinners, seven grocery items, and a local signup note
  */
 (function () {
   "use strict";
@@ -112,16 +112,25 @@
     });
   });
 
+  function keepLocalForm(form, title, body) {
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast(title, body);
+  }
+
   document.getElementById("mpContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only.");
+    keepLocalForm(event.target, "Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   document.getElementById("mpSignupForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Welcome (demo)", "No account was created.");
+    keepLocalForm(event.target, "Signup note kept", "The note stayed in this browser. No account was created.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
