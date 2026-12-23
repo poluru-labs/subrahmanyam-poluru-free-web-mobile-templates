@@ -1,5 +1,6 @@
 /**
  * StreakHarbor — Habit tracker app
+ * Four sample rituals, 28 weekly checks, and a journal kept in this browser
  */
 (function () {
   "use strict";
@@ -41,6 +42,30 @@
     } catch {
       return false;
     }
+  }
+
+  function showFormNote(form, noteId, message) {
+    var note = document.getElementById(noteId);
+    if (!note) return;
+    note.hidden = false;
+    note.textContent = message;
+  }
+
+  function bindLocalForm(formId, noteId) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        showFormNote(form, noteId, "Fill in the required fields. Nothing was sent.");
+        return;
+      }
+      form.reset();
+      form.classList.remove("was-validated");
+      showFormNote(form, noteId, "Local note kept on this page. Nothing was sent.");
+      showToast("Local note kept", "Nothing was sent from this page.");
+    });
   }
 
   var navToggle = document.getElementById("htNavToggle");
@@ -133,17 +158,8 @@
     }
   });
 
-  document.getElementById("htContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Team was not notified.");
-  });
-
-  document.getElementById("htSignupForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Welcome (demo)", "No account was created.");
-  });
+  bindLocalForm("htContactForm", "htContactNote");
+  bindLocalForm("htSignupForm", "htSignupNote");
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
