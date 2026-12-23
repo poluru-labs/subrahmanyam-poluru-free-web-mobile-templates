@@ -85,6 +85,11 @@
   font-size: 0.88rem;
 }
 
+.was-validated input:invalid,
+.was-validated textarea:invalid {
+  border-color: #9b2c2c;
+}
+
 .iv-line-remove {
   border: 1px solid #dcdceb;
   background: #fff;
