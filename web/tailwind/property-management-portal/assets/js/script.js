@@ -47,10 +47,14 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function setBookmarkIcon(btn, active) {
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.appendChild(icon);
+    }
+    icon.className = active ? "bi bi-bookmark-fill" : "bi bi-bookmark";
   }
 
   var navToggle = document.getElementById("pmNavToggle");
@@ -150,13 +154,11 @@
   document.querySelectorAll("[data-pm-watch]").forEach(function (btn) {
     var id = btn.getAttribute("data-pm-watch") || "";
     if (watchlist.indexOf(id) >= 0) {
-      btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+      setBookmarkIcon(btn, active);
       if (active && watchlist.indexOf(id) < 0) watchlist.push(id);
       if (!active) {
         watchlist = watchlist.filter(function (x) {
@@ -184,37 +186,39 @@
     var list = document.getElementById("pmTicketList");
     var empty = document.getElementById("pmTicketEmpty");
     var badge = document.getElementById("pmTicketCount");
+    var metricsBadge = document.getElementById("pmTicketCountMetrics");
     if (badge) badge.textContent = String(tickets.length);
+    if (metricsBadge) metricsBadge.textContent = String(tickets.length);
     if (!list) return;
+    list.replaceChildren();
     if (!tickets.length) {
-      list.innerHTML = "";
       if (empty) empty.hidden = false;
       return;
     }
     if (empty) empty.hidden = true;
-    list.innerHTML = tickets
+    tickets
       .slice()
       .reverse()
-      .map(function (item) {
-        return (
-          '<li class="rounded-xl border border-line bg-white p-4">' +
-          '<div class="flex flex-wrap items-start justify-between gap-2">' +
-          "<strong class=\"font-display\">" +
-          esc(item.title) +
-          "</strong>" +
-          '<button class="font-ui text-sm font-bold text-brand-ink hover:text-ink" type="button" data-pm-remove="' +
-          esc(item.id) +
-          '">Remove</button></div>' +
-          '<p class="mt-2 text-sm text-muted">' +
-          esc(item.property) +
-          " · " +
-          esc(item.unit) +
-          " · " +
-          esc(item.priority) +
-          "</p></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item) {
+        var row = document.createElement("li");
+        row.className = "rounded-xl border border-line bg-white p-4";
+        var head = document.createElement("div");
+        head.className = "flex flex-wrap items-start justify-between gap-2";
+        var title = document.createElement("strong");
+        title.className = "font-display";
+        title.textContent = item.title;
+        var remove = document.createElement("button");
+        remove.className = "font-ui text-sm font-bold text-brand-ink hover:text-ink";
+        remove.type = "button";
+        remove.setAttribute("data-pm-remove", item.id);
+        remove.textContent = "Remove";
+        head.append(title, remove);
+        var meta = document.createElement("p");
+        meta.className = "mt-2 text-sm text-muted";
+        meta.textContent = item.property + " · " + item.unit + " · " + item.priority;
+        row.append(head, meta);
+        list.append(row);
+      });
   }
 
   document.getElementById("pmTicketList")?.addEventListener("click", function (event) {
@@ -226,12 +230,17 @@
     });
     writeList(ticketKey, tickets);
     renderTickets();
-    showToast("Removed", "Demo ticket cleared from this browser.");
+    showToast("Removed", "That local maintenance note left this browser.");
   });
 
   document.getElementById("pmTicketForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     var data = new FormData(form);
     var propertySelect = document.getElementById("pmTicketProperty");
     var propOption = propertySelect?.querySelector('option[value="' + String(data.get("property") || "") + '"]');
@@ -252,14 +261,22 @@
       return;
     }
     form.reset();
+    form.classList.remove("was-validated");
     renderTickets();
-    showToast("Ticket saved", "Demo only. No vendor was dispatched.");
+    showToast("Maintenance note kept", "The note stayed in this browser. No vendor was called.");
   });
 
   document.getElementById("pmContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Note saved", "Demo only. Nothing was emailed.");
+    var form = event.target;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast("Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

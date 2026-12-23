@@ -33,6 +33,12 @@ html {
   outline-offset: 3px;
 }
 
+.was-validated input:invalid,
+.was-validated select:invalid,
+.was-validated textarea:invalid {
+  border-color: #b42318;
+}
+
 .pm-nav-open {
   max-height: 0;
   overflow: hidden;
