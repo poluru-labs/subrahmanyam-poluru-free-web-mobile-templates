@@ -1,3 +1,7 @@
+/**
+ * Folio — Job application tracker
+ * Six sample roles, four follow-up dates, and a board that stays in the browser
+ */
 (function () {
   "use strict";
 
@@ -52,12 +56,6 @@
     try { localStorage.setItem(STORAGE, JSON.stringify(jobs)); } catch (error) { /* visit-only */ }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
-  }
-
   function labelFor(id) {
     if (id === "closed") return "Passed";
     var match = stages.find(function (stage) { return stage.id === id; });
@@ -70,6 +68,11 @@
       ? job.stage !== "closed"
       : job.stage === filter;
     return stageOk && (query === "" || hay.indexOf(query) !== -1);
+  }
+
+  function setText(id, value) {
+    var node = document.getElementById(id);
+    if (node) node.textContent = value;
   }
 
   function paintStats() {
@@ -89,28 +92,60 @@
     setText("next-meta", next ? next.role + " · " + labelFor(next.stage) : "Add a role to start the sample board.");
   }
 
-  function setText(id, value) {
-    var node = document.getElementById(id);
-    if (node) node.textContent = value;
-  }
+  function makeCard(job) {
+    var article = document.createElement("article");
+    article.className = "fo-card rounded-2xl border border-line bg-canvas p-4";
 
-  function card(job) {
+    var place = document.createElement("p");
+    place.className = "text-xs font-bold uppercase tracking-wide text-brand";
+    place.textContent = job.place;
+
+    var role = document.createElement("h3");
+    role.className = "mt-1 font-display text-xl text-ink";
+    role.textContent = job.role;
+
+    var company = document.createElement("p");
+    company.className = "text-muted";
+    company.textContent = job.company;
+
+    article.append(place, role, company);
+
+    if (job.follow) {
+      var follow = document.createElement("p");
+      follow.className = "mt-2 text-sm text-muted";
+      follow.textContent = "Follow-up " + job.follow;
+      article.append(follow);
+    }
+
+    var actions = document.createElement("div");
+    actions.className = "mt-3 flex flex-wrap gap-2";
+
     var next = order.indexOf(job.stage);
-    var advance = next > -1 && next < order.length - 1;
-    var follow = job.follow ? "<p class=\"mt-2 text-sm text-muted\">Follow-up " + esc(job.follow) + "</p>" : "";
-    var move = advance
-      ? "<button type=\"button\" class=\"rounded-full bg-brand px-3 py-1.5 text-sm font-bold text-white hover:bg-brand-dark\" data-move=\"" + esc(job.id) + "\">Move forward</button>"
-      : "<span class=\"text-sm font-bold text-brand\">" + (job.stage === "offer" ? "Offer stage" : "Passed") + "</span>";
-    var pass = job.stage === "closed"
-      ? ""
-      : "<button type=\"button\" class=\"rounded-full border border-line px-3 py-1.5 text-sm font-bold text-ink hover:bg-brand-soft\" data-pass=\"" + esc(job.id) + "\">Pass</button>";
-    return "<article class=\"fo-card rounded-2xl border border-line bg-canvas p-4\">"
-      + "<p class=\"text-xs font-bold uppercase tracking-wide text-brand\">" + esc(job.place) + "</p>"
-      + "<h3 class=\"mt-1 font-display text-xl text-ink\">" + esc(job.role) + "</h3>"
-      + "<p class=\"text-muted\">" + esc(job.company) + "</p>"
-      + follow
-      + "<div class=\"mt-3 flex flex-wrap gap-2\">" + move + pass + "</div>"
-      + "</article>";
+    if (next > -1 && next < order.length - 1) {
+      var move = document.createElement("button");
+      move.type = "button";
+      move.className = "rounded-full bg-brand px-3 py-1.5 text-sm font-bold text-white hover:bg-brand-dark";
+      move.setAttribute("data-move", job.id);
+      move.textContent = "Move forward";
+      actions.append(move);
+    } else {
+      var status = document.createElement("span");
+      status.className = "text-sm font-bold text-brand";
+      status.textContent = job.stage === "offer" ? "Offer stage" : "Passed";
+      actions.append(status);
+    }
+
+    if (job.stage !== "closed") {
+      var pass = document.createElement("button");
+      pass.type = "button";
+      pass.className = "rounded-full border border-line px-3 py-1.5 text-sm font-bold text-ink hover:bg-brand-soft";
+      pass.setAttribute("data-pass", job.id);
+      pass.textContent = "Pass";
+      actions.append(pass);
+    }
+
+    article.append(actions);
+    return article;
   }
 
   function paintBoard() {
@@ -122,22 +157,48 @@
     board.className = filter === "all"
       ? "grid gap-4 lg:grid-cols-4"
       : "grid gap-4";
-    board.innerHTML = columns.map(function (stage) {
+    board.replaceChildren();
+
+    columns.forEach(function (stage) {
       var items = jobs.filter(function (job) {
         return job.stage === stage.id && visible(job);
       });
       shown += items.length;
-      var cards = items.length
-        ? items.map(card).join("")
-        : "<p class=\"text-sm text-muted\">Nothing in " + esc(stage.label.toLowerCase()) + ".</p>";
-      return "<section class=\"rounded-3xl border border-line bg-white p-4 shadow-[0_12px_30px_rgba(233,69,96,0.06)]\" aria-label=\"" + esc(stage.label) + "\">"
-        + "<header class=\"mb-3 flex items-center justify-between\">"
-        + "<h3 class=\"font-display text-lg text-ink\">" + esc(stage.label) + "</h3>"
-        + "<span class=\"rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand\">" + items.length + "</span>"
-        + "</header>"
-        + "<div class=\"grid gap-3\">" + cards + "</div>"
-        + "</section>";
-    }).join("");
+
+      var section = document.createElement("section");
+      section.className = "rounded-3xl border border-line bg-white p-4 shadow-[0_12px_30px_rgba(233,69,96,0.06)]";
+      section.setAttribute("aria-label", stage.label);
+
+      var header = document.createElement("header");
+      header.className = "mb-3 flex items-center justify-between";
+
+      var heading = document.createElement("h3");
+      heading.className = "font-display text-lg text-ink";
+      heading.textContent = stage.label;
+
+      var count = document.createElement("span");
+      count.className = "rounded-full bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand";
+      count.textContent = String(items.length);
+
+      header.append(heading, count);
+
+      var list = document.createElement("div");
+      list.className = "grid gap-3";
+      if (items.length) {
+        items.forEach(function (job) {
+          list.append(makeCard(job));
+        });
+      } else {
+        var none = document.createElement("p");
+        none.className = "text-sm text-muted";
+        none.textContent = "Nothing in " + stage.label.toLowerCase() + ".";
+        list.append(none);
+      }
+
+      section.append(header, list);
+      board.append(section);
+    });
+
     if (empty) empty.hidden = shown !== 0;
     setText("board-count", shown + (shown === 1 ? " role" : " roles"));
   }
@@ -148,14 +209,36 @@
     var items = jobs
       .filter(function (job) { return job.follow && job.stage !== "closed"; })
       .sort(function (a, b) { return a.follow.localeCompare(b.follow); });
-    list.innerHTML = items.length
-      ? items.map(function (job) {
-        return "<li class=\"flex items-center justify-between gap-3 border-b border-line py-3 last:border-0\">"
-          + "<div><strong class=\"font-display\">" + esc(job.company) + "</strong>"
-          + "<p class=\"text-sm text-muted\">" + esc(job.role) + " · " + esc(labelFor(job.stage)) + "</p></div>"
-          + "<span class=\"text-sm font-bold text-brand\">" + esc(job.follow) + "</span></li>";
-      }).join("")
-      : "<li class=\"text-muted\">No follow-ups on the sample board.</li>";
+    list.replaceChildren();
+
+    if (!items.length) {
+      var empty = document.createElement("li");
+      empty.className = "text-muted";
+      empty.textContent = "No follow-ups on the sample board.";
+      list.append(empty);
+      return;
+    }
+
+    items.forEach(function (job) {
+      var row = document.createElement("li");
+      row.className = "flex items-center justify-between gap-3 border-b border-line py-3 last:border-0";
+
+      var copyBlock = document.createElement("div");
+      var company = document.createElement("strong");
+      company.className = "font-display";
+      company.textContent = job.company;
+      var meta = document.createElement("p");
+      meta.className = "text-sm text-muted";
+      meta.textContent = job.role + " · " + labelFor(job.stage);
+      copyBlock.append(company, meta);
+
+      var date = document.createElement("span");
+      date.className = "text-sm font-bold text-brand";
+      date.textContent = job.follow;
+
+      row.append(copyBlock, date);
+      list.append(row);
+    });
   }
 
   function paint() {
@@ -213,8 +296,9 @@
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      form.classList.add("was-validated");
       if (!form.checkValidity()) {
-        form.classList.add("was-validated");
+        form.reportValidity();
         return;
       }
       var data = new FormData(form);
