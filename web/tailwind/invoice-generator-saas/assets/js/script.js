@@ -1,5 +1,6 @@
 /**
  * BillHarbor — Invoice generator SaaS
+ * Live totals, print styles, and local notes that send nothing
  */
 (function () {
   "use strict";
@@ -81,16 +82,14 @@
   document.getElementById("ivLines")?.querySelectorAll(".iv-line").forEach(bindLine);
 
   document.addEventListener("input", function (event) {
-    if (
-      event.target.matches(".iv-qty, .iv-rate, #ivTaxRate")
-    ) {
+    if (event.target.matches(".iv-qty, .iv-rate, #ivTaxRate")) {
       totals();
     }
   });
 
   document.getElementById("ivPrint")?.addEventListener("click", function () {
     window.print();
-    showToast("Print dialog", "Use Save as PDF in your browser if needed.");
+    showToast("Print dialog", "The invoice panel opened in this browser. Nothing was sent.");
   });
 
   var navToggle = document.getElementById("ivNavToggle");
@@ -121,17 +120,32 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  document.getElementById("ivContactForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only. Support was not notified.");
-  });
+  function bindLocalForm(formId, title, body) {
+    var form = document.getElementById(formId);
+    form?.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      form.reset();
+      form.classList.remove("was-validated");
+      showToast(title, body);
+    });
+  }
 
-  document.getElementById("ivSignupForm")?.addEventListener("submit", function (event) {
-    event.preventDefault();
-    event.target.reset();
-    showToast("Account created (demo)", "No billing profile was set up.");
-  });
+  bindLocalForm(
+    "ivContactForm",
+    "Local note kept",
+    "The support note stayed in this browser. Nothing was sent."
+  );
+
+  bindLocalForm(
+    "ivSignupForm",
+    "Local note kept",
+    "The signup note stayed in this browser. No account was created."
+  );
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
