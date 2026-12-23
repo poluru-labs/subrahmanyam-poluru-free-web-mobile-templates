@@ -82,7 +82,7 @@
         TrainHarbor<em class="not-italic text-brand">.</em>
       </a>
       <div class="ml-auto flex items-center gap-2 md:order-3">
-        <a class="font-ui hidden items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft sm:inline-flex" href="#booking" aria-label="Your bookings">
+        <a class="font-ui hidden items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft sm:inline-flex" href="#booking" aria-label="Local session notes">
           <i class="bi bi-calendar-check"></i> Bookings <span class="grid min-w-[1.25rem] place-items-center rounded-full bg-brand px-1.5 text-xs text-white" id="ptBookingCount">0</span>
         </a>
         <button class="font-ui inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white md:hidden" type="button" id="ptNavToggle" aria-expanded="false" aria-controls="ptNavPanel" aria-label="Open menu">
@@ -97,7 +97,7 @@
         <a class="hover:text-ink" href="#faq">FAQ</a>
         <a class="hover:text-ink" href="#contact">Contact</a>
       </nav>
-      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark md:order-4 md:inline-flex" href="#booking">Book a session</a>
+      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-dark md:order-4 md:inline-flex" href="#booking">Leave a session note</a>
     </div>
     <div class="pt-nav-open border-t border-line bg-canvas md:hidden" id="ptNavPanel">
       <nav class="font-ui flex flex-col gap-1 px-5 py-3 text-sm font-bold text-muted" aria-label="Mobile">
@@ -107,7 +107,7 @@
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#studio">Studio</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#faq">FAQ</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#contact">Contact</a>
-        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-white" href="#booking">Book a session</a>
+        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-white" href="#booking">Leave a session note</a>
       </nav>
     </div>
   </header>
@@ -145,8 +145,8 @@
         <div class="pt-reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Coaches</p>
-            <h2 class="font-display mt-2 text-3xl font-black md:text-4xl">Find your fit</h2>
-            <p class="mt-2 text-muted">Filter by focus area. Save favorites and jump straight to booking.</p>
+            <h2 class="font-display mt-2 text-3xl font-black md:text-4xl">Six sample coaches</h2>
+            <p class="mt-2 text-muted">Filter by specialty. Hearts stay in this browser. Pick a coach to fill the session form.</p>
           </div>
           <p class="font-ui text-sm font-bold text-brand" id="ptTrainerCount">6 coaches</p>
         </div>
@@ -274,8 +274,8 @@
       <div class="mx-auto max-w-6xl">
         <div class="pt-reveal">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-brand">Scheduler</p>
-          <h2 class="font-display mt-2 text-3xl font-black md:text-4xl">Book your session</h2>
-          <p class="mt-2 max-w-2xl text-muted">Sample slots for the next few days. Confirming adds a record to localStorage — connect your backend for real availability.</p>
+          <h2 class="font-display mt-2 text-3xl font-black md:text-4xl">Keep a session note</h2>
+          <p class="mt-2 max-w-2xl text-muted">Eight sample slots for the next few days. The form keeps a note in this browser. No calendar is connected.</p>
         </div>
 
         <form class="pt-reveal mt-10 grid gap-8 rounded-2xl border border-line bg-white p-6 lg:grid-cols-2 lg:p-8" id="ptBookingForm" novalidate>
@@ -364,16 +364,16 @@
             <a class="font-ui mt-6 inline-flex rounded-xl border border-brand px-4 py-2 text-sm font-bold text-brand hover:bg-brand-soft" href="#booking">Leave a session note</a>
           </div>
           <div class="pt-reveal rounded-2xl border-2 border-brand bg-brand-soft p-6">
-            <p class="font-ui text-xs font-black uppercase text-brand">Popular · 5 pack</p>
+            <p class="font-ui text-xs font-black uppercase text-brand">5 pack</p>
             <p class="font-display mt-2 text-3xl font-black">$299</p>
-            <p class="mt-2 text-sm text-muted">Save $26 · valid 60 days · studio or virtual</p>
+            <p class="mt-2 text-sm text-muted">Sample pack price · studio or virtual layout</p>
             <a class="font-ui mt-6 inline-flex rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-dark" href="#booking">Leave a pack note</a>
           </div>
           <div class="pt-reveal rounded-2xl border border-line bg-white p-6">
             <p class="font-ui text-xs font-black uppercase text-muted">Monthly</p>
             <p class="font-display mt-2 text-3xl font-black">$220</p>
             <p class="mt-2 text-sm text-muted">4 sessions · sample monthly card</p>
-            <a class="font-ui mt-6 inline-flex rounded-xl border border-brand px-4 py-2 text-sm font-bold text-brand hover:bg-brand-soft" href="#contact">Ask about corporate</a>
+            <a class="font-ui mt-6 inline-flex rounded-xl border border-brand px-4 py-2 text-sm font-bold text-brand hover:bg-brand-soft" href="#contact">Leave a contact note</a>
           </div>
         </div>
       </div>
@@ -497,7 +497,7 @@
     <i class="bi bi-check-circle-fill text-brand" aria-hidden="true"></i>
     <div>
       <strong class="font-display text-sm" id="ptToastTitle">Done</strong>
-      <p class="text-xs text-muted" id="ptToastBody">Action completed.</p>
+      <p class="text-xs text-muted" id="ptToastBody">Ready.</p>
     </div>
   </div>
 
