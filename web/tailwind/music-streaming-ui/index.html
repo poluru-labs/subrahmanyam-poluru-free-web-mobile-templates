@@ -9,14 +9,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WaveHarbor — Your day, your soundtrack</title>
-  <meta name="description" content="WaveHarbor is a fictional music app for Harbor listeners: mixes, moods, and a demo player. By Subrahmanyam Poluru." />
+  <title>WaveHarbor — Six sample mixes and three artist cards</title>
+  <meta name="description" content="Fictional music page for Harbor Audio with six sample mixes, three artist cards, and a local player preview." />
   <meta name="author" content="Subrahmanyam Poluru" />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#FFCED8" />
   <link rel="canonical" href="https://polurus.com/templates/music-streaming-ui/" />
-  <meta property="og:title" content="WaveHarbor — Your day, your soundtrack" />
-  <meta property="og:description" content="Clean music streaming landing page with mood filters and demo audio." />
+  <meta property="og:title" content="WaveHarbor — Six sample mixes and three artist cards" />
+  <meta property="og:description" content="Music page with mood filters, saved mixes, and a local ambient preview." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +44,7 @@
 
   <div class="font-ui bg-brand text-ink text-sm border-b border-line">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-2">
-      <span><span class="inline-block h-2 w-2 rounded-full bg-ink/30 mr-2 align-middle" aria-hidden="true"></span>New mixes from Poluru, Subra &amp; Subbu · ad-free demo</span>
+      <span><span class="inline-block h-2 w-2 rounded-full bg-ink/30 mr-2 align-middle" aria-hidden="true"></span>Six sample mixes from Poluru, Subra, and Subbu</span>
       <div class="flex flex-wrap items-center gap-4">
         <a class="font-bold text-ink hover:opacity-80" href="tel:+15125550505"><i class="bi bi-telephone"></i> (512) 555-0505</a>
         <span class="hidden sm:inline text-muted">Harbor Audio · sample catalog</span>
@@ -69,7 +69,7 @@
         <a class="hover:text-ink" href="#faq">FAQ</a>
         <a class="hover:text-ink" href="#contact">Contact</a>
       </nav>
-      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink hover:bg-brand-dark md:inline-flex" href="#signup">Listen free</a>
+      <a class="font-ui hidden rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-ink hover:bg-brand-dark md:inline-flex" href="#signup">Leave a signup note</a>
     </div>
     <div class="ms-nav-open border-t border-line bg-canvas md:hidden" id="msNavPanel">
       <nav class="font-ui flex flex-col gap-1 px-5 py-3 text-sm font-bold text-muted" aria-label="Mobile">
@@ -79,7 +79,7 @@
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#pricing">Pricing</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#faq">FAQ</a>
         <a class="rounded-lg px-3 py-2 hover:bg-brand-soft" href="#contact">Contact</a>
-        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-ink" href="#signup">Listen free</a>
+        <a class="mt-2 rounded-xl bg-brand px-3 py-2.5 text-center text-ink" href="#signup">Leave a signup note</a>
       </nav>
     </div>
   </header>
@@ -89,20 +89,20 @@
       <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
         <div class="ms-reveal">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Harbor Audio</p>
-          <h1 class="font-display mt-3 text-4xl font-black leading-tight md:text-5xl">Your day. Your soundtrack.</h1>
-          <p class="mt-4 max-w-lg text-muted">Discover chill, focus, and energy mixes curated by fictional Harbor artists. Filter the catalog, save favorites, and preview a quiet ambient demo from the player bar—no streaming backend attached.</p>
+          <h1 class="font-display mt-3 text-4xl font-black leading-tight md:text-5xl">Six sample mixes on this catalog</h1>
+          <p class="mt-4 max-w-lg text-muted">WaveHarbor is a fictional music page. Filter the six sample mixes, save a heart in this browser, and play a quiet ambient preview. No streaming backend is attached.</p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a class="font-ui inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-black text-ink hover:bg-brand-dark" href="#discover"><i class="bi bi-play-circle"></i> Browse mixes</a>
             <a class="font-ui inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-black text-ink hover:bg-brand" href="#artists">Meet artists</a>
           </div>
           <ul class="mt-8 flex flex-wrap gap-6 border-t border-line pt-6 text-sm">
-            <li><strong class="font-display block text-2xl text-ink">80M+</strong><span class="font-ui font-bold text-muted">Tracks (story)</span></li>
-            <li><strong class="font-display block text-2xl text-ink">Lossless</strong><span class="font-ui font-bold text-muted">On Premium tier</span></li>
-            <li><strong class="font-display block text-2xl text-ink">0</strong><span class="font-ui font-bold text-muted">Ads on Free (demo)</span></li>
+            <li><strong class="font-display block text-2xl text-ink">6</strong><span class="font-ui font-bold text-muted">Sample mixes</span></li>
+            <li><strong class="font-display block text-2xl text-ink">3</strong><span class="font-ui font-bold text-muted">Artist cards</span></li>
+            <li><strong class="font-display block text-2xl text-ink">3</strong><span class="font-ui font-bold text-muted">Sample plans</span></li>
           </ul>
         </div>
         <div class="ms-reveal overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-          <img class="h-72 w-full object-cover md:h-80" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900&q=80" alt="" width="900" height="600" loading="eager" />
+          <img class="h-72 w-full object-cover md:h-80" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900&q=80" alt="Singer at a microphone" width="900" height="600" loading="eager" />
           <div class="border-t border-line p-4">
             <p class="font-ui text-xs font-black uppercase text-muted">Featured mix</p>
             <p class="font-display mt-1 text-lg font-black">Golden hour</p>
@@ -116,24 +116,24 @@
       <div class="mx-auto max-w-6xl">
         <div class="ms-reveal max-w-xl">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Features</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="features-heading">Sound designed for calm UI.</h2>
-          <p class="mt-3 text-muted">Soft blush brand panels, dark ink type, and solid buttons—no gradients or neon glow effects.</p>
+          <h2 class="font-display mt-2 text-3xl font-black" id="features-heading">What this page includes</h2>
+          <p class="mt-3 text-muted">Mood filters, saved hearts, and a local ambient preview.</p>
         </div>
         <div class="mt-10 grid gap-4 md:grid-cols-3">
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6 shadow-sm">
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand text-ink"><i class="bi bi-shuffle"></i></span>
-            <h3 class="font-display mt-4 text-lg font-black">Smart shuffle</h3>
-            <p class="mt-2 text-sm text-muted">Mood-aware ordering described for product copy; demo uses fixed preview tones.</p>
+            <h3 class="font-display mt-4 text-lg font-black">Mood filters</h3>
+            <p class="mt-2 text-sm text-muted">Filter the six sample mixes by chill, focus, energy, or podcast.</p>
           </article>
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand text-ink"><i class="bi bi-download"></i></span>
-            <h3 class="font-display mt-4 text-lg font-black">Offline mode</h3>
-            <p class="mt-2 text-sm text-muted">Download mixes for flights and commutes—Premium feature in this fictional tier list.</p>
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand text-ink"><i class="bi bi-heart"></i></span>
+            <h3 class="font-display mt-4 text-lg font-black">Saved mixes</h3>
+            <p class="mt-2 text-sm text-muted">Heart icons keep mix IDs in this browser.</p>
           </article>
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6 shadow-sm">
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand text-ink"><i class="bi bi-broadcast"></i></span>
-            <h3 class="font-display mt-4 text-lg font-black">Cross-device</h3>
-            <p class="mt-2 text-sm text-muted">Handoff from phone to speaker without losing your place—layout story only here.</p>
+            <h3 class="font-display mt-4 text-lg font-black">Local preview</h3>
+            <p class="mt-2 text-sm text-muted">Play mix starts a short synthesized preview in this browser. No licensed track is streamed.</p>
           </article>
         </div>
       </div>
@@ -143,8 +143,8 @@
       <div class="mx-auto max-w-6xl">
         <div class="ms-reveal max-w-xl">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Discover</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="discover-heading">Made for this moment</h2>
-          <p class="mt-3 text-muted">Filter by mood, search titles, save hearts, and play a demo preview.</p>
+          <h2 class="font-display mt-2 text-3xl font-black" id="discover-heading">Six sample mixes</h2>
+          <p class="mt-3 text-muted">Filter by mood, search titles, save hearts, and play a local preview.</p>
         </div>
         <div class="ms-reveal mt-8 flex flex-wrap items-center gap-3">
           <label class="flex min-w-[min(100%,18rem)] flex-1 items-center gap-2 rounded-xl border border-line bg-canvas px-3">
@@ -163,7 +163,7 @@
         <div class="ms-mix-grid ms-reveal mt-3">
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="chill" data-search="golden hour poluru chill ambient">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=640&q=80" alt="Golden hour mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Chill</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="golden-hour" aria-label="Save Golden hour" aria-pressed="false"><i class="bi bi-heart"></i></button>
             </div>
@@ -175,7 +175,7 @@
           </article>
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="focus" data-search="somewhere after midnight subra focus">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=640&q=80" alt="Somewhere after midnight mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Focus</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="after-midnight" aria-pressed="false" aria-label="Save Somewhere after midnight"><i class="bi bi-heart"></i></button>
             </div>
@@ -187,7 +187,7 @@
           </article>
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="energy" data-search="alive subbu energy run">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=640&q=80" alt="A little more alive mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Energy</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="alive" aria-pressed="false" aria-label="Save A little more alive"><i class="bi bi-heart"></i></button>
             </div>
@@ -199,7 +199,7 @@
           </article>
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="chill" data-search="harbor rain meera lo-fi">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=640&q=80" alt="Harbor rain mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Chill</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="harbor-rain" aria-pressed="false" aria-label="Save Harbor rain"><i class="bi bi-heart"></i></button>
             </div>
@@ -211,7 +211,7 @@
           </article>
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="focus" data-search="code tide kiran instrumental">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1511379938546-c1f69419868d?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1511379938546-c1f69419868d?w=640&q=80" alt="Code tide mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Focus</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="code-tide" aria-pressed="false" aria-label="Save Code tide"><i class="bi bi-heart"></i></button>
             </div>
@@ -223,7 +223,7 @@
           </article>
           <article class="ms-mix overflow-hidden rounded-2xl border border-line bg-white shadow-sm" data-mood="podcast" data-search="between tracks nila podcast interview">
             <div class="relative">
-              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1478737271069-7708133c2d56?w=640&q=80" alt="" width="640" height="480" loading="lazy" />
+              <img class="ms-mix-img" src="https://images.unsplash.com/photo-1478737271069-7708133c2d56?w=640&q=80" alt="Between the tracks mix cover" width="640" height="480" loading="lazy" />
               <span class="font-ui absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black uppercase text-muted">Podcast</span>
               <button type="button" class="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink" data-ms-fav="between-tracks" aria-pressed="false" aria-label="Save Between the tracks"><i class="bi bi-heart"></i></button>
             </div>
@@ -242,23 +242,23 @@
       <div class="mx-auto max-w-6xl">
         <div class="ms-reveal max-w-xl">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Artists</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="artists-heading">Voices from Harbor</h2>
+          <h2 class="font-display mt-2 text-3xl font-black" id="artists-heading">Three artist cards</h2>
         </div>
         <div class="mt-10 grid gap-4 md:grid-cols-3">
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6">
             <p class="font-ui text-xs font-black text-brand bg-brand inline-block rounded-md px-2 py-0.5">01</p>
             <h3 class="font-display mt-3 font-black">Poluru</h3>
-            <p class="mt-2 text-sm text-muted">Warm textures and slow Sunday mornings—Golden hour is the flagship chill mix.</p>
+            <p class="mt-2 text-sm text-muted">Golden hour is the chill mix listed for Poluru on this page.</p>
           </article>
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6">
             <p class="font-ui text-xs font-black text-brand bg-brand inline-block rounded-md px-2 py-0.5">02</p>
             <h3 class="font-display mt-3 font-black">Subra</h3>
-            <p class="mt-2 text-sm text-muted">Late-night ideas and room to focus. Pairs well with design sprints and journaling.</p>
+            <p class="mt-2 text-sm text-muted">Somewhere after midnight is the focus mix listed for Subra.</p>
           </article>
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6">
             <p class="font-ui text-xs font-black text-brand bg-brand inline-block rounded-md px-2 py-0.5">03</p>
             <h3 class="font-display mt-3 font-black">Subbu</h3>
-            <p class="mt-2 text-sm text-muted">Fresh energy for commutes and workouts. Turn it up when the day needs momentum.</p>
+            <p class="mt-2 text-sm text-muted">A little more alive is the energy mix listed for Subbu.</p>
           </article>
         </div>
       </div>
@@ -268,7 +268,7 @@
       <div class="mx-auto max-w-6xl">
         <div class="ms-reveal max-w-xl">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Pricing</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="pricing-heading">Listen your way</h2>
+          <h2 class="font-display mt-2 text-3xl font-black" id="pricing-heading">Three sample plans</h2>
         </div>
         <div class="mt-10 grid gap-4 md:grid-cols-3">
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6">
@@ -276,18 +276,18 @@
             <p class="font-display mt-3 text-3xl font-black">$0</p>
             <ul class="mt-4 space-y-2 text-sm text-muted">
               <li><i class="bi bi-check2 text-ink"></i> Shuffle play</li>
-              <li><i class="bi bi-check2 text-ink"></i> Ad-supported story</li>
-              <li><i class="bi bi-check2 text-ink"></i> Mobile app (copy)</li>
+              <li><i class="bi bi-check2 text-ink"></i> Sample catalog</li>
+              <li><i class="bi bi-check2 text-ink"></i> Local preview</li>
             </ul>
           </article>
           <article class="ms-reveal rounded-2xl border-2 border-brand bg-white p-6 shadow-sm">
-            <p class="font-ui text-xs font-black uppercase text-muted">Popular</p>
+            <p class="font-ui text-xs font-black uppercase text-muted">Premium</p>
             <h3 class="font-display font-black">Premium</h3>
             <p class="font-display mt-3 text-3xl font-black">$10<span class="text-base font-bold text-muted">/mo</span></p>
             <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li><i class="bi bi-check2 text-ink"></i> Offline downloads</li>
-              <li><i class="bi bi-check2 text-ink"></i> On-demand play</li>
-              <li><i class="bi bi-check2 text-ink"></i> Lossless audio</li>
+              <li><i class="bi bi-check2 text-ink"></i> Offline copy listed</li>
+              <li><i class="bi bi-check2 text-ink"></i> On-demand play listed</li>
+              <li><i class="bi bi-check2 text-ink"></i> Lossless listed</li>
             </ul>
           </article>
           <article class="ms-reveal rounded-2xl border border-line bg-white p-6">
@@ -307,17 +307,17 @@
       <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
         <div class="ms-reveal">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Get started</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="signup-heading">Create your listener account</h2>
-          <p class="mt-3 text-muted">Demo signup only.</p>
+          <h2 class="font-display mt-2 text-3xl font-black" id="signup-heading">Leave a signup note</h2>
+          <p class="mt-3 text-muted">The form stays in this browser. No account is created.</p>
         </div>
-        <form class="ms-reveal grid gap-3 rounded-2xl border border-line bg-white p-6" id="msSignupForm">
+        <form class="ms-reveal grid gap-3 rounded-2xl border border-line bg-white p-6" id="msSignupForm" novalidate>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Email
             <input class="rounded-xl border border-line px-3 py-2.5" type="email" name="email" required maxlength="120" />
           </label>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Display name
             <input class="rounded-xl border border-line px-3 py-2.5" type="text" name="name" required maxlength="80" placeholder="Subra" />
           </label>
-          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-ink hover:bg-brand-dark" type="submit">Listen free (demo)</button>
+          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-ink hover:bg-brand-dark" type="submit">Keep this signup note</button>
         </form>
       </div>
     </section>
@@ -331,11 +331,11 @@
         <div class="ms-reveal mt-8 space-y-3">
           <details class="rounded-xl border border-line bg-white p-4" open>
             <summary class="font-ui cursor-pointer font-black text-ink">Is this real music streaming?</summary>
-            <p class="mt-3 text-sm text-muted">No. Play mix triggers a short synthesized ambient preview and updates the player bar. No licensed tracks are streamed.</p>
+            <p class="mt-3 text-sm text-muted">Play mix starts a short synthesized ambient preview and updates the player bar. No licensed tracks are streamed.</p>
           </details>
           <details class="rounded-xl border border-line bg-white p-4">
             <summary class="font-ui cursor-pointer font-black text-ink">Where are saved mixes stored?</summary>
-            <p class="mt-3 text-sm text-muted">Heart icons save mix IDs in localStorage on your device.</p>
+            <p class="mt-3 text-sm text-muted">Heart icons save mix IDs in this browser.</p>
           </details>
           <details class="rounded-xl border border-line bg-white p-4">
             <summary class="font-ui cursor-pointer font-black text-ink">Who designed WaveHarbor?</summary>
@@ -349,17 +349,17 @@
       <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
         <div class="ms-reveal">
           <p class="font-ui text-xs font-black uppercase tracking-[0.14em] text-muted">Contact</p>
-          <h2 class="font-display mt-2 text-3xl font-black" id="contact-heading">Support</h2>
+          <h2 class="font-display mt-2 text-3xl font-black" id="contact-heading">Leave a contact note</h2>
           <p class="mt-3 text-muted">help@waveharbor.demo · (512) 555-0505</p>
         </div>
-        <form class="ms-reveal grid gap-3 rounded-2xl border border-line bg-canvas p-6" id="msContactForm">
+        <form class="ms-reveal grid gap-3 rounded-2xl border border-line bg-canvas p-6" id="msContactForm" novalidate>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Email
             <input class="rounded-xl border border-line bg-white px-3 py-2.5" type="email" name="email" required maxlength="120" />
           </label>
           <label class="font-ui grid gap-1 text-xs font-bold text-muted">Message
             <textarea class="min-h-28 rounded-xl border border-line bg-white px-3 py-2.5" name="message" required maxlength="2000"></textarea>
           </label>
-          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-ink hover:bg-brand-dark" type="submit">Send message (demo)</button>
+          <button class="font-ui rounded-xl bg-brand px-4 py-3 text-sm font-black text-ink hover:bg-brand-dark" type="submit">Keep this contact note</button>
         </form>
       </div>
     </section>
@@ -369,7 +369,7 @@
     <div class="ms-player-inner px-5">
       <div>
         <p class="font-display text-sm font-black" id="msTrackName">Golden hour</p>
-        <p class="text-xs text-muted" id="msTrackMeta">Poluru · Tap Play for ambient demo</p>
+        <p class="text-xs text-muted" id="msTrackMeta">Poluru · Tap Play for ambient preview</p>
       </div>
       <button type="button" class="font-ui inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-black text-ink hover:bg-brand-dark" id="msPlay" aria-label="Play or pause demo audio">
         <i class="bi bi-play-fill"></i> Play
@@ -384,7 +384,7 @@
           <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand text-ink" aria-hidden="true"><i class="bi bi-music-note-beamed"></i></span>
           WaveHarbor.
         </a>
-        <p class="mt-3 max-w-xs text-sm">Music streaming UI template with mood filters, favorites, and demo player. Fictional Harbor Audio catalog.</p>
+        <p class="mt-3 max-w-xs text-sm">Fictional music page. The six sample mixes, three artist cards, and local preview stay on this page.</p>
       </div>
       <nav aria-label="Listen">
         <p class="font-ui text-xs font-black uppercase tracking-widest text-white/40">Listen</p>
@@ -398,7 +398,7 @@
         <p class="font-ui text-xs font-black uppercase tracking-widest text-white/40">Help</p>
         <ul class="mt-3 space-y-2 text-sm">
           <li><a class="hover:text-brand" href="#faq">FAQ</a></li>
-          <li><a class="hover:text-brand" href="#signup">Sign up</a></li>
+          <li><a class="hover:text-brand" href="#signup">Signup note</a></li>
           <li><a class="hover:text-brand" href="#contact">Contact</a></li>
         </ul>
       </nav>
