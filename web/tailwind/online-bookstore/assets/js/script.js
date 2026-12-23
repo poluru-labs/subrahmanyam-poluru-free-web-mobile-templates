@@ -30,6 +30,27 @@
   }
   updateCartBadge();
 
+  function setBookmarkIcon(btn, filled) {
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.appendChild(icon);
+    }
+    icon.className = filled ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+  }
+
+  function keepLocalForm(form, title, body) {
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return false;
+    }
+    form.reset();
+    form.classList.remove("was-validated");
+    showToast(title, body);
+    return true;
+  }
+
   function showToast(title, body) {
     var titleEl = document.getElementById("bkToastTitle");
     var bodyEl = document.getElementById("bkToastBody");
@@ -115,12 +136,12 @@
     var id = btn.getAttribute("data-bk-wish") || "";
     if (wishlist.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i>';
+      setBookmarkIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+      setBookmarkIcon(btn, active);
       if (active && wishlist.indexOf(id) < 0) wishlist.push(id);
       if (!active) wishlist = wishlist.filter(function (x) {
         return x !== id;
@@ -159,14 +180,12 @@
 
   document.getElementById("bkContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message saved", "Demo only.");
+    keepLocalForm(event.target, "Contact note kept", "The note stayed in this browser. Nothing was sent.");
   });
 
   document.getElementById("bkNewsletterForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Subscribed (demo)", "No email was sent.");
+    keepLocalForm(event.target, "Signup note kept", "The note stayed in this browser. No newsletter was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
