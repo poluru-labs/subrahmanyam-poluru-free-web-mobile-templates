@@ -38,7 +38,9 @@
 }
 
 @keyframes fo-line {
-  to { background-size: 100% 2px; }
+  to {
+    background-size: 100% 2px;
+  }
 }
 
 .fo-card {
@@ -46,12 +48,22 @@
 }
 
 @keyframes fo-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+
   .fo-underline,
   .fo-card {
     animation: none;
