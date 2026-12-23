@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Track — Logistics shipment tracker</title>
-  <meta name="description" content="Track parcels, manage shipments, and see delivery milestones in one clean logistics portal.">
+  <title>Poluru Track — Five sample shipments and six sample guides</title>
+  <meta name="description" content="Fictional shipment desk with five sample tracking rows, three hub cards, six sample guides, and a local shipment note.">
   <meta name="theme-color" content="#0046FF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@
         <a href="#support">Support</a>
       </nav>
       <div class="logistics-header-actions">
-        <button class="secondary" type="button" data-action="export">Export CSV</button>
-        <button class="primary" type="button" data-action="modal" data-title="Create a shipment" data-kind="Create shipment">New shipment</button>
+        <button class="secondary" type="button" data-action="export">Export shipment table</button>
+        <button class="primary" type="button" data-action="modal" data-title="Local shipment note" data-kind="Create shipment">Leave a shipment note</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -42,7 +42,7 @@
       <a href="#create">New shipment</a>
       <a href="#resources">Resources</a>
       <a href="#support">Support</a>
-      <button class="primary" type="button" data-action="modal" data-title="Create a shipment" data-kind="Create shipment">New shipment</button>
+      <button class="primary" type="button" data-action="modal" data-title="Local shipment note" data-kind="Create shipment">Leave a shipment note</button>
     </div>
   </header>
 
@@ -51,25 +51,25 @@
       <div class="container logistics-hero-grid">
         <div class="logistics-hero-copy">
           <p class="eyebrow">LOGISTICS SHIPMENT TRACKER</p>
-          <h1>Every mile.<br>One clear view.</h1>
-          <p>Track parcels across carriers, see live milestones, and manage outbound loads from a single operations desk—built for clarity, not clutter.</p>
+          <h1>Five sample shipments on this board</h1>
+          <p>Poluru Track is a fictional shipment desk. Search the five sample rows, open a tracking card, and leave a local note. No carrier API is connected.</p>
           <form class="logistics-lookup" role="search" aria-label="Track a shipment">
             <label class="sr-only" for="track-search">Tracking number</label>
-            <input class="search logistics-lookup-input" id="track-search" type="search" placeholder="Tracking #, PO, or reference…" autocomplete="off">
-            <button class="primary" type="submit">Track shipment</button>
+            <input class="search logistics-lookup-input" id="track-search" type="search" placeholder="Tracking number or route…" autocomplete="off">
+            <button class="primary" type="submit">Search this board</button>
           </form>
           <div class="logistics-kpi">
             <div>
-              <strong>847</strong>
-              <span>Active shipments</span>
+              <strong>5</strong>
+              <span>Sample shipments</span>
             </div>
             <div>
-              <strong>98.2%</strong>
-              <span>On-time this week</span>
+              <strong>6</strong>
+              <span>Sample guides</span>
             </div>
             <div>
-              <strong>12</strong>
-              <span>Exceptions open</span>
+              <strong>3</strong>
+              <span>Hub cards</span>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@
               <span class="logistics-timeline-dot" aria-hidden="true"></span>
               <div>
                 <strong>In transit · Memphis sort</strong>
-                <time datetime="2026-10-26">Updated today</time>
+                <time datetime="2026-10-26">Oct 26, 2026</time>
               </div>
             </li>
             <li>
@@ -106,7 +106,7 @@
               </div>
             </li>
           </ol>
-          <button class="text-button" type="button" data-action="modal" data-title="PLR-8842-Subra" data-kind="View shipment">View full journey</button>
+          <button class="text-button" type="button" data-action="modal" data-title="PLR-8842-Subra" data-kind="View shipment">Open this shipment</button>
         </aside>
       </div>
     </section>
@@ -114,18 +114,18 @@
     <section id="about" class="feature-grid logistics-features">
       <div>
         <b>01 /</b>
-        <h3>Unified tracking</h3>
-        <p>One search for tracking IDs, purchase orders, and customer references—no switching tabs.</p>
+        <h3>Board search</h3>
+        <p>Search the five sample tracking numbers, routes, and carriers on this page.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Exception alerts</h3>
-        <p>Delays, customs holds, and address issues surface early with plain-language next steps.</p>
+        <h3>Status filters</h3>
+        <p>Filter the table by in transit, out for delivery, delivered, or exception.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Carrier-ready exports</h3>
-        <p>Download shipment lists for billing, SLA reviews, and warehouse handoffs.</p>
+        <h3>Local export</h3>
+        <p>Keep the shipment table as a CSV in this browser. Nothing is sent to a carrier.</p>
       </div>
     </section>
 
@@ -133,9 +133,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">SHIPMENTS</p>
-          <h2>Live board.</h2>
+          <h2>Five sample shipments</h2>
         </div>
-        <p>Demo data for layout—filter by status or open details for each shipment.</p>
+        <p>Filter by status or open a row for the sample tracking note.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -202,38 +202,32 @@
         </table>
         <p class="empty" hidden>No shipments match your filter.</p>
       </div>
-      <p class="logistics-disclaimer">Demo tracker only. Shipments, carriers, and ETAs are fictional. Not connected to live carrier APIs.</p>
+      <p class="logistics-disclaimer">Sample tracker only. Shipments, carriers, and dates are fictional. No live carrier API is connected.</p>
     </section>
 
     <section class="section logistics-hubs">
       <div class="section-head">
         <div>
           <p class="eyebrow">NETWORK</p>
-          <h2>Hub snapshot.</h2>
+          <h2>Three sample hub cards</h2>
         </div>
-        <p>Throughput and dwell time at key sort centers—flat metrics for quick ops review.</p>
+        <p>Dallas, Memphis, and Chicago appear on the sample timeline.</p>
       </div>
       <div class="hub-grid">
         <article class="hub-card">
           <p class="footer-label">Dallas</p>
-          <strong class="hub-metric">2,140</strong>
-          <p class="small">Parcels processed (24h)</p>
-          <div class="progress" aria-hidden="true"><span style="--progress:78%"></span></div>
-          <p class="small">Capacity 78%</p>
+          <strong class="hub-metric">Origin hub</strong>
+          <p class="small">Pickup listed for PLR-8842-Subra</p>
         </article>
         <article class="hub-card">
           <p class="footer-label">Memphis</p>
-          <strong class="hub-metric">3,420</strong>
-          <p class="small">Parcels processed (24h)</p>
-          <div class="progress" aria-hidden="true"><span style="--progress:64%"></span></div>
-          <p class="small">Capacity 64%</p>
+          <strong class="hub-metric">Sort hub</strong>
+          <p class="small">In transit listed for PLR-8842-Subra</p>
         </article>
         <article class="hub-card">
           <p class="footer-label">Chicago</p>
-          <strong class="hub-metric">1,890</strong>
-          <p class="small">Parcels processed (24h)</p>
-          <div class="progress" aria-hidden="true"><span style="--progress:52%"></span></div>
-          <p class="small">Capacity 52%</p>
+          <strong class="hub-metric">Destination hub</strong>
+          <p class="small">ETA listed for PLR-8842-Subra</p>
         </article>
       </div>
     </section>
@@ -242,9 +236,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">RESOURCES</p>
-          <h2>Ship smarter.</h2>
+          <h2>Six sample guides</h2>
         </div>
-        <p>Guides for labels, customs, and proof of delivery—search applies here too.</p>
+        <p>Labels, customs, delivery, scorecards, returns, and tracking notes.</p>
       </div>
       <div class="grid collection">
         <article class="guide-card" data-search="Label printing barcode ZPL Resources">
@@ -272,7 +266,7 @@
           <span class="doc-icon" aria-hidden="true">📊</span>
           <p class="small">Ops · Overview</p>
           <h3>SLA scorecards</h3>
-          <p class="small">How on-time % is calculated and exporting weekly carrier reviews.</p>
+          <p class="small">How a sample on-time review is listed and how the weekly table is exported.</p>
           <button class="text-button" type="button" data-action="modal" data-title="SLA scorecards" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Returns RMA reverse logistics Resources">
@@ -286,7 +280,7 @@
           <span class="doc-icon" aria-hidden="true">⚙</span>
           <p class="small">Integrations · Dev</p>
           <h3>Tracking webhooks</h3>
-          <p class="small">Event payloads, retries, and mapping carrier codes to your OMS.</p>
+          <p class="small">Event payloads, retries, and mapping carrier codes to a sample OMS.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Tracking webhooks" data-kind="View guide">Read guide</button>
         </article>
         <p class="empty" hidden>No resources match your search.</p>
@@ -297,35 +291,35 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">NEW SHIPMENT</p>
-          <h2>Book a load.</h2>
+          <h2>Three sample service cards</h2>
         </div>
-        <p>Choose a service level—demo forms save locally only.</p>
+        <p>Ground, express, and international notes stay in this browser.</p>
       </div>
       <div class="grid logistics-create-grid">
         <article class="guide-card">
           <h3>Ground</h3>
           <p class="small">Economy parcel and LTL within domestic lanes.</p>
-          <button class="primary" type="button" data-action="modal" data-title="Book ground shipment" data-kind="Create shipment">Book ground</button>
+          <button class="primary" type="button" data-action="modal" data-title="Ground shipment note" data-kind="Create shipment">Leave a ground note</button>
         </article>
         <article class="guide-card">
           <h3>Express</h3>
           <p class="small">Next-day and two-day with time-definite windows.</p>
-          <button class="primary" type="button" data-action="modal" data-title="Book express shipment" data-kind="Create shipment">Book express</button>
+          <button class="primary" type="button" data-action="modal" data-title="Express shipment note" data-kind="Create shipment">Leave an express note</button>
         </article>
         <article class="guide-card">
           <h3>International</h3>
           <p class="small">Air freight, customs docs, and broker handoff.</p>
-          <button class="primary" type="button" data-action="modal" data-title="Book international shipment" data-kind="Create shipment">Book international</button>
+          <button class="primary" type="button" data-action="modal" data-title="International shipment note" data-kind="Create shipment">Leave an international note</button>
         </article>
       </div>
     </section>
 
     <section class="banner logistics-banner" id="support">
       <div>
-        <h2>Need help with a shipment?</h2>
-        <p>Operations support can assist with exceptions, reroutes, and carrier claims—demo contact only.</p>
+        <h2>Leave a support note</h2>
+        <p>The form stays in this browser. Nothing is sent to operations.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Contact operations" data-kind="Contact support">Contact support</button>
+      <button class="primary" type="button" data-action="modal" data-title="Contact operations" data-kind="Contact support">Leave a support note</button>
     </section>
   </main>
 
@@ -333,7 +327,7 @@
     <div class="container logistics-footer-grid">
       <div class="logistics-footer-brand">
         <span class="brand">Poluru Track<span style="color:var(--brand)">.</span></span>
-        <p class="small">Logistics shipment tracker template. Tracking numbers, carriers, and hub metrics are fictional demo content.</p>
+        <p class="small">Fictional shipment desk. The five tracking rows, three hub cards, and six guides are sample content.</p>
       </div>
       <div class="logistics-footer-links">
         <p class="footer-label">Tracker</p>
@@ -345,13 +339,13 @@
       <div class="logistics-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
+        <p class="small">Designer and developer · Poluru Labs</p>
         <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
       </div>
     </div>
     <div class="container logistics-footer-bottom">
       <span>© 2026 Poluru Track</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
