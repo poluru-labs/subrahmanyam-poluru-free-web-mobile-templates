@@ -210,7 +210,7 @@
       var name = btn.getAttribute("data-pl-name") || "this companion";
       if (petSelect) petSelect.value = id;
       document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Ready to meet", "Request started for " + name + ".");
+      showToast("Companion selected", name + " is on the meet form. Nothing was sent.");
     });
   });
 
