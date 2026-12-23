@@ -1,10 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  Poluru Cast — Podcast discovery page
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Cast — Podcast discovery app</title>
-  <meta name="description" content="Discover podcasts, follow shows, and queue episodes in a calm, focused listening experience.">
+  <title>Poluru Cast — Six sample shows on this catalog</title>
+  <meta name="description" content="Poluru Cast is a fictional podcast page with six sample shows, four episodes, three lists, and a local preview player. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#273F4F">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,12 +30,12 @@
       <nav class="cast-nav" aria-label="Main navigation">
         <a href="#shows">Browse</a>
         <a href="#episodes">Episodes</a>
-        <a href="#curated">Curated</a>
+        <a href="#curated">Lists</a>
         <a href="#creators">Creators</a>
       </nav>
       <div class="cast-header-actions">
         <button class="secondary" type="button" data-action="modal" data-title="Your library" data-kind="View library">Library</button>
-        <button class="primary" type="button" data-action="modal" data-title="Start listening" data-kind="Play episode" data-show="Poluru Daily">Listen now</button>
+        <button class="primary" type="button" data-action="modal" data-title="Start listening" data-kind="Play episode" data-show="Poluru Daily">Play sample</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -40,7 +47,7 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#shows">Browse</a>
       <a href="#episodes">Episodes</a>
-      <a href="#curated">Curated</a>
+      <a href="#curated">Lists</a>
       <a href="#creators">Creators</a>
       <button class="primary" type="button" data-action="modal" data-title="Your library" data-kind="View library">Library</button>
     </div>
@@ -50,18 +57,18 @@
     <section class="cast-hero">
       <div class="container cast-hero-grid">
         <div class="cast-hero-copy">
-          <p class="eyebrow">PODCAST DISCOVERY APP</p>
-          <h1>Find your next<br>favorite show.</h1>
-          <p>Search by topic or host, follow shows you love, and build a queue that fits your commute, workout, or wind-down.</p>
+          <p class="eyebrow">SAMPLE CATALOG</p>
+          <h1>Six sample shows on this catalog</h1>
+          <p>Poluru Cast is a fictional podcast page. Search the six shows, follow a title in this browser, and play a local preview. Nothing is billed.</p>
           <form class="cast-search" role="search" aria-label="Search podcasts">
             <label class="sr-only" for="podcast-search">Search podcasts</label>
-            <input class="search cast-search-input" id="podcast-search" type="search" placeholder="Show, host, or topic…" autocomplete="off">
+            <input class="search cast-search-input" id="podcast-search" type="search" placeholder="Show, host, or topic" autocomplete="off">
             <button class="primary" type="submit">Search</button>
           </form>
-          <ul class="cast-chips" aria-label="Popular topics">
-            <li>True crime</li>
-            <li>Startup stories</li>
-            <li>15-min listens</li>
+          <ul class="cast-chips" aria-label="Genres on this page">
+            <li>Technology</li>
+            <li>Business</li>
+            <li>Culture</li>
           </ul>
         </div>
         <aside class="cast-featured" aria-label="Featured episode">
@@ -69,8 +76,8 @@
           <div class="cast-featured-body">
             <span class="genre-pill genre-culture">Culture</span>
             <strong id="track-name">Poluru Daily · Morning brief</strong>
-            <p class="small">Subra &amp; Poluru · 22 min · New today</p>
-            <button class="primary" type="button" data-action="play" aria-label="Play featured episode">▶ Play episode</button>
+            <p class="small">Subra &amp; Poluru · 22 min · Sample episode</p>
+            <button class="primary" type="button" data-action="play" aria-label="Play featured episode">▶ Play preview</button>
             <button class="text-button" type="button" data-action="modal" data-title="Poluru Daily" data-kind="View show">View show</button>
           </div>
         </aside>
@@ -80,18 +87,18 @@
     <section id="about" class="feature-grid cast-features">
       <div>
         <b>01 /</b>
-        <h3>Smart discovery</h3>
-        <p>Recommendations from your follows, skips, and completion history—no noisy feeds.</p>
+        <h3>Filter the six shows</h3>
+        <p>Use genre buttons or search by title and host. The catalog on this page is the full list.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Sync everywhere</h3>
-        <p>Pick up mid-episode on phone, tablet, or web with one account.</p>
+        <h3>Follows stay here</h3>
+        <p>Hearts and Follow keep a list in this browser. There is no account and no sync to another device.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Creator-first</h3>
-        <p>Transparent show pages, episode notes, and links to support hosts directly.</p>
+        <h3>Local preview audio</h3>
+        <p>Play starts a short tone in this browser. It is a page preview, and nothing is billed.</p>
       </div>
     </section>
 
@@ -99,9 +106,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">BROWSE SHOWS</p>
-          <h2>Top picks this week.</h2>
+          <h2>Six sample shows</h2>
         </div>
-        <p>Demo catalog—filter by genre or search by title and host.</p>
+        <p>Filter by genre or search by title and host.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -110,7 +117,7 @@
         <button class="filter" type="button" data-filter="Culture" aria-pressed="false">Culture</button>
         <button class="filter" type="button" data-filter="Science" aria-pressed="false">Science</button>
         <button class="filter" type="button" data-filter="News" aria-pressed="false">News</button>
-        <input class="search" type="search" placeholder="Filter shows…" aria-label="Filter shows">
+        <input class="search" type="search" placeholder="Filter shows" aria-label="Filter shows">
       </div>
       <div class="grid collection">
         <article class="show-card" data-search="Ship It Weekly Technology engineering Subra Poluru" data-category="Technology">
@@ -211,16 +218,16 @@
         </article>
         <p class="empty" hidden>No shows match your search.</p>
       </div>
-      <p class="cast-disclaimer">Demo app only. Shows, episodes, and playback are sample content—not a live podcast service.</p>
+      <p class="cast-disclaimer">Sample catalog only. Shows, episodes, and playback stay on this page and are not a live podcast service.</p>
     </section>
 
     <section id="episodes" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">NEW EPISODES</p>
-          <h2>Fresh in your feed.</h2>
+          <p class="eyebrow">EPISODES</p>
+          <h2>Four sample episodes</h2>
         </div>
-        <p>Tap play for a demo ambient preview—no account required.</p>
+        <p>Play starts a local preview tone. No account is required.</p>
       </div>
       <div class="episode-list collection">
         <article class="episode-row" data-search="Roadmaps without drama Ship It Weekly Technology">
@@ -262,31 +269,31 @@
     <section id="curated" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">CURATED</p>
-          <h2>Lists for every mood.</h2>
+          <p class="eyebrow">LISTS</p>
+          <h2>Three sample lists</h2>
         </div>
-        <p>Editor picks—search applies; genre filters do not hide these lists.</p>
+        <p>Search applies to these lists. Genre filters leave them visible.</p>
       </div>
       <div class="grid collection">
         <article class="guide-card" data-search="Commute under 20 minutes playlist Curated">
           <span class="doc-icon" aria-hidden="true">🚇</span>
-          <p class="small">Playlist · 12 shows</p>
+          <p class="small">Sample list</p>
           <h3>Commute under 20</h3>
-          <p class="small">Quick listens for trains, buses, and school drop-off.</p>
+          <p class="small">Short sample titles for a train or bus ride.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Commute under 20" data-kind="View playlist">Open list</button>
         </article>
         <article class="guide-card" data-search="Founder interviews startup Curated">
           <span class="doc-icon" aria-hidden="true">🚀</span>
-          <p class="small">Playlist · 8 shows</p>
+          <p class="small">Sample list</p>
           <h3>Founder interviews</h3>
-          <p class="small">Honest stories from first idea to scale.</p>
+          <p class="small">Sample interview titles from the shows on this page.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Founder interviews" data-kind="View playlist">Open list</button>
         </article>
         <article class="guide-card" data-search="Wind down evening calm Curated">
           <span class="doc-icon" aria-hidden="true">🌙</span>
-          <p class="small">Playlist · 10 shows</p>
+          <p class="small">Sample list</p>
           <h3>Wind-down hour</h3>
-          <p class="small">Calm voices and slow stories before sleep.</p>
+          <p class="small">Slow sample titles for the end of the day.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Wind-down hour" data-kind="View playlist">Open list</button>
         </article>
         <p class="empty" hidden>No lists match your search.</p>
@@ -297,9 +304,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">CREATORS</p>
-          <h2>Hosts you’ll hear again.</h2>
+          <h2>Three sample hosts</h2>
         </div>
-        <p>Sample profiles for the discovery layout.</p>
+        <p>Sample profiles for the shows on this page.</p>
       </div>
       <div class="creator-grid">
         <article class="creator-card">
@@ -325,10 +332,10 @@
 
     <section class="banner cast-banner">
       <div>
-        <h2>Start your own show.</h2>
-        <p>Hosting tools, analytics, and distribution—demo signup only.</p>
+        <h2>Leave a host note</h2>
+        <p>The form keeps a note in this browser. Nothing is sent, and no show is published.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Creator application" data-kind="Contact team">Become a creator</button>
+      <button class="primary" type="button" data-action="modal" data-title="Host note" data-kind="Contact team">Keep a host note</button>
     </section>
   </main>
 
@@ -336,25 +343,25 @@
     <div class="container cast-footer-grid">
       <div class="cast-footer-brand">
         <span class="brand">Poluru Cast<span style="color:var(--brand)">.</span></span>
-        <p class="small">Podcast discovery app template. Shows, hosts, and episodes are fictional demo content.</p>
+        <p class="small">Fictional podcast page. The six sample shows and local follows stay on this page.</p>
       </div>
       <div class="cast-footer-links">
-        <p class="footer-label">App</p>
+        <p class="footer-label">Page</p>
         <a href="#shows">Browse</a>
         <a href="#episodes">Episodes</a>
-        <a href="#curated">Curated</a>
+        <a href="#curated">Lists</a>
         <a href="#creators">Creators</a>
       </div>
       <div class="cast-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
-        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+        <p class="small">Designer and developer · Poluru Labs</p>
+        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio</a>
       </div>
     </div>
     <div class="container cast-footer-bottom">
       <span>© 2026 Poluru Cast</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
@@ -363,7 +370,7 @@
       <span class="cast-art cast-art-sm" aria-hidden="true">PC</span>
       <div>
         <strong class="cast-now-playing">Poluru Daily · Morning brief</strong>
-        <p class="small" style="margin:0">Demo preview · Subra &amp; Poluru</p>
+        <p class="small" style="margin:0">Local preview · Subra &amp; Poluru</p>
       </div>
     </div>
     <button class="primary cast-player-btn" type="button" data-action="play">▶ Play</button>
