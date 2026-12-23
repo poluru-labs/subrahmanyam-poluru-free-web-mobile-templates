@@ -85,7 +85,7 @@
   function showVisit(title) {
     openDialog(title, [
       paragraph("eyebrow", "VISIT DETAILS"),
-      paragraph("small", "Sample visit summary for this layout."),
+      paragraph("small", "Sample visit summary."),
       listItems([
         "Check-in: arrive with photo ID",
         "Insurance: bring a member card or portal screenshot",
