@@ -1,28 +1,41 @@
-# Folio
+# Folio — Job application tracker
 
-A responsive job-application tracker. Filter a sample board, move a role between stages, and add a follow-up that stays in the browser.
+Fictional search desk with six sample roles, four follow-up dates, and four stage columns. Brand color **#E94560**. Fonts: Roboto and Lato.
 
 ## Screenshot
 
 ![job-application-tracker full page preview](assets/images/tailwind-job-application-tracker-full-page.png)
 
-## Preview
+## Features
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/job-application-tracker/`.
+- Search and stage filters across the six sample roles
+- Five open roles and one passed role on the sample board
+- Four follow-up dates
+- Board cards and follow-up rows built as page nodes
+- Added roles stay in this browser; nothing is sent
+- Restore sample clears local roles
+- Author footer with [polurus.com](https://polurus.com)
 
-## Customize
+## Preview locally
 
-- `index.html`: page structure and sample copy.
-- `assets/css/style.css`: focus, motion, and the headline underline.
-- `assets/js/script.js`: the board, filters, and the add form. Sample roles live in the script.
-- Brand color: `#E94560`. Fonts: Roboto and Lato.
+From the repository root:
 
-No install step. Tailwind loads in the browser. Internet access is needed for Tailwind, icons, and Google Fonts.
+```bash
+python3 -m http.server 8080
+```
 
-## Demo behavior
+Open: `http://127.0.0.1:8080/web/tailwind/job-application-tracker/`
 
-Companies, stages, and dates are fictional. Added roles are saved in this browser only and are not sent. Restore sample clears them.
+## Files
 
-## Attribution
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure, sample desk, and add form |
+| `assets/css/style.css` | Focus, motion, and form validation |
+| `assets/js/script.js` | Board, filters, follow-ups, and local roles |
 
-Author: [Subrahmanyam Poluru](https://polurus.com)
+## Author
+
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
+
+Free for personal and commercial use. The companies, dates, and stages are fictional. This template is not a job board. Added roles stay in this browser and do not submit an application.
