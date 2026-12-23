@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Legal — Legal case management</title>
-  <meta name="description" content="Manage matters, clients, deadlines, and documents in one calm workspace.">
+  <title>Poluru Legal — Five sample matters and three client cards</title>
+  <meta name="description" content="Fictional case desk with five sample matters, three deadline rows, four board cards, and a local matter note.">
   <meta name="theme-color" content="#41A67E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,32 +48,32 @@
       <div class="dash-heading">
         <div>
           <p class="eyebrow">LEGAL CASE MANAGEMENT</p>
-          <h1>Matters under control.</h1>
-          <p>Track cases, deadlines, and client work—organized for clarity from intake to resolution.</p>
+          <h1>Five sample matters on this docket</h1>
+          <p>Poluru Legal is a fictional case desk. Search the five sample matters, open the three client cards, and leave a local matter note. Nothing is filed with a court.</p>
         </div>
-        <button class="secondary" type="button" data-action="export">Export docket ↗</button>
+        <button class="secondary" type="button" data-action="export">Export docket table</button>
       </div>
 
       <div class="stats" id="overview">
         <article class="stat">
-          <span class="small">Active matters</span>
-          <div class="metric">34</div>
-          <span class="trend">6 new this quarter</span>
+          <span class="small">Sample matters</span>
+          <div class="metric">5</div>
+          <span class="trend">On this docket</span>
         </article>
         <article class="stat">
-          <span class="small">Deadlines this week</span>
-          <div class="metric">7</div>
-          <span class="trend">2 hearings scheduled</span>
+          <span class="small">Deadline rows</span>
+          <div class="metric">3</div>
+          <span class="trend">On this page</span>
         </article>
         <article class="stat">
-          <span class="small">Open tasks</span>
-          <div class="metric">42</div>
-          <span class="trend">12 assigned to you</span>
+          <span class="small">Board cards</span>
+          <div class="metric">4</div>
+          <span class="trend">Intake, discovery, resolution</span>
         </article>
         <article class="stat">
-          <span class="small">Billable hours (MTD)</span>
-          <div class="metric">186</div>
-          <span class="trend">On pace with target</span>
+          <span class="small">Client cards</span>
+          <div class="metric">3</div>
+          <span class="trend">On this page</span>
         </article>
       </div>
 
@@ -81,10 +81,10 @@
         <section class="panel" id="calendar">
           <div class="panel-head">
             <div>
-              <h3>Upcoming deadlines</h3>
-              <p>Next seven days</p>
+              <h3>Three sample deadlines</h3>
+              <p>Next dates on this page</p>
             </div>
-            <button class="text-button" type="button" data-action="modal" data-title="Full calendar" data-kind="View calendar">View all</button>
+            <button class="text-button" type="button" data-action="modal" data-title="Three sample deadlines" data-kind="View calendar">View dates</button>
           </div>
           <ul class="deadline-list">
             <li>
@@ -117,31 +117,31 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Workload by stage</h3>
-              <p>Matter pipeline</p>
+              <h3>Sample stages</h3>
+              <p>Five rows on the docket</p>
             </div>
           </div>
-          <div class="stock-card legal-dash" style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px">
-            <div class="fulfillment-row" style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:var(--muted)">
-              <span>Intake &amp; assessment</span>
-              <strong style="color:var(--ink);font-family:Roboto,sans-serif">8</strong>
-            </div>
-            <div class="progress" style="--progress:24%"><span></span></div>
-            <div class="fulfillment-row" style="display:flex;justify-content:space-between;margin:16px 0 10px;font-size:13px;color:var(--muted)">
+          <div class="stock-card">
+            <div class="fulfillment-row">
               <span>Discovery</span>
-              <strong style="color:var(--ink);font-family:Roboto,sans-serif">14</strong>
+              <strong>1 matter</strong>
             </div>
-            <div class="progress" style="--progress:41%"><span></span></div>
-            <div class="fulfillment-row" style="display:flex;justify-content:space-between;margin:16px 0 10px;font-size:13px;color:var(--muted)">
-              <span>Pre-trial / hearing</span>
-              <strong style="color:var(--ink);font-family:Roboto,sans-serif">7</strong>
+            <div class="progress" style="--progress:20%"><span></span></div>
+            <div class="fulfillment-row">
+              <span>Hearing</span>
+              <strong>1 matter</strong>
             </div>
-            <div class="progress" style="--progress:21%"><span></span></div>
-            <div class="fulfillment-row" style="display:flex;justify-content:space-between;margin:16px 0 10px;font-size:13px;color:var(--muted)">
-              <span>Closed (YTD)</span>
-              <strong style="color:var(--ink);font-family:Roboto,sans-serif">22</strong>
+            <div class="progress" style="--progress:20%"><span></span></div>
+            <div class="fulfillment-row">
+              <span>Active</span>
+              <strong>2 matters</strong>
             </div>
-            <div class="progress" style="--progress:65%"><span></span></div>
+            <div class="progress" style="--progress:40%"><span></span></div>
+            <div class="fulfillment-row">
+              <span>Closed</span>
+              <strong>1 matter</strong>
+            </div>
+            <div class="progress" style="--progress:20%"><span></span></div>
           </div>
         </section>
       </div>
@@ -149,10 +149,10 @@
       <section class="panel" id="matters">
         <div class="panel-head">
           <div>
-            <h3>Matter docket</h3>
-            <p>Search and filter active cases</p>
+            <h3>Five sample matters</h3>
+            <p>Search and filter the docket</p>
           </div>
-          <button class="primary" type="button" data-action="modal" data-title="Open new matter" data-kind="New matter">New matter</button>
+          <button class="primary" type="button" data-action="modal" data-title="Local matter note" data-kind="New matter">Leave a matter note</button>
         </div>
         <div class="filters">
           <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -212,14 +212,14 @@
           </table>
           <p class="empty" hidden>No matters match your search.</p>
         </div>
-        <p class="legal-disclaimer">Demo template only. Not legal advice. Fictional clients and matters for layout purposes.</p>
+        <p class="legal-disclaimer">Sample desk only. This template is not legal advice. The matters, clients, and dates are fictional.</p>
       </section>
 
       <section class="panel" id="overview-board">
         <div class="panel-head">
           <div>
-            <h3>Matter board</h3>
-            <p>Drag-free demo columns—use move to advance a card</p>
+            <h3>Four sample board cards</h3>
+            <p>Advance moves a card on this page only</p>
           </div>
         </div>
         <div class="kanban" id="matters-kanban">
@@ -230,14 +230,14 @@
               <h3>Trademark review</h3>
               <p class="small">Received Oct 24 · Conflict check pending</p>
               <span class="badge">Intake</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
             <article class="job-card">
               <div class="person"><span class="profile">A</span><strong>Atlas vendor claim</strong></div>
               <h3>Commercial assessment</h3>
               <p class="small">Received Oct 25 · Awaiting retainer</p>
               <span class="badge">Intake</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
           </section>
           <section class="kanban-column" data-stage="Discovery">
@@ -247,7 +247,7 @@
               <h3>Poluru v. Harbor LLC</h3>
               <p class="small">Document production · Due Oct 27</p>
               <span class="badge">Discovery</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
           </section>
           <section class="kanban-column" data-stage="Resolution">
@@ -266,27 +266,27 @@
       <section class="panel" id="clients">
         <div class="panel-head">
           <div>
-            <h3>Key clients</h3>
-            <p>Relationships on active matters</p>
+            <h3>Three client cards</h3>
+            <p>Sample relationships on this page</p>
           </div>
         </div>
         <div class="client-grid">
           <article class="client-card">
             <span class="profile" aria-hidden="true">P</span>
             <h3>Poluru Holdings</h3>
-            <p class="small">3 active matters · Corporate &amp; litigation</p>
+            <p class="small">Listed on the sample docket</p>
             <button class="text-button" type="button" data-action="modal" data-title="Poluru Holdings" data-kind="View client">Client profile</button>
           </article>
           <article class="client-card">
             <span class="profile" aria-hidden="true">S</span>
             <h3>Subra Digital</h3>
-            <p class="small">2 active matters · Commercial disputes</p>
+            <p class="small">Listed on the sample docket</p>
             <button class="text-button" type="button" data-action="modal" data-title="Subra Digital" data-kind="View client">Client profile</button>
           </article>
           <article class="client-card">
             <span class="profile" aria-hidden="true">S</span>
             <h3>Subbu Family Trust</h3>
-            <p class="small">1 active matter · Estate planning</p>
+            <p class="small">Listed on the sample docket</p>
             <button class="text-button" type="button" data-action="modal" data-title="Subbu Family Trust" data-kind="View client">Client profile</button>
           </article>
         </div>
@@ -297,7 +297,7 @@
       <div class="legal-footer-grid">
         <div>
           <span class="brand">Poluru Legal<span style="color:var(--brand)">.</span></span>
-          <p class="small" style="margin-top:12px">Legal case management template. Clients, matters, and deadlines are fictional demo content.</p>
+          <p class="small" style="margin-top:12px">Fictional case desk. The five matters, three clients, and four board cards are sample content.</p>
         </div>
         <div class="legal-footer-links">
           <p class="footer-label">Workspace</p>
@@ -309,13 +309,13 @@
         <div>
           <p class="footer-label">Author</p>
           <p><strong>Subrahmanyam Poluru</strong></p>
-          <p class="small">Designer &amp; developer · Poluru Labs</p>
+          <p class="small">Designer and developer · Poluru Labs</p>
           <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
         </div>
       </div>
       <div class="legal-footer-bottom">
         <span>© 2026 Poluru Legal</span>
-        <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+        <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
       </div>
     </footer>
   </div>
