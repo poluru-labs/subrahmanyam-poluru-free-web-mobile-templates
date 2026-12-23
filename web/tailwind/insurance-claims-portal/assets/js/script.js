@@ -1,58 +1,365 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');const statusFilters=['Open','In review','Closed'];items.forEach(item=>{const cat=item.dataset.category;const statusOk=!cat||filter==='All'||(statusFilters.includes(filter)?cat===filter:true);const match=statusOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#claim-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.claims-lookup')?.addEventListener('submit',event=>{event.preventDefault();const q=$('#claim-search')?.value?.trim();if(q)toast('Demo lookup for “'+q+'”. No live claim system connected.');search()});
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1].textContent=`${n} / ${bs.length}`;const pct=Math.round(n/bs.length*100);$('.ring strong').textContent=pct+'%';$('.ring').style.background=`conic-gradient(var(--brand) 0 ${pct}%,var(--soft) ${pct}% 100%)`}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart').setAttribute('aria-label',event.target.value+' monthly activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx.suspend()}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach((f,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.025;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true}const b=$('[data-action="play"]');if(b)b.textContent=playing?'Ⅱ Pause':'▶ Play'}catch{toast('Audio is unavailable in this browser.')}}
-function localForm(title,kind){const isBooking=/Book|Reserve|Meet|Plan/.test(kind);show(title,`<p class="small">${isBooking?'Choose a preferred date and leave your details.':'Leave your details and a short note.'} This template saves a demo request in this browser; nothing is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label>${isBooking?'<label>Preferred date<input type="date" name="date" min="'+new Date().toLocaleDateString('en-CA')+'" required></label>':''}<label>Your note<textarea name="note" placeholder="Tell us a little more…" maxlength="2000"></textarea></label><button class="primary" type="submit">Save demo request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({title,...data});if(write('requests',requests)){dialog.close();toast('Demo request saved in this browser. Nothing was sent.')}else toast('Browser storage is unavailable. Your request has not been saved.')})}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='At offer stage ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Opportunity moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play()}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Metric,Value\n'+$$('.stat').map(n=>'"'+$('.small',n).textContent+'","'+$('.metric',n).textContent+'"').join('\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='View claim'){show(title,'<p class="eyebrow">CLAIM SUMMARY</p><p class="small">Demo claim file · Adjuster: Poluru · Policy PL-8842</p><h3>Recent activity</h3><ul><li>Oct 22 — Photos and repair estimate uploaded</li><li>Oct 24 — Adjuster requested additional angle photos</li><li>Oct 26 — Review in progress</li></ul><button class="primary" type="button" data-action="modal" data-title="Upload for '+esc(title)+'" data-kind="Upload docs">Upload documents</button><p class="small">No real claim data or payments in this template.</p>')}
-else if(kind==='View guide'){show(title,'<p class="small">Guide preview for the demo portal.</p><p>Replace with your carrier’s official checklists and policy language. This template shows structure only.</p><ul><li>Before you file</li><li>What to gather</li><li>After you submit</li></ul>')}
-else if(kind==='Upload docs'){show(title,'<p class="small">Document upload is simulated.</p><label class="row"><input type="file" disabled><span>Choose files (disabled in demo)</span></label><p class="small">In production, connect secure storage and virus scanning.</p>')}
-else if(kind==='File claim'||kind==='Contact support'){localForm(title,kind==='File claim'?'File claim':'Contact support')}
-else if(kind==='Play mix'){if($('#track-name'))$('#track-name').textContent=title;if(!playing)await play();toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart)){b.textContent='Added ✓';toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo order.')}else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='View property'||kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='View property'?'A thoughtfully maintained property with bright shared spaces, a welcoming community, and a dedicated team. Your property contact is Subra.':kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else localForm(title,kind)}
-});
-totals();
+/**
+ * Poluru Claims — Insurance claims portal
+ * Three sample claims, six sample guides, and a local claim note
+ */
+(function () {
+  "use strict";
+
+  const storageKey = "poluru:insurance-claims-portal:";
+
+  const claims = {
+    "CLM-2026-1842": {
+      type: "Auto",
+      status: "In review",
+      filed: "Oct 20, 2026",
+      note: "Minor collision. Sample photos and a repair estimate are on this claim.",
+      activity: [
+        "Oct 20 — Report submitted",
+        "Oct 22 — Documents received",
+        "Oct 26 — Adjuster review in progress"
+      ]
+    },
+    "CLM-2026-1798": {
+      type: "Home",
+      status: "Open",
+      filed: "Oct 12, 2026",
+      note: "Water damage in a sample kitchen. Waiting on the first inspection note.",
+      activity: [
+        "Oct 12 — Report submitted",
+        "Oct 14 — Photos added to the sample file"
+      ]
+    },
+    "CLM-2026-1602": {
+      type: "Auto",
+      status: "Closed",
+      filed: "Aug 3, 2026",
+      note: "Glass replacement. Sample file closed after the repair note.",
+      activity: [
+        "Aug 3 — Report submitted",
+        "Aug 8 — Repair note received",
+        "Aug 12 — Sample file closed"
+      ]
+    }
+  };
+
+  const guides = {
+    "After an accident": [
+      "Photograph the vehicles and the scene.",
+      "Call police when the sample checklist asks for a report.",
+      "Keep the claim number on this page."
+    ],
+    "Home damage first steps": [
+      "Limit further loss where it is safe to do so.",
+      "Photograph the damage before cleanup.",
+      "Keep receipts for temporary repairs."
+    ],
+    "Uploading documents": [
+      "Use clear photos of the damage.",
+      "PDF and image files are the sample types on this page.",
+      "Nothing is uploaded to a carrier from this template."
+    ],
+    "Deductibles and coverage": [
+      "A deductible is the sample amount you pay first.",
+      "Rental coverage is listed on the sample policy card.",
+      "Read the sample policy language before treating this as coverage."
+    ],
+    "Health claim basics": [
+      "Keep the sample explanation of benefits.",
+      "Note whether the visit is in or out of network.",
+      "This page does not submit a health claim."
+    ],
+    "Working with your adjuster": [
+      "Include the claim number in every note.",
+      "List the photos you already added.",
+      "The support form on this page stays in the browser."
+    ]
+  };
+
+  function readStore(name, fallback) {
+    try {
+      const raw = localStorage.getItem(storageKey + name);
+      return raw == null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeStore(name, value) {
+    try {
+      localStorage.setItem(storageKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function showToast(message) {
+    document.querySelector(".toast")?.remove();
+    const note = document.createElement("div");
+    note.className = "toast";
+    note.setAttribute("role", "status");
+    note.textContent = message;
+    document.body.append(note);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => note.remove(), 4500);
+  }
+
+  const dialog = document.querySelector("dialog");
+  const dialogTitle = document.getElementById("dialog-title");
+  const dialogBody = document.getElementById("dialog-body");
+
+  function openDialog(title, nodes) {
+    dialogTitle.textContent = title;
+    dialogBody.replaceChildren(...nodes);
+    dialog.showModal();
+  }
+
+  document.querySelector(".close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const outside =
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom;
+    if (outside) dialog.close();
+  });
+
+  function paragraph(className, text) {
+    const node = document.createElement("p");
+    if (className) node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  function listItems(items) {
+    const list = document.createElement("ul");
+    items.forEach((item) => {
+      const row = document.createElement("li");
+      row.textContent = item;
+      list.append(row);
+    });
+    return list;
+  }
+
+  function field(labelText, input) {
+    const label = document.createElement("label");
+    label.append(document.createTextNode(labelText), input);
+    return label;
+  }
+
+  function claimIdFromTitle(title) {
+    const match = String(title).match(/CLM-\d{4}-\d{4}/);
+    return match ? match[0] : "";
+  }
+
+  function showClaim(title) {
+    const id = claimIdFromTitle(title);
+    const claim = claims[id];
+    const nodes = [
+      paragraph("eyebrow", "CLAIM NOTE"),
+      paragraph("small", "Sample claim file. Policy PL-8842. Adjuster: Poluru.")
+    ];
+    if (claim) {
+      nodes.push(paragraph("", claim.type + " · " + claim.status + " · Filed " + claim.filed));
+      nodes.push(paragraph("", claim.note));
+      nodes.push(listItems(claim.activity));
+    } else {
+      nodes.push(paragraph("", "This sample claim is one of the three rows on the page."));
+    }
+    const upload = document.createElement("button");
+    upload.className = "primary";
+    upload.type = "button";
+    upload.textContent = "Leave a document note";
+    upload.addEventListener("click", () => showLocalForm("Document note for " + (id || title), "upload"));
+    nodes.push(upload);
+    nodes.push(paragraph("small", "No claim is filed and no payment is sent from this page."));
+    openDialog(title, nodes);
+  }
+
+  function showGuide(title) {
+    const steps = guides[title] || [
+      "Read the sample checklist.",
+      "Gather the notes listed on this page.",
+      "Nothing is filed with a carrier."
+    ];
+    openDialog(title, [
+      paragraph("small", "Sample guide for this portal."),
+      listItems(steps),
+      paragraph("small", "Replace this copy with your own checklists if you reuse the layout.")
+    ]);
+  }
+
+  function showLocalForm(title, kind) {
+    const form = document.createElement("form");
+    form.id = "request-form";
+    form.noValidate = true;
+
+    const name = document.createElement("input");
+    name.name = "name";
+    name.autocomplete = "name";
+    name.required = true;
+    name.maxLength = 100;
+
+    const email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.autocomplete = "email";
+    email.required = true;
+
+    const note = document.createElement("textarea");
+    note.name = "note";
+    note.maxLength = 2000;
+
+    const submit = document.createElement("button");
+    submit.className = "primary";
+    submit.type = "submit";
+    submit.textContent = "Keep this note";
+
+    form.append(
+      field("Your name", name),
+      field("Email address", email),
+      field("Your note", note),
+      submit
+    );
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const notes = readStore("claim-notes", []);
+      notes.push(title);
+      if (writeStore("claim-notes", notes)) {
+        dialog.close();
+        const message = kind === "support"
+          ? "Local support note kept in this browser. Nothing was sent."
+          : kind === "upload"
+            ? "Local document note kept in this browser. Nothing was uploaded."
+            : "Local claim note kept in this browser. Nothing was filed.";
+        showToast(message);
+      } else {
+        showToast("Browser storage is unavailable. The note was not kept.");
+      }
+    });
+
+    const intro = kind === "support"
+      ? "Leave a name, email, and note. The form stays in this browser. Nothing is sent to member services."
+      : kind === "upload"
+        ? "Leave a name, email, and note about the documents. Nothing is uploaded to a carrier."
+        : "Leave a name, email, and note. The form stays in this browser. Nothing is filed with a carrier.";
+
+    openDialog(title, [paragraph("small", intro), form]);
+  }
+
+  let filter = "All";
+  const searchInputs = Array.from(document.querySelectorAll(".search"));
+  const items = Array.from(document.querySelectorAll("[data-search]"));
+
+  function currentQuery() {
+    const filled = searchInputs.find((input) => input.value.trim());
+    return (filled?.value || "").trim().toLowerCase();
+  }
+
+  function applySearch() {
+    const query = currentQuery();
+    items.forEach((item) => {
+      const category = item.dataset.category;
+      const statusOk = !category || filter === "All" || category === filter;
+      const queryOk = !query || (item.dataset.search || "").toLowerCase().includes(query);
+      item.hidden = !(statusOk && queryOk);
+    });
+    document.querySelectorAll(".empty").forEach((empty) => {
+      const scope = empty.closest(".collection");
+      if (!scope) return;
+      const visible = Array.from(scope.querySelectorAll("[data-search]")).filter((el) => !el.hidden).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      filter = button.dataset.filter || "All";
+      document.querySelectorAll("[data-filter]").forEach((tab) => {
+        const on = tab === button;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-pressed", String(on));
+      });
+      applySearch();
+    });
+  });
+
+  searchInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      searchInputs.forEach((other) => {
+        if (other !== input) other.value = input.value;
+      });
+      applySearch();
+    });
+  });
+
+  document.querySelector(".claims-lookup")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applySearch();
+    document.getElementById("claims")?.scrollIntoView({ block: "start" });
+  });
+
+  function exportClaims() {
+    const rows = Array.from(document.querySelectorAll("table tr")).map((row) =>
+      Array.from(row.querySelectorAll("th, td"))
+        .map((cell) => '"' + cell.textContent.replace(/"/g, '""').trim() + '"')
+        .join(",")
+    );
+    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "poluru-claims.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Claims table kept as a CSV in this browser. Nothing was sent.");
+  }
+
+  const menuButton = document.querySelector('[data-action="menu"]');
+  const mobileNav = document.getElementById("mobile-nav");
+  menuButton?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    menuButton.setAttribute("aria-expanded", String(open));
+  });
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      menuButton?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.querySelectorAll('[data-action="export"]').forEach((button) => {
+    button.addEventListener("click", exportClaims);
+  });
+
+  document.querySelectorAll('[data-action="modal"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      const title = button.dataset.title || "Sample claim";
+      const kind = button.dataset.kind || "";
+      if (kind === "View claim") {
+        showClaim(title);
+        return;
+      }
+      if (kind === "View guide") {
+        showGuide(title);
+        return;
+      }
+      if (kind === "Contact support") {
+        showLocalForm(title, "support");
+        return;
+      }
+      showLocalForm(title, "claim");
+    });
+  });
 })();
