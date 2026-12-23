@@ -1,61 +1,370 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-const listingFilters=['Buy','Rent','New'];
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');items.forEach(item=>{const cat=item.dataset.category;const typeOk=!cat||filter==='All'||(listingFilters.includes(filter)?cat===filter:true);const match=typeOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#listing-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.estate-search')?.addEventListener('submit',event=>{event.preventDefault();search();const q=$('#listing-search')?.value?.trim();if(q)toast('Showing listings near “'+q+'”.')});
-function tourForm(title){show(title,`<p class="small">Request a demo tour for <strong>${esc(title)}</strong>. Saves in this browser only—no calendar or email is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label><label>Preferred date<input type="date" name="date" min="${new Date().toLocaleDateString('en-CA')}" required></label><label>Tour type<select name="type"><option>In-person</option><option>Video walkthrough</option></select></label><label>Your note<textarea name="note" placeholder="Best time to reach you…" maxlength="2000"></textarea></label><button class="primary" type="submit">Save tour request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({listing:title,...data});if(write('requests',requests)){dialog.close();toast('Demo tour request saved. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-function localForm(title){show(title,`<p class="small">Leave your details and a short note. This template saves a demo request in this browser; nothing is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label><label>Your note<textarea name="note" placeholder="Tell us about your timeline…" maxlength="2000"></textarea></label><button class="primary" type="submit">Save demo request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({title,...data});if(write('requests',requests)){dialog.close();toast('Demo request saved in this browser. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1].textContent=`${n} / ${bs.length}`;const pct=Math.round(n/bs.length*100);$('.ring strong').textContent=pct+'%';$('.ring').style.background=`conic-gradient(var(--brand) 0 ${pct}%,var(--soft) ${pct}% 100%)`}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart').setAttribute('aria-label',event.target.value+' monthly activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx.suspend()}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach((f,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.025;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true}const b=$('[data-action="play"]');if(b)b.textContent=playing?'Ⅱ Pause':'▶ Play'}catch{toast('Audio is unavailable in this browser.')}}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='At offer stage ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Opportunity moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play()}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Listing,Status\nDemo,OK';const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='View property'){show(title,'<p class="eyebrow">LISTING DETAIL</p><p class="small">Demo property · Agent: Subra Poluru · Poluru Homes</p><h3>Highlights</h3><ul><li>Updated kitchen &amp; primary suite</li><li>Two-car garage · fenced yard</li><li>Walk score 78 · schools nearby</li></ul><button class="primary" type="button" data-action="modal" data-title="'+esc(title)+'" data-kind="Schedule tour">Schedule tour</button><p class="small">Sample content for this template. Not an MLS feed.</p>')}
-else if(kind==='Schedule tour')tourForm(title)
-else if(kind==='View saved'){const labels=read('favorites',[]);show(title,labels.length?'<p class="small">Homes you saved with ♥ in this browser.</p><ul>'+labels.map(x=>'<li>'+esc(x.replace(/^Save /,''))+'</li>').join('')+'</ul>':'<p class="small">No saved homes yet. Tap ♡ on a listing to save it here.</p>')}
-else if(kind==='View neighborhood'){show(title,'<p class="small">Neighborhood guide preview.</p><p>Replace with local market data, school ratings, and commute maps. This template shows structure only.</p><ul><li>Overview &amp; vibe</li><li>Housing stock</li><li>Transit &amp; amenities</li></ul>')}
-else if(kind==='Contact agent')localForm(title)
-else if(kind==='Play mix'){if($('#track-name'))$('#track-name').textContent=title;if(!playing)await play();toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart))toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo cart.');else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else localForm(title)}
-});
-totals();
+/**
+ * Poluru Homes — real estate listings page
+ */
+(function () {
+  "use strict";
+
+  var storeKey = "poluru:real-estate-listings:";
+  var dialog = document.querySelector("dialog");
+  var dialogTitle = document.getElementById("dialog-title");
+  var dialogBody = document.getElementById("dialog-body");
+  var toastTimer;
+  var filter = "All";
+  var listingFilters = ["Buy", "Rent", "New"];
+
+  function read(name, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function toast(message) {
+    document.querySelector(".toast")?.remove();
+    var node = document.createElement("div");
+    node.className = "toast";
+    node.setAttribute("role", "status");
+    node.textContent = message;
+    document.body.append(node);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      node.remove();
+    }, 4500);
+  }
+
+  function addText(parent, tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showDialog(title) {
+    if (dialogTitle) dialogTitle.textContent = title;
+    if (dialogBody) dialogBody.replaceChildren();
+    dialog?.showModal();
+  }
+
+  function searchValue() {
+    var hero = document.getElementById("listing-search");
+    var filterInput = document.querySelector(".filters .search");
+    return ((hero && hero.value) || (filterInput && filterInput.value) || "").trim().toLowerCase();
+  }
+
+  function search() {
+    var query = searchValue();
+    document.querySelectorAll("[data-search]").forEach(function (item) {
+      var category = item.getAttribute("data-category");
+      var typeOk = !category || filter === "All" || (listingFilters.indexOf(filter) >= 0 ? category === filter : true);
+      var haystack = (item.getAttribute("data-search") || "").toLowerCase();
+      item.hidden = !(typeOk && haystack.indexOf(query) >= 0);
+    });
+    document.querySelectorAll(".empty").forEach(function (empty) {
+      var scope = empty.closest(".collection");
+      if (!scope) return;
+      var visible = Array.prototype.filter.call(scope.querySelectorAll("[data-search]"), function (el) {
+        return !el.hidden;
+      }).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  function field(form, labelText, control) {
+    var label = document.createElement("label");
+    label.append(document.createTextNode(labelText), control);
+    form.append(label);
+  }
+
+  function keepNoteForm(title, intro, submitLabel, successTitle) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", intro);
+    var form = document.createElement("form");
+    form.id = "request-form";
+    form.noValidate = true;
+
+    var name = document.createElement("input");
+    name.name = "name";
+    name.autocomplete = "name";
+    name.required = true;
+    name.maxLength = 100;
+    field(form, "Your name", name);
+
+    var email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.autocomplete = "email";
+    email.required = true;
+    field(form, "Email address", email);
+
+    var note = document.createElement("textarea");
+    note.name = "note";
+    note.maxLength = 2000;
+    field(form, "Your note", note);
+
+    var submit = document.createElement("button");
+    submit.className = "primary";
+    submit.type = "submit";
+    submit.textContent = submitLabel;
+    form.append(submit);
+    dialogBody.append(form);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form));
+      var requests = read("requests", []);
+      requests.push({ title: title, name: data.name, email: data.email, note: data.note });
+      if (write("requests", requests)) {
+        dialog.close();
+        toast(successTitle);
+      } else {
+        toast("Browser storage is unavailable.");
+      }
+    });
+  }
+
+  function tourForm(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "The tour note stays in this browser. Nothing is booked, and no agent is contacted.");
+    var form = document.createElement("form");
+    form.id = "request-form";
+    form.noValidate = true;
+
+    var name = document.createElement("input");
+    name.name = "name";
+    name.autocomplete = "name";
+    name.required = true;
+    name.maxLength = 100;
+    field(form, "Your name", name);
+
+    var email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.autocomplete = "email";
+    email.required = true;
+    field(form, "Email address", email);
+
+    var date = document.createElement("input");
+    date.type = "date";
+    date.name = "date";
+    date.required = true;
+    date.min = new Date().toLocaleDateString("en-CA");
+    field(form, "Preferred date", date);
+
+    var type = document.createElement("select");
+    type.name = "type";
+    ["In-person", "Video walkthrough"].forEach(function (label) {
+      var option = document.createElement("option");
+      option.textContent = label;
+      type.append(option);
+    });
+    field(form, "Tour type", type);
+
+    var note = document.createElement("textarea");
+    note.name = "note";
+    note.maxLength = 2000;
+    field(form, "Your note", note);
+
+    var submit = document.createElement("button");
+    submit.className = "primary";
+    submit.type = "submit";
+    submit.textContent = "Keep this tour note";
+    form.append(submit);
+    dialogBody.append(form);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form));
+      var requests = read("requests", []);
+      requests.push({
+        listing: title,
+        name: data.name,
+        email: data.email,
+        date: data.date,
+        type: data.type,
+        note: data.note
+      });
+      if (write("requests", requests)) {
+        dialog.close();
+        toast("Tour note kept in this browser. Nothing was booked.");
+      } else {
+        toast("Browser storage is unavailable.");
+      }
+    });
+  }
+
+  function showProperty(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "eyebrow", "LISTING DETAIL");
+    addText(dialogBody, "p", "small", "Sample listing on Poluru Homes");
+    addText(dialogBody, "h3", "", "Notes on this card");
+    var list = document.createElement("ul");
+    ["Sample rooms and size are listed on the card", "Sample price is labeled on the card", "This page has no live MLS feed"].forEach(function (item) {
+      addText(list, "li", "", item);
+    });
+    dialogBody.append(list);
+    var tour = document.createElement("button");
+    tour.className = "primary";
+    tour.type = "button";
+    tour.setAttribute("data-action", "modal");
+    tour.setAttribute("data-title", title);
+    tour.setAttribute("data-kind", "Keep tour note");
+    tour.textContent = "Keep a tour note";
+    dialogBody.append(tour);
+  }
+
+  function showSaved(title) {
+    showDialog(title);
+    var labels = read("favorites", []);
+    if (labels.length) {
+      addText(dialogBody, "p", "small", "Homes you saved with a heart in this browser.");
+      var list = document.createElement("ul");
+      labels.forEach(function (label) {
+        addText(list, "li", "", String(label).replace(/^Save /, ""));
+      });
+      dialogBody.append(list);
+    } else {
+      addText(dialogBody, "p", "small", "No saved homes yet. Use the heart on a listing to keep it here.");
+    }
+  }
+
+  function showNeighborhood(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "Sample neighborhood note on this page.");
+    addText(dialogBody, "p", "", title + " is one of the three sample notes on this board. There is no live market feed.");
+  }
+
+  document.querySelector(".close")?.addEventListener("click", function () {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener("click", function (event) {
+    if (event.target !== dialog) return;
+    var rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
+    }
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filter = btn.getAttribute("data-filter") || "All";
+      document.querySelectorAll("[data-filter]").forEach(function (other) {
+        other.classList.toggle("active", other === btn);
+        other.setAttribute("aria-pressed", String(other === btn));
+      });
+      search();
+    });
+  });
+
+  document.getElementById("listing-search")?.addEventListener("input", function (event) {
+    var filterInput = document.querySelector(".filters .search");
+    if (filterInput) filterInput.value = event.target.value;
+    search();
+  });
+
+  document.querySelector(".filters .search")?.addEventListener("input", function (event) {
+    var hero = document.getElementById("listing-search");
+    if (hero) hero.value = event.target.value;
+    search();
+  });
+
+  document.querySelector(".estate-search")?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    search();
+    var query = document.getElementById("listing-search")?.value.trim();
+    if (query) toast("Showing listings for “" + query + "”.");
+  });
+
+  var saved = read("favorites", []);
+  document.querySelectorAll(".favorite").forEach(function (btn) {
+    if (saved.indexOf(btn.getAttribute("aria-label")) >= 0) {
+      btn.setAttribute("aria-pressed", "true");
+      btn.textContent = "♥";
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+    var title = btn.getAttribute("data-title") || "";
+
+    if (action === "favorite") {
+      var active = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(active));
+      btn.textContent = active ? "♥" : "♡";
+      var all = Array.prototype.filter
+        .call(document.querySelectorAll(".favorite"), function (item) {
+          return item.getAttribute("aria-pressed") === "true";
+        })
+        .map(function (item) {
+          return item.getAttribute("aria-label");
+        });
+      if (!write("favorites", all)) toast("Saved for this visit; browser storage is unavailable.");
+      return;
+    }
+
+    if (action === "menu") {
+      var nav = document.getElementById("mobile-nav");
+      if (!nav) return;
+      var open = nav.hidden;
+      nav.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      return;
+    }
+
+    if (action !== "modal") return;
+    var kind = btn.getAttribute("data-kind") || "";
+
+    if (kind === "View property") {
+      showProperty(title);
+      return;
+    }
+
+    if (kind === "Keep tour note") {
+      tourForm(title);
+      return;
+    }
+
+    if (kind === "View saved") {
+      showSaved(title);
+      return;
+    }
+
+    if (kind === "View neighborhood") {
+      showNeighborhood(title);
+      return;
+    }
+
+    if (kind === "Contact agent") {
+      keepNoteForm(
+        title,
+        "The note stays in this browser. Nothing is sent, and no agent is contacted.",
+        "Keep this contact note",
+        "Contact note kept in this browser. Nothing was sent."
+      );
+    }
+  });
 })();
