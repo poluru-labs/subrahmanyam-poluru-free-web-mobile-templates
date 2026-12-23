@@ -1,58 +1,374 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-const statusFilters=['In transit','Out for delivery','Delivered','Exception'];
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');items.forEach(item=>{const cat=item.dataset.category;const statusOk=!cat||filter==='All'||(statusFilters.includes(filter)?cat===filter:true);const match=statusOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#track-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.logistics-lookup')?.addEventListener('submit',event=>{event.preventDefault();const q=$('#track-search')?.value?.trim();if(q)toast('Demo lookup for “'+q+'”. No live carrier API connected.');search()});
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1].textContent=`${n} / ${bs.length}`;const pct=Math.round(n/bs.length*100);$('.ring strong').textContent=pct+'%';$('.ring').style.background=`conic-gradient(var(--brand) 0 ${pct}%,var(--soft) ${pct}% 100%)`}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart').setAttribute('aria-label',event.target.value+' monthly activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx.suspend()}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach((f,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.025;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true}const b=$('[data-action="play"]');if(b)b.textContent=playing?'Ⅱ Pause':'▶ Play'}catch{toast('Audio is unavailable in this browser.')}}
-function localForm(title,kind){const isBooking=/Book|Reserve|Meet|Plan|Create|Shipment/.test(kind);show(title,`<p class="small">${isBooking?'Enter origin, destination, and contact details.':'Leave your details and a short note.'} This template saves a demo request in this browser; nothing is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label>${isBooking?'<label>Preferred ship date<input type="date" name="date" min="'+new Date().toLocaleDateString('en-CA')+'" required></label>':''}<label>Your note<textarea name="note" placeholder="Reference, SKU list, or special handling…" maxlength="2000"></textarea></label><button class="primary" type="submit">Save demo request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({title,...data});if(write('requests',requests)){dialog.close();toast('Demo request saved in this browser. Nothing was sent.')}else toast('Browser storage is unavailable. Your request has not been saved.')})}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='At offer stage ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Opportunity moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play()}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Metric,Value\n'+$$('.stat').map(n=>'"'+$('.small',n).textContent+'","'+$('.metric',n).textContent+'"').join('\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='View shipment'){show(title,'<p class="eyebrow">SHIPMENT DETAIL</p><p class="small">Demo tracking file · Ops: Poluru · Service: Ground</p><h3>Recent scans</h3><ul><li>Oct 25 — Picked up, Dallas origin facility</li><li>Oct 26 — Arrived Memphis sort, in transit</li><li>Oct 26 — Departed Memphis, en route to Chicago</li></ul><button class="primary" type="button" data-action="modal" data-title="Notify for '+esc(title)+'" data-kind="Create shipment">Request update</button><p class="small">No live carrier data or billing in this template.</p>')}
-else if(kind==='View guide'){show(title,'<p class="small">Resource preview for the demo tracker.</p><p>Replace with your carrier SOPs, WMS docs, and compliance checklists. This template shows structure only.</p><ul><li>Before you ship</li><li>At the dock</li><li>After delivery</li></ul>')}
-else if(kind==='Create shipment'||kind==='Contact support'){localForm(title,kind)}
-else if(kind==='Play mix'){if($('#track-name'))$('#track-name').textContent=title;if(!playing)await play();toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart)){b.textContent='Added ✓';toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo order.')}else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='View property'||kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='View property'?'A thoughtfully maintained property with bright shared spaces, a welcoming community, and a dedicated team. Your property contact is Subra.':kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else localForm(title,kind)}
-});
-totals();
+/**
+ * Poluru Track — Five sample shipments, six sample guides, and a local shipment note
+ */
+(function () {
+  "use strict";
+
+  const storageKey = "poluru:logistics-shipment-tracker:";
+
+  const shipments = {
+    "PLR-8842-Subra": {
+      route: "Dallas → Chicago",
+      carrier: "Poluru Freight",
+      status: "In transit",
+      eta: "Oct 27, 2026",
+      scans: [
+        "Oct 24 — Label created",
+        "Oct 25 — Picked up at Dallas hub",
+        "Oct 26 — In transit at Memphis sort"
+      ]
+    },
+    "PLR-9011-Subbu": {
+      route: "Austin → Denver",
+      carrier: "SwiftLine",
+      status: "Out for delivery",
+      eta: "Oct 26, 2026",
+      scans: [
+        "Oct 24 — Label created",
+        "Oct 25 — Left Austin hub",
+        "Oct 26 — Out for delivery in Denver"
+      ]
+    },
+    "PLR-7720-Poluru": {
+      route: "Seattle → Portland",
+      carrier: "Northwest Cargo",
+      status: "Delivered",
+      eta: "Oct 24, 2026",
+      scans: [
+        "Oct 22 — Label created",
+        "Oct 23 — In transit",
+        "Oct 24 — Delivered in Portland"
+      ]
+    },
+    "PLR-6602-Subra": {
+      route: "Miami → Customs hold",
+      carrier: "GlobalPost",
+      status: "Exception",
+      eta: "Pending",
+      scans: [
+        "Oct 23 — Label created",
+        "Oct 25 — Arrived Miami customs",
+        "Oct 26 — Sample hold listed on this board"
+      ]
+    },
+    "PLR-8103-Subbu": {
+      route: "Atlanta → Charlotte",
+      carrier: "Poluru Freight",
+      status: "In transit",
+      eta: "Oct 28, 2026",
+      scans: [
+        "Oct 25 — Label created",
+        "Oct 26 — Picked up at Atlanta hub",
+        "Oct 26 — In transit toward Charlotte"
+      ]
+    }
+  };
+
+  const guides = {
+    "Printing labels": [
+      "Choose ZPL or PDF for the sample printer.",
+      "Calibrate the printer before a reprint.",
+      "Reprint a damaged barcode from the sample label list."
+    ],
+    "Customs paperwork": [
+      "Keep a commercial invoice with the sample shipment.",
+      "List the HS code on the sample form.",
+      "Escalate a hold to a broker when the sample checklist asks."
+    ],
+    "Proof of delivery": [
+      "Capture a signature or a photo on the sample delivery note.",
+      "Record a failed delivery on the sample board.",
+      "This page does not collect a live POD."
+    ],
+    "SLA scorecards": [
+      "A sample on-time review is listed on the guide card.",
+      "Export the shipment table from this page.",
+      "No live carrier score is calculated here."
+    ],
+    "Reverse logistics": [
+      "Print a sample RMA label.",
+      "Inspect the returned item on the sample checklist.",
+      "Restock timing is listed as sample copy only."
+    ],
+    "Tracking webhooks": [
+      "A sample event payload is described on this guide.",
+      "Retries are listed as sample copy.",
+      "No webhook is sent from this template."
+    ]
+  };
+
+  function readStore(name, fallback) {
+    try {
+      const raw = localStorage.getItem(storageKey + name);
+      return raw == null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeStore(name, value) {
+    try {
+      localStorage.setItem(storageKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  let toastTimer;
+  function showToast(message) {
+    document.querySelector(".toast")?.remove();
+    const note = document.createElement("div");
+    note.className = "toast";
+    note.setAttribute("role", "status");
+    note.textContent = message;
+    document.body.append(note);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => note.remove(), 4500);
+  }
+
+  const dialog = document.querySelector("dialog");
+  const dialogTitle = document.getElementById("dialog-title");
+  const dialogBody = document.getElementById("dialog-body");
+
+  function openDialog(title, nodes) {
+    dialogTitle.textContent = title;
+    dialogBody.replaceChildren(...nodes);
+    dialog.showModal();
+  }
+
+  document.querySelector(".close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const outside =
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom;
+    if (outside) dialog.close();
+  });
+
+  function paragraph(className, text) {
+    const node = document.createElement("p");
+    if (className) node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  function listItems(items) {
+    const list = document.createElement("ul");
+    items.forEach((item) => {
+      const row = document.createElement("li");
+      row.textContent = item;
+      list.append(row);
+    });
+    return list;
+  }
+
+  function field(labelText, input) {
+    const label = document.createElement("label");
+    label.append(document.createTextNode(labelText), input);
+    return label;
+  }
+
+  function showShipment(title) {
+    const shipment = shipments[title];
+    const nodes = [
+      paragraph("eyebrow", "SHIPMENT DETAIL"),
+      paragraph("small", "Sample tracking row on this board.")
+    ];
+    if (shipment) {
+      nodes.push(listItems([
+        "Route: " + shipment.route,
+        "Carrier: " + shipment.carrier,
+        "Status: " + shipment.status,
+        "ETA: " + shipment.eta
+      ].concat(shipment.scans)));
+    } else {
+      nodes.push(paragraph("", "This sample shipment is one of the five rows on the page."));
+    }
+    const note = document.createElement("button");
+    note.className = "primary";
+    note.type = "button";
+    note.textContent = "Leave a shipment note";
+    note.addEventListener("click", () => showNoteForm("Note · " + title, true));
+    nodes.push(note);
+    nodes.push(paragraph("small", "No live carrier data is connected."));
+    openDialog(title, nodes);
+  }
+
+  function showGuide(title) {
+    openDialog(title, [
+      paragraph("small", "Sample guide on this page."),
+      listItems(guides[title] || ["This is one of the six sample guides."]),
+      paragraph("small", "Nothing is sent to a warehouse from this page.")
+    ]);
+  }
+
+  function showNoteForm(title, withDate) {
+    const form = document.createElement("form");
+    form.id = "request-form";
+    form.noValidate = true;
+
+    const name = document.createElement("input");
+    name.name = "name";
+    name.autocomplete = "name";
+    name.required = true;
+    name.maxLength = 100;
+
+    const email = document.createElement("input");
+    email.name = "email";
+    email.type = "email";
+    email.autocomplete = "email";
+    email.required = true;
+
+    const note = document.createElement("textarea");
+    note.name = "note";
+    note.maxLength = 2000;
+
+    const submit = document.createElement("button");
+    submit.className = "primary";
+    submit.type = "submit";
+    submit.textContent = "Keep this note";
+
+    const fields = [field("Your name", name), field("Email address", email)];
+    if (withDate) {
+      const date = document.createElement("input");
+      date.type = "date";
+      date.name = "date";
+      date.required = true;
+      fields.push(field("Preferred date", date));
+    }
+    fields.push(field("Your note", note), submit);
+    form.append(...fields);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const notes = readStore("shipment-notes", []);
+      notes.push(title);
+      if (writeStore("shipment-notes", notes)) {
+        dialog.close();
+        showToast("Local shipment note kept in this browser. Nothing was booked.");
+      } else {
+        showToast("Browser storage is unavailable. The note was not kept.");
+      }
+    });
+
+    openDialog(title, [
+      paragraph("small", "Leave a name, email, and note. The form stays in this browser. Nothing is booked with a carrier."),
+      form
+    ]);
+  }
+
+  let filter = "All";
+  const statusFilters = ["In transit", "Out for delivery", "Delivered", "Exception"];
+  const heroSearch = document.getElementById("track-search");
+  const tableSearch = document.querySelector(".filters .search");
+
+  function currentQuery() {
+    return ((heroSearch && heroSearch.value) || (tableSearch && tableSearch.value) || "").trim().toLowerCase();
+  }
+
+  function applySearch() {
+    const query = currentQuery();
+    document.querySelectorAll("[data-search]").forEach((item) => {
+      const category = item.dataset.category;
+      const statusOk = !category || filter === "All" || (statusFilters.includes(filter) ? category === filter : true);
+      const queryOk = !query || (item.dataset.search || "").toLowerCase().includes(query);
+      item.hidden = !(statusOk && queryOk);
+    });
+    document.querySelectorAll(".empty").forEach((empty) => {
+      const scope = empty.closest(".collection");
+      if (!scope) return;
+      const visible = Array.from(scope.querySelectorAll("[data-search]")).filter((el) => !el.hidden).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      filter = button.dataset.filter || "All";
+      document.querySelectorAll("[data-filter]").forEach((tab) => {
+        const on = tab === button;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-pressed", String(on));
+      });
+      applySearch();
+    });
+  });
+
+  heroSearch?.addEventListener("input", () => {
+    if (tableSearch) tableSearch.value = heroSearch.value;
+    applySearch();
+  });
+
+  tableSearch?.addEventListener("input", () => {
+    if (heroSearch) heroSearch.value = tableSearch.value;
+    applySearch();
+  });
+
+  document.querySelector(".logistics-lookup")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applySearch();
+    const query = heroSearch?.value.trim();
+    if (query) showToast("Showing sample rows matching “" + query + "” on this board.");
+  });
+
+  const mobileToggle = document.querySelector('[data-action="menu"]');
+  const mobileNav = document.getElementById("mobile-nav");
+  mobileToggle?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    mobileToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      mobileToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  function exportShipments() {
+    const tableRows = Array.from(document.querySelectorAll("table tr")).map((row) =>
+      Array.from(row.querySelectorAll("th, td"))
+        .map((cell) => '"' + cell.textContent.replace(/"/g, '""').trim() + '"')
+        .join(",")
+    );
+    const blob = new Blob([tableRows.join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "poluru-track.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Shipment table kept as a CSV in this browser. Nothing was sent.");
+  }
+
+  document.querySelectorAll('[data-action="export"]').forEach((button) => {
+    button.addEventListener("click", exportShipments);
+  });
+
+  document.querySelectorAll('[data-action="modal"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      const title = button.dataset.title || "Sample shipment";
+      const kind = button.dataset.kind || "";
+      if (kind === "View shipment") {
+        showShipment(title);
+        return;
+      }
+      if (kind === "View guide") {
+        showGuide(title);
+        return;
+      }
+      showNoteForm(title, kind === "Create shipment");
+    });
+  });
 })();
