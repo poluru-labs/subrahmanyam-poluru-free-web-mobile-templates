@@ -1,6 +1,6 @@
-# Poluru Cast — Podcast discovery app
+# Poluru Cast — Podcast discovery page
 
-Light-themed podcast discovery template with browse, episodes, curated lists, and a fixed demo player.
+Fictional podcast page with six sample shows. Brand color **#273F4F**.
 
 ## Screenshot
 
@@ -14,18 +14,34 @@ Light-themed podcast discovery template with browse, episodes, curated lists, an
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/podcast-discovery-app/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/podcast-discovery-app/`
 
 ## Features
 
-- Sticky header with mobile menu and library modal
+- Sticky header with a mobile menu and library dialog
 - Hero search synced with show filters
 - Show grid with genre filters and follow hearts
-- Episode list with demo audio preview
-- Curated playlists and creator cards
-- Flat bottom player bar (no gradients)
+- Four sample episodes with a local preview tone
+- Three sample lists and three sample hosts
+- Bottom player bar
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample catalog |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Filters, follows, queue, local preview |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
+
+Free for personal and commercial use. Shows are fictional. Follows and host notes stay in this browser. Playback is a local preview and nothing is billed.

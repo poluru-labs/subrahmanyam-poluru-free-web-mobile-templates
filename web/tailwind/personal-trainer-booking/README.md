@@ -1,6 +1,6 @@
 # TrainHarbor — Personal trainer booking (Tailwind v4)
 
-Clean, gradient-free landing page for a fictional trainer booking app. Brand color **#007DCC**.
+Fictional trainer page with six sample coaches. Brand color **#007DCC**.
 
 ## Screenshot
 
@@ -8,17 +8,17 @@ Clean, gradient-free landing page for a fictional trainer booking app. Brand col
 
 ## Fonts
 
-- **Roboto** — headings  
-- **Lato** — UI / labels  
-- **Open Sans** — body  
+- **Roboto** — headings
+- **Lato** — UI / labels
+- **Open Sans** — body
 
 ## Features
 
-- Sticky utility bar + navigation with mobile menu  
-- Coach grid with specialty filters (Strength, Endurance, Mobility)  
-- Favorites and booking count (`localStorage`)  
-- Interactive scheduler with time-slot selection  
-- Plans, studio info, FAQ, contact form, toasts  
+- Sticky utility bar and navigation with a mobile menu
+- Coach grid with specialty filters (Strength, Endurance, Mobility)
+- Favorites and session notes kept in `localStorage`
+- Time-slot picker on this page
+- Plans, studio info, FAQ, and contact notes
 - Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
 
 ## Preview locally
@@ -37,11 +37,11 @@ Open: `http://127.0.0.1:8080/web/tailwind/personal-trainer-booking/`
 |------|---------|
 | `index.html` | Page structure, Tailwind `@theme`, content |
 | `assets/css/style.css` | Grid, slots, toast, reveal |
-| `assets/js/script.js` | Filters, booking, favorites |
+| `assets/js/script.js` | Filters, session notes, favorites |
 | `assets/favicon.svg` | Brand icon |
 
 ## Author
 
-**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com  
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use.
+Free for personal and commercial use. Coaches are fictional. Forms keep notes in this browser and do not book a session or send mail.

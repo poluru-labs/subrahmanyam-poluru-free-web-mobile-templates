@@ -1,6 +1,6 @@
 # Poluru Homes — Real estate listings
 
-Light-themed property listings template with buy/rent filters, neighborhood guides, and demo tour requests.
+Fictional listings page with six sample homes. Brand color **#8FD14F**.
 
 ## Screenshot
 
@@ -10,22 +10,38 @@ Light-themed property listings template with buy/rent filters, neighborhood guid
 
 - Primary: `#8FD14F`
 - Soft tint: `#eef8e8`
-- Button text on primary: `#152118` (contrast)
+- Button text on primary: `#152118`
 - Fonts: Roboto (headings), Lato (nav, labels), Open Sans (body)
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/real-estate-listings/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/real-estate-listings/`
 
 ## Features
 
-- Sticky header with mobile menu
+- Sticky header with a mobile menu
 - Hero search synced with listing filters
-- Property grid (Buy / Rent / New build), saved hearts, detail & tour modals
-- Neighborhood guides and agent cards
-- Sell-with-us CTAs (localStorage demo forms)
+- Six sample homes (Buy / Rent / New build), saved hearts, and detail dialogs
+- Three neighborhood notes and three sample agents
+- Tour, listing, and contact notes kept in `localStorage`
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample listings |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Filters, saved homes, local notes |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
+
+Free for personal and commercial use. Homes and prices are fictional. Forms keep notes in this browser and do not book a tour or send mail.

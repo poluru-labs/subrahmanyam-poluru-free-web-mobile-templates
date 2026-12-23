@@ -1,6 +1,6 @@
 # Simmerbox — Recipe sharing community
 
-Clean, gradient-free recipe community on a light background. Brand color **#CA6180**. Fonts: Roboto (headings), Lato (UI), Open Sans (body).
+Fictional recipe page with eight sample dishes. Brand color **#CA6180**. Fonts: Roboto (headings), Lato (UI), Open Sans (body).
 
 ## Screenshot
 
@@ -8,20 +8,26 @@ Clean, gradient-free recipe community on a light background. Brand color **#CA61
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/recipe-sharing-community/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/recipe-sharing-community/`
 
 ## Customize
 
 - `index.html` — recipes, cooks, and page structure
 - `assets/css/style.css` — layout helpers (`rs-*` prefix)
-- `assets/js/script.js` — filters, saved recipes, demo share notes (localStorage)
+- `assets/js/script.js` — filters, saved recipes, local cooking notes
 - `assets/favicon.svg` — tab icon
 
 No build step. Tailwind v4 loads from CDN; Bootstrap Icons and Google Fonts load from CDN.
 
-## Demo behavior
+## Page behavior
 
-Simmerbox is fictional. Saved recipes and share notes stay in this browser only. No accounts, uploads, or payments.
+Simmerbox is fictional. Saved recipes and cooking notes stay in this browser. Forms do not create accounts, upload files, or send mail.
 
 ## Author
 

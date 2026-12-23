@@ -1,6 +1,6 @@
 # Pawlane — Pet adoption platform (Tailwind v4)
 
-Clean, gradient-free landing page for a fictional pet adoption app. Brand color **#FFC349**.
+Fictional adoption page with eight sample companions. Brand color **#FFC349**.
 
 ## Screenshot
 
@@ -16,8 +16,8 @@ Clean, gradient-free landing page for a fictional pet adoption app. Brand color 
 
 - Sticky utility bar and navigation with a mobile menu
 - Companion grid with species filters, search, and saved-only view
-- Favorites and meet requests stored in `localStorage`
-- How adoption works, visit hours, stories, FAQ, and contact
+- Favorites and meet notes kept in `localStorage`
+- Visit hours, stories, FAQ, and contact notes
 - Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
 
 ## Preview locally
@@ -36,11 +36,11 @@ Open: `http://127.0.0.1:8080/web/tailwind/pet-adoption-platform/`
 |------|---------|
 | `index.html` | Page structure, Tailwind `@theme`, content |
 | `assets/css/style.css` | Grid, toast, reveal, mobile nav |
-| `assets/js/script.js` | Filters, favorites, meet requests |
+| `assets/js/script.js` | Filters, favorites, meet notes |
 | `assets/favicon.svg` | Brand icon |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use. All people, pets, shelters, and fees are fictional. Forms do not send email or process payments.
+Free for personal and commercial use. People, pets, shelters, and fees are fictional. Forms keep notes in this browser and do not send mail, take payment, or file an adoption.
