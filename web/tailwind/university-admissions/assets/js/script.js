@@ -41,7 +41,26 @@
   const stages = ["start", "materials", "review", "decision"];
 
   const toastEl = document.getElementById("hwToast");
+  const storeKey = "poluru:university-admissions:";
   let toastTimer;
+
+  function read(name, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   function showToast(title, body) {
     const titleEl = document.getElementById("hwToastTitle");
@@ -189,22 +208,27 @@
     const icon = document.createElement("span");
     icon.className = "hw-doc-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = '<i class="bi bi-file-earmark-arrow-up"></i>';
+    const glyph = document.createElement("i");
+    glyph.className = "bi bi-file-earmark-arrow-up";
+    icon.append(glyph);
 
     const copy = document.createElement("div");
     const title = document.createElement("h3");
     title.textContent = file.name;
     const meta = document.createElement("p");
-    meta.textContent = `Just now · queued for Maya Poluru · ${program.name}`;
+    meta.textContent = `Just now · kept in this browser · ${program.name}`;
     copy.append(title, meta);
 
     const status = document.createElement("span");
     status.className = "hw-status is-ready";
-    status.textContent = "In";
+    status.textContent = "Local";
 
     card.append(icon, copy, status);
     list?.prepend(card);
-    showToast("File queued", `${file.name} is on the ${program.name} desk (demo).`);
+    const files = read("files", []);
+    files.unshift({ name: file.name, program: currentProgram });
+    write("files", files);
+    showToast("File note kept", `${file.name} stays in this browser for ${program.name}. Nothing was sent.`);
   }
 
   fileInput?.addEventListener("change", () => {
@@ -242,21 +266,14 @@
 
   document.getElementById("hwBellBtn")?.addEventListener("click", () => {
     showView("messages");
-    showToast("Desk", "Maya Poluru is waiting on the Harborwell supplement.");
+    showToast("Desk", "Maya Poluru still lists the Harborwell supplement.");
   });
 
-  document.getElementById("hwReplyForm")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const input = document.getElementById("hwReply");
-    const text = (input?.value || "").trim();
-    if (!text) {
-      showToast("Empty reply", "Write a note for Maya Poluru first.");
-      return;
-    }
+  function appendReply(text, program) {
     const card = document.querySelector("#view-messages .hw-card");
     const note = document.createElement("div");
     note.className = "hw-note";
-    note.setAttribute("data-program-row", currentProgram);
+    note.setAttribute("data-program-row", program);
 
     const avatar = document.createElement("span");
     avatar.className = "hw-avatar hw-avatar-ink";
@@ -271,8 +288,29 @@
 
     note.append(avatar, copy);
     card?.insertBefore(note, document.getElementById("hwReplyForm"));
+  }
+
+  read("replies", []).forEach((reply) => {
+    if (reply && reply.text) appendReply(reply.text, reply.program || "cs");
+  });
+  applyQueryFilter();
+
+  document.getElementById("hwReplyForm")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    form.classList.add("was-validated");
+    const input = document.getElementById("hwReply");
+    const text = (input?.value || "").trim();
+    if (!text) {
+      showToast("Empty reply", "Write a note first. Nothing was sent.");
+      return;
+    }
+    appendReply(text, currentProgram);
+    const replies = read("replies", []);
+    replies.push({ text, program: currentProgram });
+    write("replies", replies);
     if (input) input.value = "";
-    showToast("Sent", "Maya Poluru will see this on the demo desk.");
+    showToast("Reply kept", "This reply stays in this browser. Nothing was sent.");
   });
 
   setProgram("cs");
