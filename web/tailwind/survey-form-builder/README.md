@@ -1,6 +1,6 @@
 # Poluru Forms — Survey form builder
 
-Light-themed survey builder template with form preview, question palette, and response table (demo data).
+Fictional survey page with six sample forms. Brand color **#EB455F**.
 
 ## Screenshot
 
@@ -14,16 +14,34 @@ Light-themed survey builder template with form preview, question palette, and re
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/survey-form-builder/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/survey-form-builder/`
 
 ## Features
 
-- Sticky header with mobile menu
+- Sticky header with a mobile menu
 - Hero search synced with survey type filters
-- Survey cards, builder canvas, responses table
-- Template library and publish/share modals (localStorage demo)
+- Six sample surveys and four type filters
+- Builder canvas with three sample questions
+- Four sample response rows and three starter templates
+- Pins, survey notes, and a CSV kept in `localStorage`
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample surveys |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Filters, pins, local notes |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
+
+Free for personal and commercial use. Surveys and response rows are fictional. Forms keep notes in this browser and do not publish a survey or send mail.

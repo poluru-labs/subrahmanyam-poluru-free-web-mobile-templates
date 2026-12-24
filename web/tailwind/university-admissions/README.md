@@ -1,84 +1,47 @@
-# Harborwell — University Admissions
+# Harborwell — University admissions
 
-A clean, responsive **admissions portal** for tracking applications, uploading documents, and reading status timelines. Built for university desks, counselor demos, and applicant portals.
+Fictional admissions page for Leela Poluru with three sample programs. Brand color **#05339C**.
 
 ## Screenshot
 
 ![university-admissions full page preview](assets/images/tailwind-university-admissions-full-page.png)
 
-## Template Overview
+## Brand
 
-| Property | Value |
-|---|---|
-| Template Name | University Admissions (Harborwell) |
-| Category | Education, Dashboard |
-| Framework | Tailwind CSS |
-| Interaction | Vanilla JavaScript |
-| License | Free to use and customize |
+- Primary: `#05339C`
+- Soft tint: `#E6EEF8`
+- Fonts: Roboto (headings), Open Sans (body)
+
+## Preview
+
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/university-admissions/`
 
 ## Features
 
-- Sticky navy header with a Start → Materials → Review → Decision rail
-- Program switcher (CS, Bio, Arch) and completeness / deadline meter
-- Applicant desk: applications, files in, next deadline, first reader
-- Application cards that jump into the timeline or file set
-- Document drop zone with demo uploads
-- Status timeline per program
-- Admissions inbox with a local reply
-- Hash routing, top search, reduced-motion handling
+- Sidebar with a mobile drawer
+- Program switcher for CS, Bio, and Arch
+- File counts listed as 4 / 6, 3 / 6, and 2 / 6
+- File notes kept in this browser
+- Reply notes kept in this browser
+- Hash routing and top search
 
-## Views
+## Files
 
-1. **Overview** — what is still needed and desk notes
-2. **Applications** — Computer Science, Biology, Architecture
-3. **Documents** — required files and upload
-4. **Timeline** — status log for the active program
-5. **Messages** — Maya, Anika, Nila, and Asha Poluru
-
-## File Structure
-
-```text
-university-admissions/
-├── index.html
-├── README.md
-└── assets/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── script.js
-```
-
-## Getting Started
-
-```bash
-cd web/tailwind/university-admissions
-python3 -m http.server 8012
-```
-
-Open [http://localhost:8012](http://localhost:8012) in your browser.
-
-## Customization
-
-1. Replace the applicant name, programs, and deadlines.
-2. Update required documents and timeline events.
-3. Connect uploads and replies to your SIS.
-4. Adjust colors in `assets/css/style.css` and the Tailwind `@theme` block (`--hw-primary` / `--color-brand` is `#05339C`).
-
-## Brand
-
-| Token | Value | Use |
-|---|---|---|
-| Primary | `#05339C` | Header, buttons, rail |
-| Dark | `#03256F` | Button hover |
-| Deep | `#021A4F` | Sidebar, meter |
-| Soft | `#E6EEF8` | Chips, progress track |
-| Canvas | `#F3F6FB` | Page background |
-
-Demo people include **Leela Poluru** (applicant), Subbu Poluru, Kavya Poluru, Maya Poluru, Anika Poluru, Priya Poluru, Rohan Poluru, Ishaan Poluru, Tara Poluru, Nila Poluru, Dev Poluru, Asha Poluru, and Kiran Poluru.
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample programs |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Views, file notes, local replies |
 
 ## Author
 
-**Subrahmanyam Poluru**
-
-Website: https://polurus.com  
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)  
 Email: mail.polurus@gmail.com
+
+Free for personal and commercial use. Sample people include Leela Poluru, Maya Poluru, Anika Poluru, Kavya Poluru, Rohan Poluru, Subbu Poluru, Asha Poluru, Priya Poluru, Tara Poluru, Ishaan Poluru, Nila Poluru, Dev Poluru, and Kiran Poluru. File notes and replies stay in this browser. Nothing is sent.
