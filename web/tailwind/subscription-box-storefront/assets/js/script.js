@@ -1,5 +1,5 @@
 /**
- * BoxHarbor — Subscription box storefront
+ * BoxHarbor — subscription box storefront
  */
 (function () {
   "use strict";
@@ -40,6 +40,22 @@
     toastTimer = window.setTimeout(function () {
       toastEl?.classList.remove("is-visible");
     }, 3200);
+  }
+
+  function setSaveIcon(btn, active) {
+    var icon = btn.querySelector("i");
+    if (!icon) {
+      icon = document.createElement("i");
+      btn.replaceChildren(icon);
+    }
+    icon.className = active ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+  }
+
+  function setNote(id, message) {
+    var note = document.getElementById(id);
+    if (!note) return;
+    note.hidden = false;
+    note.textContent = message;
   }
 
   var navToggle = document.getElementById("sbNavToggle");
@@ -115,16 +131,18 @@
     var id = btn.getAttribute("data-sb-save") || "";
     if (saved.indexOf(id) >= 0) {
       btn.setAttribute("aria-pressed", "true");
-      btn.innerHTML = '<i class="bi bi-bookmark-fill"></i>';
+      setSaveIcon(btn, true);
     }
     btn.addEventListener("click", function () {
       var active = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.innerHTML = active ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+      setSaveIcon(btn, active);
       if (active && saved.indexOf(id) < 0) saved.push(id);
-      if (!active) saved = saved.filter(function (x) {
-        return x !== id;
-      });
+      if (!active) {
+        saved = saved.filter(function (x) {
+          return x !== id;
+        });
+      }
       try {
         localStorage.setItem(saveKey, JSON.stringify(saved));
       } catch {
@@ -144,7 +162,7 @@
         /* ignore */
       }
       updateCartBadge();
-      showToast("Added to cart", title + " — checkout is not connected.");
+      showToast("Added to cart", title + " is counted in this browser. Nothing was billed.");
     });
   });
 
@@ -154,25 +172,78 @@
     if (searchInput) searchInput.value = q;
     applyFilter();
     document.getElementById("boxes")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast("Search applied", q ? 'Showing matches for "' + q.trim() + '".' : "Browse all boxes below.");
+    showToast("Search applied", q ? 'Showing matches for "' + q.trim() + '".' : "Showing the six sample boxes.");
   });
 
   document.getElementById("sbCustomizeForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Preferences saved (demo)", "No account was created.");
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("sbCustomizeNote", "Fill in the required fields. Nothing was saved to an account.");
+      return;
+    }
+    try {
+      localStorage.setItem(
+        "boxharbor:prefs",
+        JSON.stringify({
+          diet: form.elements.diet.value,
+          frequency: form.elements.frequency.value,
+          notes: form.elements.notes.value,
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+    setNote("sbCustomizeNote", "These preferences are kept in this browser. No account was created.");
+    showToast("Preferences kept", "Nothing was saved to an account.");
   });
 
   document.getElementById("sbContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Message sent (demo)", "No email was delivered.");
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("sbContactNote", "Fill in the required fields. Nothing was sent.");
+      return;
+    }
+    try {
+      localStorage.setItem(
+        "boxharbor:contact",
+        JSON.stringify({
+          name: form.elements.name.value,
+          email: form.elements.email.value,
+          message: form.elements.message.value,
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+    setNote("sbContactNote", "This note is kept in this browser. Nothing was emailed.");
+    showToast("Note kept", "Nothing was emailed.");
   });
 
   document.getElementById("sbGiftForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.target.reset();
-    showToast("Gift note saved (demo)", "Gift subscriptions are UI-only here.");
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("sbGiftNote", "Fill in the required fields. No gift was sent.");
+      return;
+    }
+    try {
+      localStorage.setItem(
+        "boxharbor:gift",
+        JSON.stringify({
+          email: form.elements.email.value,
+          message: form.elements.message.value,
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+    setNote("sbGiftNote", "This gift note is kept in this browser. No gift was sent.");
+    showToast("Gift note kept", "No gift was sent.");
   });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
