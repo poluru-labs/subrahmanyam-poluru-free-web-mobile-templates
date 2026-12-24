@@ -15,7 +15,26 @@
   };
 
   const toastEl = document.getElementById("gbToast");
+  const storeKey = "poluru:teacher-gradebook:";
   let toastTimer;
+
+  function read(name, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   function showToast(title, body) {
     const titleEl = document.getElementById("gbToastTitle");
@@ -151,12 +170,36 @@
     });
   }
 
+  const savedScores = read("scores", {});
   document.querySelectorAll(".gb-score").forEach((input) => {
+    const key = `${input.getAttribute("data-student")}:${input.getAttribute("data-work")}`;
+    if (Object.prototype.hasOwnProperty.call(savedScores, key)) {
+      input.value = savedScores[key];
+    }
     input.addEventListener("change", () => {
       const name = input.getAttribute("data-student") || "Student";
       const work = input.getAttribute("data-work") || "assignment";
-      showToast("Score saved", `${name} · ${work} is ${input.value} (demo).`);
+      savedScores[key] = input.value;
+      write("scores", savedScores);
+      showToast("Score note kept", `${name} · ${work} is ${input.value} in this browser. Nothing was sent.`);
     });
+  });
+
+  const savedAttend = read("attendance", {});
+
+  function markAttend(row, status) {
+    const cell = row?.querySelector(".gb-status");
+    if (cell) {
+      cell.className = `gb-status is-${status}`;
+      cell.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+    }
+  }
+
+  document.querySelectorAll("#gbAttendBody tr").forEach((row) => {
+    const name = row.querySelector("[data-student]")?.getAttribute("data-student");
+    const section = row.getAttribute("data-section");
+    const key = `${section}:${name}`;
+    if (savedAttend[key]) markAttend(row, savedAttend[key]);
   });
 
   document.querySelectorAll("[data-attend]").forEach((btn) => {
@@ -164,23 +207,31 @@
       const row = btn.closest("tr");
       const status = btn.getAttribute("data-attend");
       const name = btn.getAttribute("data-student") || "Student";
-      const cell = row?.querySelector(".gb-status");
-      if (cell) {
-        cell.className = `gb-status is-${status}`;
-        cell.textContent = status.charAt(0).toUpperCase() + status.slice(1);
-      }
-      showToast("Attendance", `${name} marked ${status}.`);
+      const section = row?.getAttribute("data-section") || currentSection;
+      markAttend(row, status);
+      savedAttend[`${section}:${name}`] = status;
+      write("attendance", savedAttend);
+      showToast("Attendance note kept", `${name} marked ${status} in this browser. Nothing was posted.`);
     });
   });
 
   document.getElementById("gbSaveAttend")?.addEventListener("click", () => {
-    showToast("Roster saved", `${sectionNames[currentSection]} attendance posted for today.`);
+    write("attendance", savedAttend);
+    showToast("Roster note kept", `${sectionNames[currentSection]} marks stay in this browser. Nothing was posted.`);
   });
 
+  const savedComments = read("comments", {});
   document.querySelectorAll("[data-publish]").forEach((btn) => {
+    const name = btn.getAttribute("data-publish");
+    const card = btn.closest(".gb-report");
+    const area = card?.querySelector("textarea");
+    if (name && savedComments[name] && area) area.value = savedComments[name];
     btn.addEventListener("click", () => {
-      const name = btn.getAttribute("data-publish");
-      showToast("Report card queued", `${name}’s comment is with the registrar (demo).`);
+      if (name && area) {
+        savedComments[name] = area.value;
+        write("comments", savedComments);
+      }
+      showToast("Comment kept", `${name}’s draft stays in this browser. Nothing was published.`);
     });
   });
 
@@ -194,11 +245,27 @@
 
   document.getElementById("gbBellBtn")?.addEventListener("click", () => {
     showView("scores");
-    showToast("To grade", "Three essays still need a mark in Literature 11A.");
+    showToast("To grade", "Three sample items still need a mark in Literature 11A.");
   });
 
   document.getElementById("gbExportBtn")?.addEventListener("click", () => {
-    showToast("Export", "CSV queued for Maya Poluru at the registrar desk.");
+    const rows = Array.from(document.querySelectorAll("#gbScoreBody tr")).filter((row) => !row.classList.contains("is-hidden"));
+    const lines = [["Student", "Essay 1", "Quiz 3", "Talk", "Midterm", "Current"].join(",")];
+    rows.forEach((row) => {
+      const cells = Array.from(row.querySelectorAll("td")).map((cell) => {
+        const input = cell.querySelector("input");
+        const text = input ? input.value : cell.textContent.trim().replace(/\s+/g, " ");
+        return `"${text.replace(/"/g, '""')}"`;
+      });
+      lines.push(cells.join(","));
+    });
+    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "teacher-gradebook.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("CSV kept", "A CSV of the visible score rows is on this device. Nothing was sent.");
   });
 
   setSection("lit11a");
