@@ -43,7 +43,7 @@ export default function DashboardPage() {
           <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-[2rem]">
             {greeting()}, {parent.firstName}
           </h1>
-          <p className="mt-1 text-sm text-muted">A quiet scan of attendance, fees, messages, and what’s next this week.</p>
+          <p className="mt-1 text-sm text-muted">Attendance counts, fee notes, messages, and what’s next this week. This sample portal does not take a payment or send mail.</p>
         </div>
       </header>
 
@@ -116,13 +116,13 @@ function StudentSelector() {
 }
 
 function SummaryCards() {
-  const { attendancePct, unreadMessages, outstanding, filterByChild, selectedChild } = useApp();
+  const { presentDays, unreadMessages, outstanding, filterByChild, selectedChild } = useApp();
   const upcoming = events.filter(filterByChild).length;
   const label = selectedChild ? selectedChild.firstName : 'Family';
 
   const items = [
-    { icon: 'calendar-check', label: 'Attendance', value: `${attendancePct}%`, hint: label, to: '/attendance' },
-    { icon: 'credit-card', label: 'Upcoming fees', value: outstanding ? `$${outstanding.toLocaleString()}` : 'Paid', hint: outstanding ? 'Due Sep 15' : 'All current', to: '/fees' },
+    { icon: 'calendar-check', label: 'Attendance', value: `${presentDays} present`, hint: label, to: '/attendance' },
+    { icon: 'credit-card', label: 'Listed fees', value: `$${outstanding.toLocaleString()}`, hint: 'Due Sep 15', to: '/fees' },
     { icon: 'chat-dots', label: 'Unread messages', value: String(unreadMessages.length), hint: unreadMessages.length ? 'Needs a look' : 'You’re caught up', to: '/messages' },
     { icon: 'calendar-event', label: 'Upcoming events', value: String(upcoming), hint: 'This term', to: '/calendar' },
   ];
@@ -151,10 +151,7 @@ function SummaryCards() {
 }
 
 function AttendanceOverview() {
-  const { attendancePct, visibleChildren } = useApp();
-  const radius = 52;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (attendancePct / 100) * circumference;
+  const { visibleChildren } = useApp();
   const present = visibleChildren.reduce((sum, child) => sum + child.present, 0);
   const absent = visibleChildren.reduce((sum, child) => sum + child.absent, 0);
   const late = visibleChildren.reduce((sum, child) => sum + child.late, 0);
@@ -162,24 +159,10 @@ function AttendanceOverview() {
   return (
     <Card kicker="This term" title="Attendance overview" action={<TextLink to="/attendance">Full record</TextLink>}>
       <div className="flex flex-col items-center gap-6 sm:flex-row">
-        <div className="relative">
-          <svg viewBox="0 0 140 140" className="h-36 w-36" role="img" aria-label={`Attendance ${attendancePct} percent`}>
-            <circle cx="70" cy="70" r={radius} fill="none" stroke="#efe8de" strokeWidth="12" />
-            <circle
-              cx="70"
-              cy="70"
-              r={radius}
-              fill="none"
-              stroke="#760031"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              strokeDashoffset={offset}
-              transform="rotate(-90 70 70)"
-            />
-          </svg>
-          <div className="absolute inset-0 grid place-items-center">
-            <p className="text-2xl font-semibold text-ink">{attendancePct}%</p>
+        <div className="grid h-36 w-36 place-items-center rounded-full border-[12px] border-brand-soft bg-white">
+          <div className="text-center">
+            <p className="text-2xl font-semibold text-ink">{present}</p>
+            <p className="text-xs text-muted">present</p>
           </div>
         </div>
         <ul className="grid w-full flex-1 grid-cols-3 gap-3 text-center sm:text-left">
@@ -272,41 +255,41 @@ function RecentMessages() {
 }
 
 function FeesCard() {
-  const { outstanding, paid, setPaid } = useApp();
+  const { outstanding, feeNote, setFeeNote } = useApp();
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Card kicker="Business office" title="Fees & payments">
+      <Card kicker="Business office" title="Fees">
         <div className="flex flex-col gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Outstanding balance</p>
-            <p className="mt-1 font-display text-3xl font-semibold text-brand">{paid ? '$0' : `$${outstanding.toLocaleString()}`}</p>
-            <p className="mt-1 text-sm text-muted">Next due {feeAccount.nextDue}</p>
+            <p className="mt-1 font-display text-3xl font-semibold text-brand">${outstanding.toLocaleString()}</p>
+            <p className="mt-1 text-sm text-muted">Listed due {feeAccount.nextDue}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={paid ? 'success' : 'warning'}>{paid ? 'Paid in full' : feeAccount.status}</Badge>
+            <Badge tone="warning">{feeAccount.status}</Badge>
             <span className="text-xs text-muted">{feeAccount.method}</span>
           </div>
-          <Button className="w-full sm:w-auto" disabled={paid} onClick={() => setOpen(true)}>
-            <Icon name="lock" />
-            {paid ? 'Payment received' : 'Make Payment'}
+          {feeNote ? <p className="text-sm text-muted">{feeNote}</p> : null}
+          <Button className="w-full sm:w-auto" onClick={() => setOpen(true)}>
+            Keep a fee note
           </Button>
         </div>
       </Card>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Pay fall installment">
-        <p className="text-sm text-muted">Charge {feeAccount.method} for the September tuition installment.</p>
+      <Modal open={open} onClose={() => setOpen(false)} title="Fee note">
+        <p className="text-sm text-muted">This page lists the September tuition installment. A note does not charge a card.</p>
         <p className="my-4 font-display text-3xl font-semibold text-brand">$1,850.00</p>
         <div className="flex gap-2">
           <Button
             className="flex-1"
             onClick={() => {
-              setPaid(true);
+              setFeeNote('A fee note is kept on this page. No payment was taken.');
               setOpen(false);
             }}
           >
-            Confirm payment
+            Keep this note
           </Button>
           <Button variant="secondary" onClick={() => setOpen(false)}>
             Cancel

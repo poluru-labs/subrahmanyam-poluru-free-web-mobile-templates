@@ -6,6 +6,8 @@ export default function MessagesPage() {
   const { messages, filterByChild, markMessageRead } = useApp();
   const list = messages.filter(filterByChild);
   const [activeId, setActiveId] = useState(list[0]?.id ?? null);
+  const [reply, setReply] = useState('');
+  const [note, setNote] = useState('');
   const active = list.find((item) => item.id === activeId) ?? list[0];
 
   if (list.length === 0) {
@@ -20,7 +22,7 @@ export default function MessagesPage() {
     <div className="space-y-6">
       <header>
         <h1 className="font-display text-3xl font-semibold text-ink">Messages</h1>
-        <p className="mt-1 text-sm text-muted">Teachers, athletics, and the business office.</p>
+        <p className="mt-1 text-sm text-muted">Teachers, athletics, and the business office. Replies stay on this page.</p>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,18rem)_1fr]">
@@ -34,6 +36,8 @@ export default function MessagesPage() {
                   onClick={() => {
                     setActiveId(message.id);
                     markMessageRead(message.id);
+                    setNote('');
+                    setReply('');
                   }}
                 >
                   <span className="flex w-full items-center justify-between gap-2">
@@ -60,10 +64,34 @@ export default function MessagesPage() {
               <Badge tone={active.read ? 'muted' : 'brand'}>{active.time}</Badge>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-ink">{active.preview}</p>
-            <button type="button" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
-              <Icon name="reply" />
-              Reply
-            </button>
+            <form
+              className="mt-6 space-y-3"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (!reply.trim()) {
+                  setNote('Write a reply note first. Nothing was sent.');
+                  return;
+                }
+                setNote('This reply note is kept on this page. Nothing was sent to the school.');
+                setReply('');
+              }}
+            >
+              <label className="block text-sm font-medium">
+                Reply note
+                <textarea
+                  value={reply}
+                  onChange={(event) => setReply(event.target.value)}
+                  rows={3}
+                  className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm"
+                  placeholder={`Note for ${active.sender}`}
+                />
+              </label>
+              <button type="submit" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">
+                <Icon name="reply" />
+                Keep this reply note
+              </button>
+              {note ? <p className="text-sm text-muted">{note}</p> : null}
+            </form>
           </Card>
         )}
       </div>

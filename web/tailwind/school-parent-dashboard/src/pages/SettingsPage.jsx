@@ -1,16 +1,25 @@
+import { useState } from 'react';
 import { parent, school } from '../data';
 import { Button, Card } from '../components/ui';
 
 export default function SettingsPage() {
+  const [note, setNote] = useState('');
+
   return (
     <div className="space-y-6">
       <header>
         <h1 className="font-display text-3xl font-semibold text-ink">Settings</h1>
-        <p className="mt-1 text-sm text-muted">How Whitmore Academy contacts you.</p>
+        <p className="mt-1 text-sm text-muted">Profile fields for this sample portal. Saving keeps a note on this page.</p>
       </header>
 
       <Card title="Profile">
-        <form className="grid gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+        <form
+          className="grid gap-4 sm:grid-cols-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setNote('This profile note is kept on this page. Nothing was sent to the school.');
+          }}
+        >
           <label className="block text-sm font-medium">
             Full name
             <input defaultValue={parent.name} className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm" />
@@ -28,7 +37,8 @@ export default function SettingsPage() {
             <input defaultValue={school.campus} readOnly className="mt-1 w-full rounded-xl border border-line bg-canvas px-3 py-2.5 text-sm text-muted" />
           </label>
           <div className="sm:col-span-2">
-            <Button type="submit">Save profile</Button>
+            <Button type="submit">Keep this profile note</Button>
+            {note ? <p className="mt-3 text-sm text-muted">{note}</p> : null}
           </div>
         </form>
       </Card>
@@ -49,6 +59,7 @@ export default function SettingsPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-sm text-muted">These switches stay on this page. No email or SMS is sent.</p>
       </Card>
     </div>
   );

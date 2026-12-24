@@ -8,7 +8,7 @@ export function AppProvider({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [messages, setMessages] = useState(seedMessages);
   const [notifications, setNotifications] = useState(seedNotifications);
-  const [paid, setPaid] = useState(false);
+  const [feeNote, setFeeNote] = useState('');
 
   const selectedChild = allChildren.find((child) => child.id === selectedChildId) ?? null;
 
@@ -26,11 +26,10 @@ export function AppProvider({ children }) {
 
   const unreadNotifications = notifications.filter((item) => !item.read);
 
-  const attendancePct = useMemo(() => {
-    const list = visibleChildren;
-    const sum = list.reduce((total, child) => total + child.attendancePct, 0);
-    return Number((sum / list.length).toFixed(1));
-  }, [visibleChildren]);
+  const presentDays = useMemo(
+    () => visibleChildren.reduce((total, child) => total + child.present, 0),
+    [visibleChildren],
+  );
 
   const toggleChild = (id) => {
     setSelectedChildId((current) => (current === id ? 'all' : id));
@@ -59,10 +58,10 @@ export function AppProvider({ children }) {
     notifications,
     unreadNotifications,
     markAllNotificationsRead,
-    paid,
-    setPaid,
-    outstanding: paid ? 0 : feeAccount.outstanding,
-    attendancePct,
+    feeNote,
+    setFeeNote,
+    outstanding: feeAccount.outstanding,
+    presentDays,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

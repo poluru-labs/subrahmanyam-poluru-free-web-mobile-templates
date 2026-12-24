@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import { documents } from '../data';
 import { Card, Icon } from '../components/ui';
 
 export default function DocumentsPage() {
+  const [note, setNote] = useState('');
+
   return (
     <div className="space-y-6">
       <header>
         <h1 className="font-display text-3xl font-semibold text-ink">Documents</h1>
-        <p className="mt-1 text-sm text-muted">Handbooks, permission slips, and health forms.</p>
+        <p className="mt-1 text-sm text-muted">Handbooks, permission slips, and health forms listed as sample files.</p>
       </header>
 
       <Card bodyClassName="p-0">
@@ -22,14 +25,19 @@ export default function DocumentsPage() {
                   {doc.category} · {doc.type} · {doc.size} · Updated {doc.updated}
                 </p>
               </div>
-              <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
-                <Icon name="download" />
-                Download
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                onClick={() => setNote(`${doc.name} is listed here. No file was downloaded.`)}
+              >
+                <Icon name="file-earmark-text" />
+                View listing
               </button>
             </li>
           ))}
         </ul>
       </Card>
+      {note ? <p className="text-sm text-muted">{note}</p> : null}
     </div>
   );
 }

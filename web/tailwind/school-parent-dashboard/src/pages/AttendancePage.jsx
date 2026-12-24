@@ -17,7 +17,7 @@ export default function AttendancePage() {
       </header>
 
       {list.map((child) => (
-        <Card key={child.id} title={`${child.name} · ${child.attendancePct}%`} kicker={child.grade}>
+        <Card key={child.id} title={`${child.name} · ${child.present} present`} kicker={child.grade}>
           <div className="flex flex-wrap gap-1.5" role="list" aria-label={`${child.firstName} daily attendance`}>
             {attendanceDays[child.id].map((code, index) => (
               <span

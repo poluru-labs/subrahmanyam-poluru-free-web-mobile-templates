@@ -45,7 +45,7 @@ export default function ChildrenPage() {
               </div>
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Attendance</dt>
-                <dd className="mt-1 font-medium text-brand">{child.attendancePct}%</dd>
+                <dd className="mt-1 font-medium text-brand">{child.present} present</dd>
               </div>
             </dl>
             <button

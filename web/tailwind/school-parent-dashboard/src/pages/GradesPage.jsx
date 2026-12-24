@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { children, grades } from '../data';
 import { useApp } from '../context';
 import { Button, Card } from '../components/ui';
@@ -5,6 +6,7 @@ import { Button, Card } from '../components/ui';
 export default function GradesPage() {
   const { filterByChild } = useApp();
   const rows = grades.filter(filterByChild);
+  const [note, setNote] = useState('');
 
   return (
     <div className="space-y-6">
@@ -13,10 +15,14 @@ export default function GradesPage() {
           <h1 className="font-display text-3xl font-semibold text-ink">Grades</h1>
           <p className="mt-1 text-sm text-muted">Latest posted marks for the current term.</p>
         </div>
-        <Button variant="secondary" onClick={() => window.alert('Report card PDF would download in production.')}>
-          View Report Card
+        <Button
+          variant="secondary"
+          onClick={() => setNote('The report card is shown on this page. No PDF was downloaded.')}
+        >
+          View report card
         </Button>
       </header>
+      {note ? <p className="text-sm text-muted">{note}</p> : null}
 
       <Card bodyClassName="p-0">
         <div className="overflow-x-auto">
