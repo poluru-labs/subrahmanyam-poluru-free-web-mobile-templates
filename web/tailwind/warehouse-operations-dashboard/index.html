@@ -1,10 +1,17 @@
 <!doctype html>
+<!--
+  Poluru Depot — Warehouse operations dashboard
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Depot — Warehouse operations dashboard</title>
-  <meta name="description" content="Monitor inventory, picking queues, dock activity, and alerts in one calm warehouse operations dashboard.">
+  <title>Poluru Depot — Four sample SKUs on this board</title>
+  <meta name="description" content="Fictional warehouse page with four sample SKUs, four sample orders, and notes kept in this browser. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#6B011F">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +26,7 @@
       <span class="brand-mark" aria-hidden="true">▣</span>
       Poluru Depot
     </a>
-    <p class="nav-label">OPERATIONS</p>
+    <p class="nav-label">Operations</p>
     <nav aria-label="Dashboard navigation">
       <a href="#overview" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
       <a href="#inventory"><span aria-hidden="true">▤</span> Inventory</a>
@@ -40,7 +47,7 @@
     <header class="topbar">
       <span>Depot hub <span style="color:var(--muted)">/ Overview</span></span>
       <div>
-        <span class="small">Monday, October 26, 2026 · Shift A</span>
+        <span class="small">Sample shift · Building 3</span>
         <span class="profile" title="Subra Poluru">SP</span>
       </div>
     </header>
@@ -48,33 +55,33 @@
     <main id="main">
       <div class="dash-heading">
         <div>
-          <p class="eyebrow">WAREHOUSE OPERATIONS DASHBOARD</p>
-          <h1>Floor status, at a glance.</h1>
-          <p>Inbound receipts, pick waves, staging lanes, and exceptions—organized for shift leads and supervisors.</p>
+          <p class="eyebrow">Warehouse operations dashboard</p>
+          <h1>Four sample SKUs on this board</h1>
+          <p>This fictional page lists four SKUs, four orders, three alerts, and four pick-wave cards. Checks and notes stay in this browser. Nothing is shipped and nothing is sent.</p>
         </div>
-        <button class="secondary" type="button" data-action="export">Export ops report ↗</button>
+        <button class="secondary" type="button" data-action="export">Keep a CSV</button>
       </div>
 
       <div class="stats" id="overview">
         <article class="stat">
-          <span class="small">Orders to ship today</span>
-          <div class="metric">142</div>
-          <span class="trend">18 priority · 6 overdue</span>
+          <span class="small">Sample SKUs</span>
+          <div class="metric">4</div>
+          <span class="trend">Listed on the inventory table</span>
         </article>
         <article class="stat">
-          <span class="small">Inventory accuracy</span>
-          <div class="metric">99.2%</div>
-          <span class="trend">Cycle count on Zone B</span>
+          <span class="small">Sample orders</span>
+          <div class="metric">4</div>
+          <span class="trend">Listed on the order table</span>
         </article>
         <article class="stat">
-          <span class="small">Active dock doors</span>
-          <div class="metric">7 / 10</div>
-          <span class="trend">2 inbound · 5 outbound</span>
+          <span class="small">Sample alerts</span>
+          <div class="metric">3</div>
+          <span class="trend">Listed in the alert panel</span>
         </article>
         <article class="stat">
           <span class="small">Safety checklist</span>
           <div class="metric" id="safety-metric">0 / 4</div>
-          <span class="trend">Shift start · <span id="safety-inline">0 / 4</span></span>
+          <span class="trend">Marked in this browser · <span id="safety-inline">0 / 4</span></span>
         </article>
       </div>
 
@@ -82,15 +89,15 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Throughput · today</h3>
-              <p>Units picked per hour (demo)</p>
+              <h3>Sample hour bars</h3>
+              <p>Layout bars for this page. They are not live pick counts.</p>
             </div>
-            <select aria-label="Reporting period" data-chart-period>
-              <option>Today</option>
-              <option>Last 7 days</option>
+            <select aria-label="Sample bar set" data-chart-period>
+              <option>Set A</option>
+              <option>Set B</option>
             </select>
           </div>
-          <div class="chart" aria-label="Hourly picks: 42, 58, 51, 64, 72, 68, 55, 48">
+          <div class="chart" aria-label="Sample bars for eight hour labels">
             <div class="bar" style="--height:42%"><span>6a</span></div>
             <div class="bar" style="--height:58%"><span>8a</span></div>
             <div class="bar" style="--height:51%"><span>10a</span></div>
@@ -105,17 +112,17 @@
         <section class="panel" id="alerts">
           <div class="panel-head">
             <div>
-              <h3>Active alerts</h3>
-              <p>Requires action</p>
+              <h3>Three sample alerts</h3>
+              <p>Open a card to read the sample note</p>
             </div>
-            <button class="text-button" type="button" data-action="modal" data-title="Alert center" data-kind="View alerts">View all</button>
+            <button class="text-button" type="button" data-action="modal" data-title="Alert list" data-kind="View alerts">View all</button>
           </div>
           <ul class="deadline-list">
             <li>
               <time datetime="2026-10-26T09:15">09:15</time>
               <div>
                 <strong>Low stock · SKU PLR-4420</strong>
-                <p class="small" style="margin:0">Zone A · 12 units · reorder point 50</p>
+                <p class="small" style="margin:0">Zone A · 12 units listed · sample reorder point 50</p>
               </div>
               <button class="text-button" type="button" data-action="modal" data-title="Low stock · SKU PLR-4420" data-kind="View alert">Open</button>
             </li>
@@ -123,7 +130,7 @@
               <time datetime="2026-10-26T10:02">10:02</time>
               <div>
                 <strong>Dock 4 · delayed inbound</strong>
-                <p class="small" style="margin:0">Carrier ETA +45 min · PO-8831</p>
+                <p class="small" style="margin:0">Sample ETA note · PO-8831</p>
               </div>
               <button class="text-button" type="button" data-action="modal" data-title="Dock 4 · delayed inbound" data-kind="View alert">Open</button>
             </li>
@@ -131,7 +138,7 @@
               <time datetime="2026-10-26T11:40">11:40</time>
               <div>
                 <strong>Pick exception · Order WH-2291</strong>
-                <p class="small" style="margin:0">Short pick · aisle 12-B</p>
+                <p class="small" style="margin:0">Sample short-pick note · aisle 12-B</p>
               </div>
               <button class="text-button" type="button" data-action="modal" data-title="Pick exception · Order WH-2291" data-kind="View alert">Open</button>
             </li>
@@ -142,8 +149,8 @@
       <section class="panel" id="inventory">
         <div class="panel-head">
           <div>
-            <h3>Inventory snapshot</h3>
-            <p>Top movers · demo SKUs</p>
+            <h3>Four sample SKUs</h3>
+            <p>Search by SKU or location</p>
           </div>
           <input class="search" type="search" placeholder="Search SKU or location…" aria-label="Search inventory">
         </div>
@@ -201,8 +208,8 @@
       <section class="panel" id="orders">
         <div class="panel-head">
           <div>
-            <h3>Open orders</h3>
-            <p>Outbound queue</p>
+            <h3>Four sample orders</h3>
+            <p>Filter by the status listed on each row</p>
           </div>
         </div>
         <div class="filters">
@@ -261,46 +268,45 @@
           </table>
           <p class="empty" hidden>No orders match your filter.</p>
         </div>
-        <p class="wh-disclaimer">Demo dashboard only. SKUs, orders, and metrics are fictional. Not connected to WMS or ERP systems.</p>
+        <p class="wh-disclaimer">Fictional sample only. SKUs, orders, and alerts are listed for this page. Not connected to WMS or ERP systems.</p>
       </section>
 
       <section class="panel" id="picking">
         <div class="panel-head">
           <div>
-            <h3>Pick waves</h3>
-            <p>Move cards across stages (demo)</p>
+            <h3>Four sample pick waves</h3>
+            <p>Move a card to the next column on this page. Nothing is shipped.</p>
           </div>
-          <button class="primary" type="button" data-action="modal" data-title="New pick wave" data-kind="Create wave">Create wave</button>
+          <button class="primary" type="button" data-action="modal" data-title="Wave note" data-kind="Keep wave note">Keep a wave note</button>
         </div>
         <div class="kanban">
           <div class="kanban-column" data-stage="Queued">
             <div class="kanban-head"><strong>Queued</strong><span class="badge">2</span></div>
             <article class="job-card">
               <strong>Wave W-104</strong>
-              <p class="small">32 orders · Zone A/B</p>
-              <button class="text-button" type="button" data-action="move">Start pick →</button>
+              <p class="small">32 orders listed · Zone A/B</p>
+              <button class="text-button" type="button" data-action="move">Move to in progress →</button>
             </article>
             <article class="job-card">
               <strong>Wave W-105</strong>
-              <p class="small">18 orders · Cold chain</p>
-              <button class="text-button" type="button" data-action="move">Start pick →</button>
+              <p class="small">18 orders listed · Cold chain</p>
+              <button class="text-button" type="button" data-action="move">Move to in progress →</button>
             </article>
           </div>
           <div class="kanban-column" data-stage="In progress">
             <div class="kanban-head"><strong>In progress</strong><span class="badge">1</span></div>
             <article class="job-card">
               <strong>Wave W-103</strong>
-              <p class="small">Assignee: Poluru · 64% picked</p>
-              <div class="wh-bar" aria-hidden="true"><span style="width:64%"></span></div>
-              <button class="text-button" type="button" data-action="move">Send to staging →</button>
+              <p class="small">Assignee: Poluru · sample wave card</p>
+              <button class="text-button" type="button" data-action="move">Move to staging →</button>
             </article>
           </div>
           <div class="kanban-column" data-stage="Staging">
             <div class="kanban-head"><strong>Staging</strong><span class="badge">1</span></div>
             <article class="job-card">
               <strong>Wave W-102</strong>
-              <p class="small">Lane 3 · 12 pallets</p>
-              <button class="text-button" type="button" data-action="move">Mark shipped →</button>
+              <p class="small">Lane 3 · 12 pallets listed</p>
+              <button class="text-button" type="button" data-action="move">Move to complete →</button>
             </article>
           </div>
           <div class="kanban-column" data-stage="Complete">
@@ -312,8 +318,8 @@
       <section class="panel" id="safety">
         <div class="panel-head">
           <div>
-            <h3>Shift safety checklist</h3>
-            <p>Complete before floor access (<span id="safety-progress">0 / 4</span>)</p>
+            <h3>Four sample safety checks</h3>
+            <p>Mark a check in this browser (<span id="safety-progress">0 / 4</span>)</p>
           </div>
           <div class="wh-bar wh-bar-wide" id="safety-bar" style="--progress:0%" aria-hidden="true"><span></span></div>
         </div>
@@ -346,7 +352,7 @@
       <div class="wh-footer-grid">
         <div>
           <span class="brand">Poluru Depot<span style="color:var(--brand)">.</span></span>
-          <p class="small" style="margin-top:12px">Warehouse operations dashboard template. Inventory, orders, and alerts are fictional demo content.</p>
+          <p class="small" style="margin-top:12px">Fictional warehouse page. Four sample SKUs, four sample orders, and notes kept in this browser.</p>
         </div>
         <div class="wh-footer-links">
           <p class="footer-label">Dashboard</p>
@@ -359,13 +365,14 @@
         <div>
           <p class="footer-label">Author</p>
           <p><strong>Subrahmanyam Poluru</strong></p>
-          <p class="small">Designer &amp; developer · Poluru Labs</p>
+          <p class="small">Designer and template author. Portfolio, work, and contact live on polurus.com.</p>
           <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+          <p class="small"><a href="mailto:mail.polurus@gmail.com">mail.polurus@gmail.com</a></p>
         </div>
       </div>
       <div class="wh-footer-bottom">
         <span>© 2026 Poluru Depot</span>
-        <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+        <span>Built by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
       </div>
     </footer>
   </div>
