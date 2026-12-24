@@ -1,6 +1,6 @@
-# BoxHarbor — Subscription box storefront (Tailwind v4)
+# BoxHarbor — Subscription box storefront
 
-Clean, gradient-free landing page for a fictional subscription box shop. Brand color **#000080** (navy).
+Fictional Harbor City storefront with six sample boxes. Brand color **#000080**.
 
 ## Screenshot
 
@@ -8,16 +8,16 @@ Clean, gradient-free landing page for a fictional subscription box shop. Brand c
 
 ## Fonts
 
-- **Roboto** — headings  
-- **Lato** — UI / labels  
-- **Open Sans** — body  
+- **Roboto** — headings
+- **Lato** — UI / labels
+- **Open Sans** — body
 
 ## Features
 
-- Sticky utility bar + navigation with mobile menu  
-- Six subscription boxes with category filters and search  
-- Watchlist and cart demo (`localStorage`)  
-- Customize preferences, gift form, testimonials, FAQ, contact  
+- Sticky utility bar and navigation with a mobile menu
+- Six sample boxes with four category filters and search
+- Watchlist and cart count kept in `localStorage`
+- Preference, gift, and contact notes kept in this browser
 - Author footer with [polurus.com](https://polurus.com) and **mail.polurus@gmail.com**
 
 ## Preview locally
@@ -34,13 +34,13 @@ Open: `http://127.0.0.1:8080/web/tailwind/subscription-box-storefront/`
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Page structure, Tailwind `@theme`, content |
+| `index.html` | Page structure and sample boxes |
 | `assets/css/style.css` | Grid, toast, reveal |
-| `assets/js/script.js` | Filters, cart, watchlist |
+| `assets/js/script.js` | Filters, cart count, watchlist, local notes |
 | `assets/favicon.svg` | Brand icon |
 
 ## Author
 
-**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com  
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com) · mail.polurus@gmail.com
 
-Free for personal and commercial use.
+Free for personal and commercial use. Boxes and prices are fictional. Forms keep notes in this browser and do not bill, ship, or send mail.

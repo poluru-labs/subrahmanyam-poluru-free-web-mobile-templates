@@ -1,6 +1,6 @@
 # Poluru Plan — Social media content calendar
 
-Sidebar workspace for scheduling posts, viewing the week, and managing channel content—demo data only.
+Fictional content calendar with six sample posts. Brand color **#FE0000**.
 
 ## Screenshot
 
@@ -14,17 +14,33 @@ Sidebar workspace for scheduling posts, viewing the week, and managing channel c
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/social-media-content-calendar/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/social-media-content-calendar/`
 
 ## Features
 
-- Sidebar navigation and KPI overview
-- Flat bar chart and channel mix progress bars (no gradient fills)
-- Seven-day calendar strip and post queue table with channel filters
-- Kanban board with advance action
-- Connected channel cards
+- Sidebar navigation and queue counts from the six sample posts
+- Week strip counts and channel counts from the listed rows
+- Seven-day calendar strip and post queue with channel filters
+- Board cards that move to the next column on this page
+- Drafts kept in `localStorage`
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample posts |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Filters, drafts, board moves |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
+
+Free for personal and commercial use. Posts and channel labels are fictional. Drafts stay in this browser and nothing is published.

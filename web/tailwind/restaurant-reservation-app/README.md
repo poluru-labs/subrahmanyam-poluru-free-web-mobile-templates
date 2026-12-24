@@ -1,6 +1,6 @@
 # Poluru Table — Restaurant reservation app
 
-Light-themed restaurant discovery and table booking template with demo reservations stored locally.
+Fictional restaurant page with six sample venues. Brand color **#DC0083**.
 
 ## Screenshot
 
@@ -14,17 +14,33 @@ Light-themed restaurant discovery and table booking template with demo reservati
 
 ## Preview
 
-Open `index.html` in this folder, or from the `web/tailwind` directory run `python3 -m http.server 8773` and visit `http://localhost:8773/restaurant-reservation-app/`.
+From the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open: `http://127.0.0.1:8080/web/tailwind/restaurant-reservation-app/`
 
 ## Features
 
-- Sticky header with mobile menu
-- Hero search + quick-book panel
-- Restaurant grid with cuisine filters and saved hearts
-- Tonight’s time slots (flat buttons, no gradients)
-- Experiences and support CTAs
+- Sticky header with a mobile menu
+- Hero search synced with restaurant filters
+- Six sample restaurants and five cuisine filters
+- Saved hearts and table notes kept in `localStorage`
+- Nine sample time buttons and three sample experiences
 - Footer with author **Subrahmanyam Poluru** and [portfolio](https://polurus.com)
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Page structure and sample restaurants |
+| `assets/css/style.css` | Layout for this page |
+| `assets/js/script.js` | Filters, saved hearts, local notes |
 
 ## Author
 
 **Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
+
+Free for personal and commercial use. Restaurants and times are fictional. Forms keep notes in this browser and do not book a table or send mail.
