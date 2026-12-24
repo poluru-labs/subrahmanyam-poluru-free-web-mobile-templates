@@ -1,10 +1,17 @@
 <!doctype html>
+<!--
+  Poluru Plan — Social media content calendar
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Plan — Social media content calendar</title>
-  <meta name="description" content="Plan, schedule, and track social posts across channels in one clean content calendar.">
+  <title>Poluru Plan — Six sample posts on this calendar</title>
+  <meta name="description" content="Poluru Plan is a fictional content calendar with six sample posts, four channel labels, and drafts kept in this browser. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#FE0000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,10 +47,6 @@
     <header class="topbar">
       <span>Content hub <span style="color:var(--muted)">/ Overview</span></span>
       <div>
-        <select aria-label="Reporting period" data-chart-period>
-          <option>This week</option>
-          <option>Last week</option>
-        </select>
         <span class="profile" title="Subra Poluru">SP</span>
       </div>
     </header>
@@ -51,33 +54,33 @@
     <main id="main">
       <div class="dash-heading">
         <div>
-          <p class="eyebrow">SOCIAL MEDIA CONTENT CALENDAR</p>
-          <h1>Plan posts with clarity.</h1>
-          <p>Schedule across channels, track drafts, and see the week at a glance—no noisy feeds, just your calendar.</p>
+          <p class="eyebrow">SAMPLE CONTENT CALENDAR</p>
+          <h1>Six sample posts on this calendar</h1>
+          <p>Poluru Plan is a fictional calendar. Filter the six posts, move board cards on this page, and keep a draft in this browser. Nothing is published.</p>
         </div>
-        <button class="primary" type="button" data-action="modal" data-title="New post" data-kind="New post">New post</button>
+        <button class="primary" type="button" data-action="modal" data-title="New post" data-kind="New post">Keep a draft</button>
       </div>
 
       <div class="stats" id="overview">
         <article class="stat">
-          <span class="small">Scheduled this week</span>
-          <div class="metric">18</div>
-          <span class="trend">6 publishing today</span>
+          <span class="small">Scheduled in the queue</span>
+          <div class="metric">3</div>
+          <span class="trend">Product tip, thread, carousel</span>
         </article>
         <article class="stat">
-          <span class="small">Drafts in progress</span>
-          <div class="metric">7</div>
-          <span class="trend">3 need assets</span>
+          <span class="small">Drafts in the queue</span>
+          <div class="metric">1</div>
+          <span class="trend">Reel · Launch day</span>
         </article>
         <article class="stat">
-          <span class="small">Published (7d)</span>
-          <div class="metric">24</div>
-          <span class="trend">On brand guidelines</span>
+          <span class="small">In review</span>
+          <div class="metric">1</div>
+          <span class="trend">BTS · Office tour</span>
         </article>
         <article class="stat">
-          <span class="small">Engagement index</span>
-          <div class="metric">4.2k</div>
-          <span class="trend">Demo aggregate</span>
+          <span class="small">Published in the queue</span>
+          <div class="metric">1</div>
+          <span class="trend">Case study · Poluru Labs</span>
         </article>
       </div>
 
@@ -85,45 +88,50 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Posts by day</h3>
-              <p>Scheduled volume</p>
+              <h3>Week strip counts</h3>
+              <p>Items listed on the seven-day strip</p>
             </div>
           </div>
-          <div class="chart" aria-label="Weekly scheduled posts: 3, 5, 4, 6, 5, 2, 1">
-            <div class="bar" style="--height:35%"><span>Mon</span></div>
-            <div class="bar" style="--height:58%"><span>Tue</span></div>
-            <div class="bar" style="--height:48%"><span>Wed</span></div>
-            <div class="bar" style="--height:72%"><span>Thu</span></div>
-            <div class="bar" style="--height:60%"><span>Fri</span></div>
-            <div class="bar" style="--height:28%"><span>Sat</span></div>
-            <div class="bar" style="--height:18%"><span>Sun</span></div>
+          <div class="chart" aria-label="Week strip items: Monday 2, Tuesday 2, Wednesday 1, Thursday 2, Friday 1, Saturday 0, Sunday 1">
+            <div class="bar" style="--height:100%"><span>Mon</span></div>
+            <div class="bar" style="--height:100%"><span>Tue</span></div>
+            <div class="bar" style="--height:50%"><span>Wed</span></div>
+            <div class="bar" style="--height:100%"><span>Thu</span></div>
+            <div class="bar" style="--height:50%"><span>Fri</span></div>
+            <div class="bar" style="--height:8%"><span>Sat</span></div>
+            <div class="bar" style="--height:50%"><span>Sun</span></div>
           </div>
         </section>
 
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h3>Channel mix</h3>
-              <p>This week’s schedule</p>
+              <h3>Queue by channel</h3>
+              <p>Counts from the six post rows</p>
             </div>
-            <button class="secondary" type="button" data-action="export">Export ↗</button>
+            <button class="secondary" type="button" data-action="export">Keep a CSV</button>
           </div>
           <div class="progress-card">
             <div class="fulfillment-row">
               <span>LinkedIn</span>
-              <strong>8</strong>
+              <strong>2</strong>
             </div>
-            <div class="progress" style="--progress:44%"><span></span></div>
+            <div class="progress" style="--progress:33%"><span></span></div>
             <div class="fulfillment-row">
               <span>Instagram</span>
-              <strong>6</strong>
+              <strong>2</strong>
             </div>
             <div class="progress" style="--progress:33%"><span></span></div>
             <div class="fulfillment-row">
               <span>X</span>
-              <strong>4</strong>
+              <strong>1</strong>
             </div>
-            <div class="progress" style="--progress:22%"><span></span></div>
+            <div class="progress" style="--progress:17%"><span></span></div>
+            <div class="fulfillment-row">
+              <span>TikTok</span>
+              <strong>1</strong>
+            </div>
+            <div class="progress" style="--progress:17%"><span></span></div>
           </div>
         </section>
       </div>
@@ -132,9 +140,9 @@
         <div class="panel-head">
           <div>
             <h3>Week of Oct 26</h3>
-            <p>Scheduled slots</p>
+            <p>Nine sample slots on the strip</p>
           </div>
-          <button class="text-button" type="button" data-action="modal" data-title="Full calendar" data-kind="View calendar">Month view</button>
+          <button class="text-button" type="button" data-action="modal" data-title="Week strip" data-kind="View calendar">Week note</button>
         </div>
         <div class="week-cal">
           <article class="week-day">
@@ -173,7 +181,7 @@
           <article class="week-day">
             <h4>Sat 31</h4>
             <ul>
-              <li class="small" style="list-style:none;margin:0;color:var(--muted)">No posts scheduled</li>
+              <li class="small">No posts on this day</li>
             </ul>
           </article>
           <article class="week-day">
@@ -189,7 +197,7 @@
         <div class="panel-head">
           <div>
             <h3>Post queue</h3>
-            <p>Search and filter by channel</p>
+            <p>Six sample rows. Search and filter by channel.</p>
           </div>
         </div>
         <div class="filters">
@@ -198,7 +206,7 @@
           <button class="filter" type="button" data-filter="Instagram" aria-pressed="false">Instagram</button>
           <button class="filter" type="button" data-filter="X" aria-pressed="false">X</button>
           <button class="filter" type="button" data-filter="TikTok" aria-pressed="false">TikTok</button>
-          <input class="search" type="search" placeholder="Search posts…" aria-label="Search posts">
+          <input class="search" type="search" placeholder="Search posts" aria-label="Search posts">
         </div>
         <div class="table-wrap collection">
           <table>
@@ -263,16 +271,16 @@
               </tr>
             </tbody>
           </table>
-          <p class="empty" hidden>No posts match your search.</p>
+          <p class="empty" hidden>No posts match that search.</p>
         </div>
-        <p class="social-disclaimer">Demo calendar only. Posts, metrics, and channels are fictional. No live social APIs connected.</p>
+        <p class="social-disclaimer">Sample calendar only. Posts and channel labels are fictional. This page is not connected to a social account.</p>
       </section>
 
       <section class="panel" id="board">
         <div class="panel-head">
           <div>
             <h3>Content board</h3>
-            <p>Advance cards to the next stage (demo)</p>
+            <p>Four sample cards. Advance moves a card to the next column on this page.</p>
           </div>
         </div>
         <div class="kanban">
@@ -282,13 +290,13 @@
               <h3>Customer quote series</h3>
               <p class="small">Poluru · Needs copy</p>
               <span class="badge">Idea</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
             <article class="job-card">
               <h3>Holiday giveaway</h3>
               <p class="small">Subbu · Legal review</p>
               <span class="badge">Idea</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
           </section>
           <section class="kanban-column" data-stage="Draft">
@@ -297,7 +305,7 @@
               <h3>Feature highlight video</h3>
               <p class="small">Subra · Asset due Oct 27</p>
               <span class="badge">Draft</span><br>
-              <button class="text-button" type="button" data-action="move">Advance →</button>
+              <button class="text-button" type="button" data-action="move">Advance</button>
             </article>
           </section>
           <section class="kanban-column" data-stage="Scheduled">
@@ -315,34 +323,34 @@
       <section class="panel" id="channels">
         <div class="panel-head">
           <div>
-            <h3>Connected channels</h3>
-            <p>Demo accounts for layout</p>
+            <h3>Channel labels</h3>
+            <p>Four sample labels for this calendar. No account is connected.</p>
           </div>
         </div>
         <div class="channel-grid">
           <article class="channel-card">
             <span class="channel-pill channel-linkedin">LinkedIn</span>
             <h3>Poluru Labs</h3>
-            <p class="small">8 posts this week · Last sync 10 min ago</p>
-            <button class="text-button" type="button" data-action="modal" data-title="LinkedIn · Poluru Labs" data-kind="View channel">Manage</button>
+            <p class="small">2 posts in the queue</p>
+            <button class="text-button" type="button" data-action="modal" data-title="LinkedIn · Poluru Labs" data-kind="View channel">Open label</button>
           </article>
           <article class="channel-card">
             <span class="channel-pill channel-instagram">Instagram</span>
             <h3>@poluru.studio</h3>
-            <p class="small">6 posts this week · Last sync 1 hr ago</p>
-            <button class="text-button" type="button" data-action="modal" data-title="@poluru.studio" data-kind="View channel">Manage</button>
+            <p class="small">2 posts in the queue</p>
+            <button class="text-button" type="button" data-action="modal" data-title="@poluru.studio" data-kind="View channel">Open label</button>
           </article>
           <article class="channel-card">
             <span class="channel-pill channel-x">X</span>
             <h3>@poluru_labs</h3>
-            <p class="small">4 posts this week · Last sync 20 min ago</p>
-            <button class="text-button" type="button" data-action="modal" data-title="@poluru_labs" data-kind="View channel">Manage</button>
+            <p class="small">1 post in the queue</p>
+            <button class="text-button" type="button" data-action="modal" data-title="@poluru_labs" data-kind="View channel">Open label</button>
           </article>
           <article class="channel-card">
             <span class="channel-pill channel-tiktok">TikTok</span>
             <h3>@subra.builds</h3>
-            <p class="small">2 posts this week · Last sync 3 hr ago</p>
-            <button class="text-button" type="button" data-action="modal" data-title="@subra.builds" data-kind="View channel">Manage</button>
+            <p class="small">1 post in the queue</p>
+            <button class="text-button" type="button" data-action="modal" data-title="@subra.builds" data-kind="View channel">Open label</button>
           </article>
         </div>
       </section>
@@ -352,10 +360,10 @@
       <div class="social-footer-grid">
         <div>
           <span class="brand">Poluru Plan<span style="color:var(--brand)">.</span></span>
-          <p class="small" style="margin-top:12px">Social media content calendar template. Posts, metrics, and channels are fictional demo content.</p>
+          <p class="small" style="margin-top:12px">Fictional content calendar. The six sample posts and local drafts stay on this page.</p>
         </div>
         <div class="social-footer-links">
-          <p class="footer-label">Workspace</p>
+          <p class="footer-label">Page</p>
           <a href="#overview">Overview</a>
           <a href="#calendar">Calendar</a>
           <a href="#posts">Posts</a>
@@ -365,13 +373,13 @@
         <div>
           <p class="footer-label">Author</p>
           <p><strong>Subrahmanyam Poluru</strong></p>
-          <p class="small">Designer &amp; developer · Poluru Labs</p>
-          <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+          <p class="small">Designer and developer · Poluru Labs</p>
+          <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio</a>
         </div>
       </div>
       <div class="social-footer-bottom">
-        <span>© 2026 Poluru Plan</span>
-        <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+        <span>© 2026 Poluru Plan. Fictional sample. No live publishing.</span>
+        <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
       </div>
     </footer>
   </div>
