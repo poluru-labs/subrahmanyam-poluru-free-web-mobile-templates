@@ -1,10 +1,17 @@
 <!doctype html>
+<!--
+  Poluru Table — Restaurant reservation app
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Table — Restaurant reservation app</title>
-  <meta name="description" content="Discover restaurants, check availability, and book tables in seconds—with clear menus and calm design.">
+  <title>Poluru Table — Six sample restaurants on this board</title>
+  <meta name="description" content="Poluru Table is a fictional restaurant page with six sample venues, cuisine filters, and table notes kept in this browser. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#DC0083">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,13 +29,13 @@
       </a>
       <nav class="dine-nav" aria-label="Main navigation">
         <a href="#restaurants">Restaurants</a>
-        <a href="#availability">Availability</a>
+        <a href="#availability">Sample times</a>
         <a href="#experiences">Experiences</a>
         <a href="#help">Help</a>
       </nav>
       <div class="dine-header-actions">
-        <button class="secondary" type="button" data-action="modal" data-title="Your reservations" data-kind="View reservations">My bookings</button>
-        <button class="primary" type="button" data-action="modal" data-title="Book a table" data-kind="Book table">Book a table</button>
+        <button class="secondary" type="button" data-action="modal" data-title="Local table notes" data-kind="View reservations">Local notes</button>
+        <button class="primary" type="button" data-action="modal" data-title="Keep a table note" data-kind="Book table">Keep a table note</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -39,10 +46,10 @@
     </div>
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#restaurants">Restaurants</a>
-      <a href="#availability">Availability</a>
+      <a href="#availability">Sample times</a>
       <a href="#experiences">Experiences</a>
       <a href="#help">Help</a>
-      <button class="primary" type="button" data-action="modal" data-title="Book a table" data-kind="Book table">Book a table</button>
+      <button class="primary" type="button" data-action="modal" data-title="Keep a table note" data-kind="Book table">Keep a table note</button>
     </div>
   </header>
 
@@ -50,33 +57,33 @@
     <section class="dine-hero">
       <div class="container dine-hero-grid">
         <div class="dine-hero-copy">
-          <p class="eyebrow">RESTAURANT RESERVATION APP</p>
-          <h1>Dine out.<br>Book in a tap.</h1>
-          <p>Search by cuisine or neighborhood, see real-time table times, and hold a reservation—no phone tag, no clutter.</p>
+          <p class="eyebrow">SAMPLE RESTAURANT BOARD</p>
+          <h1>Six sample restaurants on this board</h1>
+          <p>Poluru Table is a fictional restaurant page. Filter the six venues, save a heart in this browser, and keep a table note on this page. Nothing is booked.</p>
           <form class="dine-search" role="search" aria-label="Search restaurants">
             <label class="sr-only" for="restaurant-search">Search restaurants</label>
-            <input class="search dine-search-input" id="restaurant-search" type="search" placeholder="Restaurant, cuisine, or city…" autocomplete="off">
+            <input class="search dine-search-input" id="restaurant-search" type="search" placeholder="Restaurant, cuisine, or city" autocomplete="off">
             <button class="primary" type="submit">Search</button>
           </form>
           <div class="dine-kpi">
             <div>
-              <strong>320+</strong>
-              <span>Partner restaurants</span>
+              <strong>6</strong>
+              <span>Sample restaurants</span>
             </div>
             <div>
-              <strong>Today</strong>
-              <span>Tables from 5:00 PM</span>
+              <strong>5</strong>
+              <span>Cuisine filters</span>
             </div>
             <div>
-              <strong>Free</strong>
-              <span>Cancel up to 2h</span>
+              <strong>This browser</strong>
+              <span>Table notes stay here</span>
             </div>
           </div>
         </div>
-        <aside class="dine-quickbook" aria-label="Quick booking">
-          <h3>Quick book</h3>
-          <p class="small">Demo only—saves in this browser.</p>
-          <form class="quickbook-form" id="quickbook">
+        <aside class="dine-quickbook" aria-label="Sample time filter">
+          <h3>Sample party and time</h3>
+          <p class="small">This form filters the board. It does not hold a table.</p>
+          <form class="quickbook-form" id="quickbook" novalidate>
             <label>Party size
               <select name="party">
                 <option>2 guests</option>
@@ -96,7 +103,7 @@
                 <option>8:30 PM</option>
               </select>
             </label>
-            <button class="primary" type="submit">Find tables</button>
+            <button class="primary" type="submit">Show sample times</button>
           </form>
         </aside>
       </div>
@@ -105,18 +112,18 @@
     <section id="about" class="feature-grid dine-features">
       <div>
         <b>01 /</b>
-        <h3>Live availability</h3>
-        <p>See open times before you commit—updated by the restaurant, not guesswork.</p>
+        <h3>Filter the six venues</h3>
+        <p>Use cuisine buttons or search by name and city. The board on this page is the full list.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Preferences saved</h3>
-        <p>Dietary notes, seating requests, and celebrations travel with your booking.</p>
+        <h3>Hearts stay here</h3>
+        <p>Saved restaurants stay in this browser. There is no account and no sync to another device.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Trusted reviews</h3>
-        <p>Verified diners only—no inflated stars from one-off promos.</p>
+        <h3>Table notes stay here</h3>
+        <p>The note form keeps a record in this browser. No restaurant is contacted and no table is held.</p>
       </div>
     </section>
 
@@ -124,9 +131,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">RESTAURANTS</p>
-          <h2>Places worth the reservation.</h2>
+          <h2>Six sample restaurants</h2>
         </div>
-        <p>Demo venues—filter by cuisine or search by name and city.</p>
+        <p>Filter by cuisine or search by name and city.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -135,22 +142,22 @@
         <button class="filter" type="button" data-filter="Mexican" aria-pressed="false">Mexican</button>
         <button class="filter" type="button" data-filter="American" aria-pressed="false">American</button>
         <button class="filter" type="button" data-filter="Fine dining" aria-pressed="false">Fine dining</button>
-        <input class="search" type="search" placeholder="Filter restaurants…" aria-label="Filter restaurants">
+        <input class="search" type="search" placeholder="Filter restaurants" aria-label="Filter restaurants">
       </div>
       <div class="grid collection">
         <article class="restaurant-card" data-search="Trattoria Poluru Italian Austin pasta Subra" data-category="Italian">
           <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Elegant restaurant dining room" loading="lazy" width="1200" height="800">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Restaurant dining room with set tables" loading="lazy" width="1200" height="800">
             <span class="cuisine-pill cuisine-italian">Italian</span>
             <button class="favorite" aria-label="Save Trattoria Poluru" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">Austin · $$$ · 4.8 ★</p>
+            <p class="small">Austin · Sample Italian venue</p>
             <h3>Trattoria Poluru</h3>
-            <p class="small">Hand-rolled pasta, natural wine, and a sunny patio.</p>
+            <p class="small">Pasta, wine, and a patio listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Trattoria Poluru" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Trattoria Poluru" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Trattoria Poluru" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
@@ -161,12 +168,12 @@
             <button class="favorite" aria-label="Save Sakura House" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">Denver · $$ · 4.9 ★</p>
+            <p class="small">Denver · Sample Japanese venue</p>
             <h3>Sakura House</h3>
-            <p class="small">Omakase counter and late-night ramen bar.</p>
+            <p class="small">Counter seating and a ramen bar listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Sakura House" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Sakura House" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Sakura House" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
@@ -177,12 +184,12 @@
             <button class="favorite" aria-label="Save Casa Subbu" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">Chicago · $$ · 4.7 ★</p>
+            <p class="small">Chicago · Sample Mexican venue</p>
             <h3>Casa Subbu</h3>
-            <p class="small">Wood-fired tacos, mezcal flights, and live música weekends.</p>
+            <p class="small">Tacos and a weekend music night listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Casa Subbu" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Casa Subbu" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Casa Subbu" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
@@ -193,12 +200,12 @@
             <button class="favorite" aria-label="Save Harbor Grill" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">Seattle · $$$ · 4.6 ★</p>
+            <p class="small">Seattle · Sample American venue</p>
             <h3>Harbor Grill</h3>
-            <p class="small">Pacific catch, oyster bar, and sunset deck seating.</p>
+            <p class="small">Seafood and deck seating listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Harbor Grill" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Harbor Grill" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Harbor Grill" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
@@ -209,12 +216,12 @@
             <button class="favorite" aria-label="Save Velvet Room" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">New York · $$$$ · 4.9 ★</p>
+            <p class="small">New York · Sample tasting-menu venue</p>
             <h3>Velvet Room</h3>
-            <p class="small">Seasonal tasting menu · jacket preferred · wine pairings.</p>
+            <p class="small">Seasonal tasting menu listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Velvet Room" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Velvet Room" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Velvet Room" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
@@ -225,27 +232,27 @@
             <button class="favorite" aria-label="Save Morning Table" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
-            <p class="small">Portland · $$ · 4.8 ★</p>
+            <p class="small">Portland · Sample brunch venue</p>
             <h3>Morning Table</h3>
-            <p class="small">All-day brunch, local roasts, and vegan-friendly plates.</p>
+            <p class="small">All-day brunch plates listed as sample copy.</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Morning Table" data-kind="View restaurant">View</button>
-              <button class="primary card-book" type="button" data-action="modal" data-title="Morning Table" data-kind="Book table">Reserve</button>
+              <button class="primary card-book" type="button" data-action="modal" data-title="Morning Table" data-kind="Book table">Keep a note</button>
             </div>
           </div>
         </article>
-        <p class="empty" hidden>No restaurants match your search.</p>
+        <p class="empty" hidden>No restaurants match that search.</p>
       </div>
-      <p class="dine-disclaimer">Demo app only. Restaurants, times, and reviews are fictional. No live reservation or payment system is connected.</p>
+      <p class="dine-disclaimer">Sample board only. Restaurants and times are fictional. This page is not connected to a reservation or payment system.</p>
     </section>
 
     <section id="availability" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">TONIGHT</p>
-          <h2>Open tables near you.</h2>
+          <p class="eyebrow">SAMPLE TIMES</p>
+          <h2>Nine sample time buttons</h2>
         </div>
-        <p>Sample slots for layout—tap a time to start a demo booking.</p>
+        <p>These times are layout copy. A tap opens the table-note form.</p>
       </div>
       <div class="slot-grid">
         <article class="slot-card">
@@ -279,42 +286,42 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">EXPERIENCES</p>
-          <h2>More than dinner.</h2>
+          <h2>Three sample experiences</h2>
         </div>
-        <p>Chef’s tables and events—search applies; cuisine filters do not hide these.</p>
+        <p>Search applies to these cards. Cuisine filters leave them visible.</p>
       </div>
       <div class="grid collection">
         <article class="guide-card" data-search="Chef counter omakase Experience">
-          <span class="doc-icon" aria-hidden="true">👨‍🍳</span>
+          <span class="doc-icon" aria-hidden="true">8</span>
           <p class="small">8 seats · Japanese</p>
           <h3>Chef’s counter night</h3>
-          <p class="small">Seven-course omakase with sake pairings at Sakura House.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Chef’s counter night" data-kind="Book table">Book experience</button>
+          <p class="small">Sample omakase note for Sakura House.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Chef’s counter night" data-kind="Book table">Keep a note</button>
         </article>
         <article class="guide-card" data-search="Wine dinner Italian Experience">
-          <span class="doc-icon" aria-hidden="true">🍷</span>
+          <span class="doc-icon" aria-hidden="true">4</span>
           <p class="small">24 seats · Italian</p>
           <h3>Natural wine supper</h3>
-          <p class="small">Four courses with small-producer pours at Trattoria Poluru.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Natural wine supper" data-kind="Book table">Book experience</button>
+          <p class="small">Sample four-course note for Trattoria Poluru.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Natural wine supper" data-kind="Book table">Keep a note</button>
         </article>
         <article class="guide-card" data-search="Private dining room groups Experience">
-          <span class="doc-icon" aria-hidden="true">🎉</span>
+          <span class="doc-icon" aria-hidden="true">14</span>
           <p class="small">Up to 14 · Any cuisine</p>
           <h3>Private dining</h3>
-          <p class="small">Birthdays, team dinners, and prefixed menus—demo inquiry only.</p>
-          <button class="text-button" type="button" data-action="modal" data-title="Private dining" data-kind="Private event">Inquire</button>
+          <p class="small">Sample group note. The form stays in this browser.</p>
+          <button class="text-button" type="button" data-action="modal" data-title="Private dining" data-kind="Private event">Keep a note</button>
         </article>
-        <p class="empty" hidden>No experiences match your search.</p>
+        <p class="empty" hidden>No experiences match that search.</p>
       </div>
     </section>
 
     <section class="banner dine-banner" id="help">
       <div>
-        <h2>Need to change a booking?</h2>
-        <p>Modify party size or cancel within the free window—demo support only.</p>
+        <h2>Keep a support note</h2>
+        <p>The form keeps a note in this browser. Nothing is sent, and no booking is changed.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Reservation support" data-kind="Contact support">Get help</button>
+      <button class="primary" type="button" data-action="modal" data-title="Support note" data-kind="Contact support">Keep a support note</button>
     </section>
   </main>
 
@@ -322,25 +329,25 @@
     <div class="container dine-footer-grid">
       <div class="dine-footer-brand">
         <span class="brand">Poluru Table<span style="color:var(--brand)">.</span></span>
-        <p class="small">Restaurant reservation app template. Venues, times, and reviews are fictional demo content.</p>
+        <p class="small">Fictional restaurant page. The six sample venues and local table notes stay on this page.</p>
       </div>
       <div class="dine-footer-links">
-        <p class="footer-label">App</p>
+        <p class="footer-label">Page</p>
         <a href="#restaurants">Restaurants</a>
-        <a href="#availability">Availability</a>
+        <a href="#availability">Sample times</a>
         <a href="#experiences">Experiences</a>
         <a href="#help">Help</a>
       </div>
       <div class="dine-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
-        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+        <p class="small">Designer and developer · Poluru Labs</p>
+        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio</a>
       </div>
     </div>
     <div class="container dine-footer-bottom">
-      <span>© 2026 Poluru Table</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>© 2026 Poluru Table. Fictional sample. No live booking.</span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
