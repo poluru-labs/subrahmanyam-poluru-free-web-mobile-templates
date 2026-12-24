@@ -921,6 +921,16 @@ body {
   resize: vertical;
 }
 
+.ql-form-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ql-muted);
+}
+
+.ql-reply.was-validated textarea:invalid {
+  border-color: #b42318;
+}
+
 .ql-reply textarea:focus {
   outline: 2px solid var(--ql-primary);
   outline-offset: 1px;
