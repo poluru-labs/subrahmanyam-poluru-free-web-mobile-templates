@@ -71,6 +71,16 @@ html {
   color: #f4f7fb;
 }
 
+.form-note {
+  color: #4a5568;
+}
+
+.was-validated input:invalid,
+.was-validated select:invalid,
+.was-validated textarea:invalid {
+  border-color: #9a3412;
+}
+
 .vd-path-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

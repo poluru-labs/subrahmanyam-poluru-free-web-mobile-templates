@@ -1,5 +1,5 @@
 /**
- * Reeldesk — Video course marketplace
+ * Reeldesk — eight sample courses
  */
 (function () {
   "use strict";
@@ -10,13 +10,14 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   var savedKey = "reeldesk:saved";
-  var enrollKey = "reeldesk:enrolls";
+  var noteKey = "reeldesk:notes";
+  var contactKey = "reeldesk:contact";
   var toastEl = document.getElementById("vdToast");
   var toastTimer;
   var category = "all";
   var savedOnly = false;
   var saved = [];
-  var enrolls = [];
+  var notes = [];
 
   var courseTitles = {
     "modern-web": "Modern web foundations",
@@ -42,9 +43,9 @@
   }
 
   try {
-    enrolls = JSON.parse(localStorage.getItem(enrollKey) || "[]") || [];
+    notes = JSON.parse(localStorage.getItem(noteKey) || "[]") || [];
   } catch {
-    enrolls = [];
+    notes = [];
   }
 
   function showToast(title, body) {
@@ -68,10 +69,13 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function field(form, id) {
+    return form.querySelector("#" + id)?.value?.trim() || "";
+  }
+
+  function setNote(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
   }
 
   var navToggle = document.getElementById("vdNavToggle");
@@ -201,10 +205,10 @@
     var idx = saved.indexOf(id);
     if (idx === -1) {
       saved.push(id);
-      showToast("Saved", courseTitles[id] || "Course saved on this device.");
+      showToast("Pinned", (courseTitles[id] || "Course") + " is pinned in this browser.");
     } else {
       saved.splice(idx, 1);
-      showToast("Removed", "Course left your saved list.");
+      showToast("Removed", "Course left the pin list.");
     }
     writeList(savedKey, saved);
     updateSavedCount();
@@ -212,32 +216,46 @@
     applyFilters();
   });
 
-  function renderEnrolls() {
+  function emptyNote(text) {
+    var item = document.createElement("li");
+    item.className = "rounded-xl border border-dashed border-line px-3 py-4 text-center text-muted";
+    item.textContent = text;
+    return item;
+  }
+
+  function renderNotes() {
     var list = document.getElementById("vdEnrollList");
     if (!list) return;
-    if (!enrolls.length) {
-      list.innerHTML =
-        '<li class="rounded-xl border border-dashed border-line px-3 py-4 text-center text-muted">No enroll requests yet.</li>';
+    list.replaceChildren();
+    if (!notes.length) {
+      list.appendChild(emptyNote("No course notes yet."));
       return;
     }
-    list.innerHTML = enrolls
+    notes
       .slice()
       .reverse()
-      .map(function (item, index) {
-        var realIndex = enrolls.length - 1 - index;
-        return (
-          '<li class="rounded-xl border border-line bg-brand-soft px-3 py-2"><div class="flex justify-between gap-2"><strong class="font-display text-sm text-ink">' +
-          esc(item.name) +
-          '</strong><button type="button" class="font-ui text-xs font-bold text-brand-ink vd-remove-enroll" data-index="' +
-          realIndex +
-          '">Remove</button></div><span class="text-xs text-muted">' +
-          esc(courseTitles[item.course] || item.course) +
-          " · " +
-          esc(item.paceLabel) +
-          "</span></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item, index) {
+        var realIndex = notes.length - 1 - index;
+        var row = document.createElement("li");
+        row.className = "rounded-xl border border-line bg-brand-soft px-3 py-2";
+        var head = document.createElement("div");
+        head.className = "flex justify-between gap-2";
+        var name = document.createElement("strong");
+        name.className = "font-display text-sm text-ink";
+        name.textContent = item.name;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "font-ui text-xs font-bold text-brand-ink vd-remove-enroll";
+        remove.setAttribute("data-index", String(realIndex));
+        remove.textContent = "Remove";
+        head.append(name, remove);
+        var meta = document.createElement("span");
+        meta.className = "text-xs text-muted";
+        meta.textContent =
+          (courseTitles[item.course] || item.course) + " · " + (item.paceLabel || item.pace);
+        row.append(head, meta);
+        list.appendChild(row);
+      });
   }
 
   document.getElementById("vdEnrollList")?.addEventListener("click", function (event) {
@@ -245,43 +263,65 @@
     if (!btn) return;
     var index = Number(btn.getAttribute("data-index"));
     if (Number.isNaN(index)) return;
-    enrolls.splice(index, 1);
-    writeList(enrollKey, enrolls);
-    renderEnrolls();
-    showToast("Removed", "Enrollment deleted from this browser.");
+    notes.splice(index, 1);
+    writeList(noteKey, notes);
+    renderNotes();
+    showToast("Removed", "Course note left this browser.");
   });
 
   document.getElementById("vdEnrollForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.currentTarget;
-    var name = form.querySelector("#vdEnrollName")?.value?.trim() || "";
-    var email = form.querySelector("#vdEnrollEmail")?.value?.trim() || "";
-    var course = form.querySelector("#vdEnrollCourse")?.value || "";
-    var pace = form.querySelector("#vdEnrollPace")?.value || "";
-    if (!name || !email || !course || !pace) return;
-    enrolls.push({
-      name: name,
-      email: email,
-      course: course,
-      pace: pace,
-      paceLabel: paceLabels[pace] || pace,
-      saved: saved.slice(),
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("vdEnrollNote", "Fill in the required fields. Nothing was sent.");
+      return;
+    }
+    notes.push({
+      name: field(form, "vdEnrollName"),
+      email: field(form, "vdEnrollEmail"),
+      course: form.querySelector("#vdEnrollCourse")?.value || "",
+      pace: form.querySelector("#vdEnrollPace")?.value || "",
+      paceLabel: paceLabels[form.querySelector("#vdEnrollPace")?.value] || "",
       at: new Date().toISOString(),
     });
-    writeList(enrollKey, enrolls);
-    renderEnrolls();
+    writeList(noteKey, notes);
+    renderNotes();
     form.reset();
-    showToast("Enrollment saved", "Demo request stored locally.");
+    form.classList.remove("was-validated");
+    setNote("vdEnrollNote", "Note kept in this browser. Nothing was enrolled and nothing was sent.");
+    showToast("Note kept", "Course note stayed in this browser. Nothing was sent.");
   });
 
   document.getElementById("vdContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.currentTarget.reset();
-    showToast("Note saved", "Demo only — nothing was emailed.");
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("vdContactNote", "Fill in the required fields. Nothing was emailed.");
+      return;
+    }
+    var stored = [];
+    try {
+      stored = JSON.parse(localStorage.getItem(contactKey) || "[]") || [];
+    } catch {
+      stored = [];
+    }
+    stored.push({
+      name: field(form, "vdContactName"),
+      email: field(form, "vdContactEmail"),
+      message: field(form, "vdContactMsg"),
+      at: new Date().toISOString(),
+    });
+    writeList(contactKey, stored);
+    form.reset();
+    form.classList.remove("was-validated");
+    setNote("vdContactNote", "Note kept in this browser. Nothing was emailed.");
+    showToast("Note kept", "Contact note stayed in this browser. Nothing was emailed.");
   });
 
   updateSavedCount();
   syncSaveButtons();
-  renderEnrolls();
+  renderNotes();
   applyFilters();
 })();
