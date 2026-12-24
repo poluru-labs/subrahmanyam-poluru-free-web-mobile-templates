@@ -1,10 +1,17 @@
 <!doctype html>
+<!--
+  Poluru Serve — Volunteer coordination platform
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Serve — Volunteer coordination platform</title>
-  <meta name="description" content="Find shifts, coordinate teams, and track hours in one calm volunteer workspace for nonprofits and community orgs.">
+  <title>Poluru Serve — Four sample volunteer roles</title>
+  <meta name="description" content="Fictional volunteer page with four sample roles, four shift rows, and notes kept in this browser. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#EE5007">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +34,8 @@
         <a href="#hours">Hours</a>
       </nav>
       <div class="vol-header-actions">
-        <button class="secondary" type="button" data-action="export">Export roster</button>
-        <button class="primary" type="button" data-action="modal" data-title="Your shifts" data-kind="View signups">Shifts · 0</button>
+        <button class="secondary" type="button" data-action="export">Keep a CSV</button>
+        <button class="primary" type="button" data-action="modal" data-title="Shift notes" data-kind="View notes">Notes · 0</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -42,7 +49,7 @@
       <a href="#shifts">Shifts</a>
       <a href="#teams">Teams</a>
       <a href="#hours">Hours</a>
-      <button class="primary" type="button" data-action="modal" data-title="Your shifts" data-kind="View signups">Shifts · 0</button>
+      <button class="primary" type="button" data-action="modal" data-title="Shift notes" data-kind="View notes">Notes · 0</button>
     </div>
   </header>
 
@@ -50,26 +57,26 @@
     <section class="vol-hero">
       <div class="container vol-hero-grid">
         <div class="vol-hero-copy">
-          <p class="eyebrow">VOLUNTEER COORDINATION PLATFORM</p>
-          <h1>People power.<br>Organized.</h1>
-          <p>Post opportunities, fill shifts, message teams, and log hours—without spreadsheets chasing volunteers.</p>
+          <p class="eyebrow">Volunteer coordination platform</p>
+          <h1>Four sample volunteer roles</h1>
+          <p>This fictional page lists four roles, four shift rows, and three team cards. Pins and notes stay in this browser. No shift is reserved and nothing is sent.</p>
           <form class="vol-search" role="search" aria-label="Search opportunities">
             <label class="sr-only" for="vol-search">Search opportunities</label>
             <input class="search vol-search-input" id="vol-search" type="search" placeholder="Role, city, or organization…" autocomplete="off">
-            <button class="primary" type="submit">Find roles</button>
+            <button class="primary" type="submit">Filter roles</button>
           </form>
           <div class="vol-kpi">
             <div>
-              <strong>1,248</strong>
-              <span>Active volunteers</span>
+              <strong>4</strong>
+              <span>Sample roles</span>
             </div>
             <div>
-              <strong>6,420</strong>
-              <span>Hours this month</span>
+              <strong>4</strong>
+              <span>Shift rows</span>
             </div>
             <div>
-              <strong>38</strong>
-              <span>Partner orgs</span>
+              <strong>This browser</strong>
+              <span>Notes stay here</span>
             </div>
           </div>
         </div>
@@ -78,9 +85,8 @@
           <div class="vol-featured-body">
             <span class="vol-pill vol-community">Community</span>
             <strong>Saturday food pantry · Morning crew</strong>
-            <p class="small">Sat, Nov 8 · 8:00 AM – 12:00 PM · 6 of 10 spots filled</p>
-            <div class="shift-meter" aria-hidden="true"><span style="width:60%"></span></div>
-            <button class="primary" type="button" data-action="modal" data-title="Saturday food pantry · Morning crew" data-kind="Join shift">Join shift</button>
+            <p class="small">Sat, Nov 8 · 8:00 AM – 12:00 PM · Sample crew of 10 listed spots</p>
+            <button class="primary" type="button" data-action="modal" data-title="Saturday food pantry · Morning crew" data-kind="Keep shift note">Keep a shift note</button>
           </div>
         </aside>
       </div>
@@ -89,28 +95,28 @@
     <section id="about" class="feature-grid vol-features">
       <div>
         <b>01 /</b>
-        <h3>Shift scheduling</h3>
-        <p>Capacity, waitlists, and reminders—demo cards show open spots at a glance.</p>
+        <h3>Four sample roles</h3>
+        <p>Filter by cause or search by keyword. Cards stay on this page.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Team messaging</h3>
-        <p>Coordinators reach the right group without noisy group chats.</p>
+        <h3>Local notes</h3>
+        <p>A shift note or team note stays in this browser. Nothing is emailed.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Hour tracking</h3>
-        <p>Volunteers check in; admins export totals for grants and reports.</p>
+        <h3>Four checklist steps</h3>
+        <p>Mark a step done in this browser. No live scheduling is connected.</p>
       </div>
     </section>
 
     <section id="opportunities" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">OPPORTUNITIES</p>
-          <h2>Roles that need you.</h2>
+          <p class="eyebrow">Opportunities</p>
+          <h2>Four sample roles</h2>
         </div>
-        <p>Demo listings—filter by cause or search by keyword.</p>
+        <p>Filter by cause or search by keyword.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
@@ -132,7 +138,7 @@
             <p class="small">Neighbor Aid Co-op · Austin · Ongoing</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Food pantry · Packing &amp; delivery" data-kind="View opportunity">Details</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Food pantry · Packing &amp; delivery" data-kind="Join shift">Sign up</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Food pantry · Packing &amp; delivery" data-kind="Keep shift note">Keep a note</button>
             </div>
           </div>
         </article>
@@ -147,7 +153,7 @@
             <p class="small">City Parks Alliance · Monthly · 4 hr shifts</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Trail cleanup · Greenway stewards" data-kind="View opportunity">Details</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Trail cleanup · Greenway stewards" data-kind="Join shift">Sign up</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Trail cleanup · Greenway stewards" data-kind="Keep shift note">Keep a note</button>
             </div>
           </div>
         </article>
@@ -162,7 +168,7 @@
             <p class="small">Bright Futures · Tue &amp; Thu · 1 hr/week</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Reading tutor · After-school" data-kind="View opportunity">Details</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Reading tutor · After-school" data-kind="Join shift">Sign up</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Reading tutor · After-school" data-kind="Keep shift note">Keep a note</button>
             </div>
           </div>
         </article>
@@ -177,22 +183,22 @@
             <p class="small">Riverfront Arts · Oct 31 · 3 hr shift</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Festival welcome desk" data-kind="View opportunity">Details</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Festival welcome desk" data-kind="Join shift">Sign up</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Festival welcome desk" data-kind="Keep shift note">Keep a note</button>
             </div>
           </div>
         </article>
         <p class="empty" hidden>No opportunities match your search.</p>
       </div>
-      <p class="vol-disclaimer">Demo platform only. Organizations, shifts, and metrics are fictional. No background checks or live scheduling.</p>
+      <p class="vol-disclaimer">Fictional sample only. Organizations and shifts are listed for this page. No background checks or live scheduling.</p>
     </section>
 
     <section id="shifts" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">UPCOMING SHIFTS</p>
-          <h2>This week on the calendar.</h2>
+          <p class="eyebrow">Upcoming shifts</p>
+          <h2>Four sample shift rows</h2>
         </div>
-        <p>Coordinator view—export roster for your records.</p>
+        <p>Counts on each row are sample labels. Keep a CSV in this browser if you want a copy of the table.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -201,7 +207,7 @@
               <th scope="col">Date</th>
               <th scope="col">Shift</th>
               <th scope="col">Team lead</th>
-              <th scope="col">Filled</th>
+              <th scope="col">Listed</th>
               <th scope="col">Action</th>
             </tr>
           </thead>
@@ -210,29 +216,29 @@
               <td>Tue, Oct 28</td>
               <td>Meal prep · Kitchen A</td>
               <td>Poluru</td>
-              <td><span class="vol-fill"><span style="width:80%"></span></span> 8 / 10</td>
-              <td><button class="text-button" type="button" data-action="modal" data-title="Meal prep · Kitchen A" data-kind="View shift">Manage</button></td>
+              <td>8 / 10</td>
+              <td><button class="text-button" type="button" data-action="modal" data-title="Meal prep · Kitchen A" data-kind="View shift">View</button></td>
             </tr>
             <tr>
               <td>Wed, Oct 29</td>
               <td>Phone bank · Outreach</td>
               <td>Subra</td>
-              <td><span class="vol-fill"><span style="width:50%"></span></span> 5 / 10</td>
-              <td><button class="text-button" type="button" data-action="modal" data-title="Phone bank · Outreach" data-kind="View shift">Manage</button></td>
+              <td>5 / 10</td>
+              <td><button class="text-button" type="button" data-action="modal" data-title="Phone bank · Outreach" data-kind="View shift">View</button></td>
             </tr>
             <tr>
               <td>Sat, Nov 1</td>
               <td>Park cleanup · Zone 3</td>
               <td>Subbu</td>
-              <td><span class="vol-fill"><span style="width:100%"></span></span> 12 / 12</td>
-              <td><button class="text-button" type="button" data-action="modal" data-title="Park cleanup · Zone 3" data-kind="View shift">Manage</button></td>
+              <td>12 / 12</td>
+              <td><button class="text-button" type="button" data-action="modal" data-title="Park cleanup · Zone 3" data-kind="View shift">View</button></td>
             </tr>
             <tr>
               <td>Sun, Nov 2</td>
               <td>Welcome table · Fundraiser</td>
               <td>Poluru</td>
-              <td><span class="vol-fill"><span style="width:67%"></span></span> 4 / 6</td>
-              <td><button class="text-button" type="button" data-action="modal" data-title="Welcome table · Fundraiser" data-kind="View shift">Manage</button></td>
+              <td>4 / 6</td>
+              <td><button class="text-button" type="button" data-action="modal" data-title="Welcome table · Fundraiser" data-kind="View shift">View</button></td>
             </tr>
           </tbody>
         </table>
@@ -242,10 +248,10 @@
     <section id="teams" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">TEAMS</p>
-          <h2>Who’s coordinating.</h2>
+          <p class="eyebrow">Teams</p>
+          <h2>Three sample coordinators</h2>
         </div>
-        <p>Demo roster—search applies to names and roles below.</p>
+        <p>Search applies to names and roles below. A note stays in this browser.</p>
       </div>
       <div class="team-grid collection">
         <article class="team-card" data-search="Poluru coordinator logistics">
@@ -254,7 +260,7 @@
             <strong>Poluru</strong>
             <p class="small">Lead coordinator · Logistics</p>
           </div>
-          <button class="text-button" type="button" data-action="modal" data-title="Message Poluru" data-kind="Contact coordinator">Message</button>
+          <button class="text-button" type="button" data-action="modal" data-title="Note for Poluru" data-kind="Keep team note">Keep a note</button>
         </article>
         <article class="team-card" data-search="Subra outreach training">
           <span class="team-avatar" aria-hidden="true">S</span>
@@ -262,7 +268,7 @@
             <strong>Subra</strong>
             <p class="small">Outreach captain · Training</p>
           </div>
-          <button class="text-button" type="button" data-action="modal" data-title="Message Subra" data-kind="Contact coordinator">Message</button>
+          <button class="text-button" type="button" data-action="modal" data-title="Note for Subra" data-kind="Keep team note">Keep a note</button>
         </article>
         <article class="team-card" data-search="Subbu events safety">
           <span class="team-avatar" aria-hidden="true">S</span>
@@ -270,7 +276,7 @@
             <strong>Subbu</strong>
             <p class="small">Events lead · Safety briefings</p>
           </div>
-          <button class="text-button" type="button" data-action="modal" data-title="Message Subbu" data-kind="Contact coordinator">Message</button>
+          <button class="text-button" type="button" data-action="modal" data-title="Note for Subbu" data-kind="Keep team note">Keep a note</button>
         </article>
         <p class="empty" hidden>No team members match your search.</p>
       </div>
@@ -279,10 +285,10 @@
     <section id="hours" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">ONBOARDING CHECKLIST</p>
-          <h2>Ready to serve.</h2>
+          <p class="eyebrow">Onboarding checklist</p>
+          <h2>Four sample steps</h2>
         </div>
-        <p>Complete these demo steps—progress saves in this browser (<span id="onboard-progress">0 / 4</span>).</p>
+        <p>Mark a step in this browser (<span id="onboard-progress">0 / 4</span>).</p>
       </div>
       <div class="pack-list">
         <div class="habit-grid habit-grid-head">
@@ -298,11 +304,11 @@
           <button type="button" data-action="habit" data-key="waiver" aria-pressed="false">·</button>
         </div>
         <div class="habit-grid">
-          <div><strong>Orientation video</strong><small>Training</small></div>
+          <div><strong>Orientation notes</strong><small>Training</small></div>
           <button type="button" data-action="habit" data-key="orientation" aria-pressed="false">·</button>
         </div>
         <div class="habit-grid">
-          <div><strong>First shift scheduled</strong><small>Schedule</small></div>
+          <div><strong>Read the shift list</strong><small>Schedule</small></div>
           <button type="button" data-action="habit" data-key="first-shift" aria-pressed="false">·</button>
         </div>
       </div>
@@ -310,10 +316,10 @@
 
     <section class="banner vol-banner">
       <div>
-        <h2>Recruit volunteers for your org.</h2>
-        <p>Post shifts, approve signups, and download hour reports—demo request only.</p>
+        <h2>Keep an organization note</h2>
+        <p>Write a note about a volunteer program. It stays in this browser. Nothing is sent and no call is scheduled.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Partner with Poluru Serve" data-kind="Org signup">Become a partner</button>
+      <button class="primary" type="button" data-action="modal" data-title="Organization note" data-kind="Org note">Keep a note</button>
     </section>
   </main>
 
@@ -321,7 +327,7 @@
     <div class="container vol-footer-grid">
       <div class="vol-footer-brand">
         <span class="brand">Poluru Serve<span style="color:var(--brand)">.</span></span>
-        <p class="small">Volunteer coordination template. Shifts, teams, and metrics are fictional demo content.</p>
+        <p class="small">Fictional volunteer page. Four sample roles, four shift rows, and notes kept in this browser.</p>
       </div>
       <div class="vol-footer-links">
         <p class="footer-label">Platform</p>
@@ -333,13 +339,14 @@
       <div class="vol-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
+        <p class="small">Designer and template author. Portfolio, work, and contact live on polurus.com.</p>
         <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+        <p class="small"><a href="mailto:mail.polurus@gmail.com">mail.polurus@gmail.com</a></p>
       </div>
     </div>
     <div class="container vol-footer-bottom">
       <span>© 2026 Poluru Serve</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Built by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
