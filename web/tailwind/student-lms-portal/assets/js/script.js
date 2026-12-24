@@ -1,6 +1,6 @@
 /**
  * Quill — Student LMS portal
- * View routing, filters, assignment submit, messages, toasts
+ * View routing, filters, local assignment notes, messages, toasts
  */
 (function () {
   "use strict";
@@ -194,11 +194,11 @@
       const statusCell = row.querySelector(".ql-status");
       if (statusCell) {
         statusCell.className = "ql-status is-done";
-        statusCell.textContent = "Submitted";
+        statusCell.textContent = "Noted here";
       }
-      btn.replaceWith(Object.assign(document.createElement("span"), { textContent: "In" }));
+      btn.replaceWith(Object.assign(document.createElement("span"), { textContent: "Noted" }));
       applyAssignFilters(document.getElementById("qlTopSearch")?.value);
-      showToast("Work submitted", `${name} is with faculty (demo).`);
+      showToast("Note kept", `${name} is marked on this page. Faculty was not contacted.`);
     });
   });
 
@@ -255,13 +255,23 @@
 
   document.getElementById("qlReplyForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const reply = document.getElementById("qlReply");
+    const note = document.getElementById("qlReplyNote");
+    form.classList.add("was-validated");
     if (!reply?.checkValidity()) {
-      reply?.reportValidity();
+      if (note) {
+        note.hidden = false;
+        note.textContent = "Write a reply note first. Nothing was sent.";
+      }
       return;
     }
     reply.value = "";
-    showToast("Reply sent", "Demo only — connect this to campus mail.");
+    if (note) {
+      note.hidden = false;
+      note.textContent = "This reply note is kept on this page. Nothing was sent to campus mail.";
+    }
+    showToast("Reply note kept", "Nothing was sent to campus mail.");
   });
 
   document.getElementById("qlTopSearchForm")?.addEventListener("submit", (event) => {
@@ -279,7 +289,7 @@
   });
 
   document.getElementById("qlTranscriptBtn")?.addEventListener("click", () => {
-    showToast("Transcript", "PDF download is a demo in this template.");
+    showToast("Marks on this page", "The grade table is shown here. No file was downloaded.");
   });
 
   applyCourseFilters();
