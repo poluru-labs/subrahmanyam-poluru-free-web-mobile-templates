@@ -1,61 +1,339 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-const cuisineFilters=['Italian','Japanese','Mexican','American','Fine dining'];
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');items.forEach(item=>{const cat=item.dataset.category;const cuisineOk=!cat||filter==='All'||(cuisineFilters.includes(filter)?cat===filter:true);const match=cuisineOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#restaurant-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.dine-search')?.addEventListener('submit',event=>{event.preventDefault();search();const q=$('#restaurant-search')?.value?.trim();if(q)toast('Showing restaurants matching “'+q+'”.')});
-const qb=$('#quickbook');if(qb){const d=$('input[name=date]',qb);if(d)d.min=new Date().toLocaleDateString('en-CA');qb.addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));toast('Demo search for '+data.party+' on '+data.date+' at '+data.time+'. Pick a restaurant to book.');search()})}
-function bookForm(title,prefTime){show(title,`<p class="small">Demo reservation for <strong>${esc(title)}</strong>. Saves in this browser only—no table is held.</p><form id="book-form"><label>Party size<select name="party" required><option>2</option><option>3</option><option>4</option><option>5+</option></select></label><label>Date<input type="date" name="date" min="${new Date().toLocaleDateString('en-CA')}" required></label><label>Time<select name="time"><option${prefTime==='5:30 PM'?' selected':''}>5:30 PM</option><option${prefTime==='5:45 PM'?' selected':''}>5:45 PM</option><option${prefTime==='6:00 PM'?' selected':''}>6:00 PM</option><option${prefTime==='6:15 PM'?' selected':''}>6:15 PM</option><option${prefTime==='7:00 PM'?' selected':''}>7:00 PM</option><option${prefTime==='7:30 PM'?' selected':''}>7:30 PM</option><option${prefTime==='8:00 PM'?' selected':''}>8:00 PM</option><option${prefTime==='8:30 PM'?' selected':''}>8:30 PM</option><option${prefTime==='8:45 PM'?' selected':''}>8:45 PM</option></select></label><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label><label>Special requests<textarea name="note" placeholder="Allergies, seating, celebration…" maxlength="500"></textarea></label><button class="primary" type="submit">Confirm demo booking</button></form>`);$('#book-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const list=read('reservations',[]);list.push({restaurant:title,...data});if(write('reservations',list)){dialog.close();toast('Demo reservation saved. Nothing was sent to the restaurant.')}else toast('Browser storage is unavailable.')})}
-function localForm(title){show(title,`<p class="small">Leave your details and a short note. This template saves a demo request in this browser; nothing is sent.</p><form id="request-form"><label>Your name<input name="name" autocomplete="name" placeholder="Subra" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="subra@example.com" required></label><label>Your note<textarea name="note" placeholder="How can we help?" maxlength="2000"></textarea></label><button class="primary" type="submit">Save demo request</button></form>`);$('#request-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const requests=read('requests',[]);requests.push({title,...data});if(write('requests',requests)){dialog.close();toast('Demo request saved in this browser. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1].textContent=`${n} / ${bs.length}`;const pct=Math.round(n/bs.length*100);$('.ring strong').textContent=pct+'%';$('.ring').style.background=`conic-gradient(var(--brand) 0 ${pct}%,var(--soft) ${pct}% 100%)`}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart').setAttribute('aria-label',event.target.value+' monthly activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx.suspend()}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach((f,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.025;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true}const b=$('[data-action="play"]');if(b)b.textContent=playing?'Ⅱ Pause':'▶ Play'}catch{toast('Audio is unavailable in this browser.')}}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='At offer stage ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Opportunity moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play()}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Restaurant,Status\nDemo,OK';const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='Book table')bookForm(title,b.dataset.time)
-else if(kind==='View restaurant'){show(title,'<p class="eyebrow">RESTAURANT</p><p class="small">Demo listing · Partner since 2024 · Poluru Table</p><h3>Good to know</h3><ul><li>Outdoor seating · wheelchair accessible</li><li>Full bar · vegetarian options</li><li>Dress: smart casual</li></ul><button class="primary" type="button" data-action="modal" data-title="'+esc(title)+'" data-kind="Book table">Reserve a table</button><p class="small">Menus and hours are sample content only.</p>')}
-else if(kind==='View reservations'){const list=read('reservations',[]);show(title,list.length?'<p class="small">Your demo bookings in this browser.</p><ul>'+list.map(r=>'<li><strong>'+esc(r.restaurant)+'</strong> · '+esc(r.party)+' guests · '+esc(r.date)+' '+esc(r.time)+'</li>').join('')+'</ul>':'<p class="small">No reservations yet. Book a table to see it here.</p>')}
-else if(kind==='Private event'||kind==='Contact support')localForm(title)
-else if(kind==='Play mix'){if($('#track-name'))$('#track-name').textContent=title;if(!playing)await play();toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart))toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo cart.');else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='View property'||kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='View property'?'A thoughtfully maintained property with bright shared spaces, a welcoming community, and a dedicated team. Your property contact is Subra.':kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else localForm(title)}
-});
-totals();
+/**
+ * Poluru Table — restaurant reservation page
+ */
+(function () {
+  "use strict";
+
+  var storeKey = "poluru:restaurant-reservation-app:";
+  var dialog = document.querySelector("dialog");
+  var dialogTitle = document.getElementById("dialog-title");
+  var dialogBody = document.getElementById("dialog-body");
+  var toastTimer;
+  var filter = "All";
+  var cuisineFilters = ["Italian", "Japanese", "Mexican", "American", "Fine dining"];
+
+  function read(name, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function toast(message) {
+    document.querySelector(".toast")?.remove();
+    var node = document.createElement("div");
+    node.className = "toast";
+    node.setAttribute("role", "status");
+    node.textContent = message;
+    document.body.append(node);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      node.remove();
+    }, 4500);
+  }
+
+  function addText(parent, tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showDialog(title) {
+    if (dialogTitle) dialogTitle.textContent = title;
+    if (dialogBody) dialogBody.replaceChildren();
+    dialog?.showModal();
+  }
+
+  function searchValue() {
+    var hero = document.getElementById("restaurant-search");
+    var filterInput = document.querySelector(".filters .search");
+    return ((hero && hero.value) || (filterInput && filterInput.value) || "").trim().toLowerCase();
+  }
+
+  function search() {
+    var query = searchValue();
+    document.querySelectorAll("[data-search]").forEach(function (item) {
+      var category = item.getAttribute("data-category");
+      var typeOk = !category || filter === "All" || (cuisineFilters.indexOf(filter) >= 0 ? category === filter : true);
+      var haystack = (item.getAttribute("data-search") || "").toLowerCase();
+      item.hidden = !(typeOk && haystack.indexOf(query) >= 0);
+    });
+    document.querySelectorAll(".empty").forEach(function (empty) {
+      var scope = empty.closest(".collection");
+      if (!scope) return;
+      var visible = Array.prototype.filter.call(scope.querySelectorAll("[data-search]"), function (el) {
+        return !el.hidden;
+      }).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  function restoreFavorites() {
+    var saved = read("favorites", []);
+    document.querySelectorAll(".favorite").forEach(function (button) {
+      var on = saved.indexOf(button.getAttribute("aria-label")) >= 0;
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "♥" : "♡";
+    });
+  }
+
+  function toggleFavorite(button) {
+    var name = button.getAttribute("aria-label");
+    var saved = read("favorites", []);
+    var index = saved.indexOf(name);
+    if (index >= 0) saved.splice(index, 1);
+    else saved.push(name);
+    write("favorites", saved);
+    var on = saved.indexOf(name) >= 0;
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "♥" : "♡";
+    toast(on ? "Saved in this browser." : "Removed from this browser.");
+  }
+
+  function field(labelText, name, type, extra) {
+    var label = document.createElement("label");
+    label.textContent = labelText;
+    var input;
+    if (type === "select") {
+      input = document.createElement("select");
+      (extra.options || []).forEach(function (option) {
+        var node = document.createElement("option");
+        node.value = option;
+        node.textContent = option;
+        input.append(node);
+      });
+      if (extra.value) input.value = extra.value;
+    } else if (type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = extra.rows || 3;
+      if (extra.placeholder) input.placeholder = extra.placeholder;
+    } else {
+      input = document.createElement("input");
+      input.type = type;
+      if (extra.value) input.value = extra.value;
+      if (extra.placeholder) input.placeholder = extra.placeholder;
+      if (extra.required) input.required = true;
+    }
+    input.name = name;
+    if (extra.required) input.required = true;
+    label.append(input);
+    return label;
+  }
+
+  function showRestaurant(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "", "This venue is sample copy on Poluru Table. The note form keeps a record in this browser. No restaurant is contacted.");
+    var actions = document.createElement("div");
+    actions.className = "hero-actions";
+    var book = document.createElement("button");
+    book.type = "button";
+    book.className = "primary";
+    book.textContent = "Keep a table note";
+    book.addEventListener("click", function () {
+      showNoteForm(title, "Book table");
+    });
+    actions.append(book);
+    dialogBody.append(actions);
+  }
+
+  function showNotes() {
+    showDialog("Local table notes");
+    var notes = read("notes", []);
+    if (!notes.length) {
+      addText(dialogBody, "p", "", "No table notes are saved in this browser yet.");
+      return;
+    }
+    var list = document.createElement("ul");
+    notes.forEach(function (note) {
+      var item = document.createElement("li");
+      item.textContent = [note.venue, note.date, note.time, note.party, note.name].filter(Boolean).join(" · ");
+      list.append(item);
+    });
+    dialogBody.append(list);
+    addText(dialogBody, "p", "small", "These notes stay in this browser. Nothing was sent to a restaurant.");
+  }
+
+  function showNoteForm(title, kind, time) {
+    showDialog(title);
+    var form = document.createElement("form");
+    form.noValidate = true;
+    form.dataset.kind = kind;
+    form.dataset.venue = title;
+    form.append(
+      field("Name", "name", "text", { required: true }),
+      field("Email", "email", "email", { required: true }),
+      field("Date", "date", "date", { required: true }),
+      field("Time", "time", "select", {
+        options: ["5:30 PM", "6:00 PM", "6:15 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:45 PM"],
+        value: time || "7:00 PM",
+      }),
+      field("Party size", "party", "select", { options: ["2 guests", "3 guests", "4 guests", "5+ guests"] }),
+      field("Notes", "notes", "textarea", { placeholder: "Optional note for this browser" })
+    );
+    var submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "primary";
+    submit.textContent = "Keep this note";
+    form.append(submit);
+    var note = addText(form, "p", "form-note", "");
+    note.hidden = true;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        note.hidden = false;
+        note.textContent = "Fill in the required fields. Nothing was sent.";
+        return;
+      }
+      var data = new FormData(form);
+      var notes = read("notes", []);
+      notes.unshift({
+        venue: title,
+        kind: kind,
+        name: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        date: String(data.get("date") || ""),
+        time: String(data.get("time") || ""),
+        party: String(data.get("party") || ""),
+        notes: String(data.get("notes") || ""),
+      });
+      write("notes", notes);
+      note.hidden = false;
+      note.textContent = "This note is kept in this browser. No table was booked and nothing was sent.";
+      toast("Table note kept in this browser. Nothing was sent.");
+    });
+    dialogBody.append(form);
+  }
+
+  function showSupportForm() {
+    showDialog("Support note");
+    var form = document.createElement("form");
+    form.noValidate = true;
+    form.append(
+      field("Name", "name", "text", { required: true }),
+      field("Email", "email", "email", { required: true }),
+      field("Message", "message", "textarea", { required: true, placeholder: "What should this page show?" })
+    );
+    var submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "primary";
+    submit.textContent = "Keep this note";
+    form.append(submit);
+    var note = addText(form, "p", "form-note", "");
+    note.hidden = true;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        note.hidden = false;
+        note.textContent = "Fill in the required fields. Nothing was sent.";
+        return;
+      }
+      write("support", {
+        name: form.elements.name.value,
+        email: form.elements.email.value,
+        message: form.elements.message.value,
+      });
+      note.hidden = false;
+      note.textContent = "This support note is kept in this browser. Nothing was sent.";
+      toast("Support note kept in this browser. Nothing was sent.");
+    });
+    dialogBody.append(form);
+  }
+
+  function openModal(button) {
+    var title = button.getAttribute("data-title") || "Poluru Table";
+    var kind = button.getAttribute("data-kind") || "";
+    if (kind === "View reservations") {
+      showNotes();
+      return;
+    }
+    if (kind === "View restaurant") {
+      showRestaurant(title);
+      return;
+    }
+    if (kind === "Contact support") {
+      showSupportForm();
+      return;
+    }
+    showNoteForm(title, kind || "Book table", button.getAttribute("data-time"));
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-action], .filter, .close");
+    if (!button) return;
+    if (button.classList.contains("close")) {
+      dialog?.close();
+      return;
+    }
+    if (button.classList.contains("filter")) {
+      filter = button.getAttribute("data-filter") || "All";
+      document.querySelectorAll(".filter").forEach(function (item) {
+        var on = item === button;
+        item.classList.toggle("active", on);
+        item.setAttribute("aria-pressed", String(on));
+      });
+      search();
+      return;
+    }
+    var action = button.getAttribute("data-action");
+    if (action === "favorite") toggleFavorite(button);
+    if (action === "modal") openModal(button);
+    if (action === "menu") {
+      var nav = document.getElementById("mobile-nav");
+      var open = nav && nav.hidden;
+      if (nav) nav.hidden = !open;
+      button.setAttribute("aria-expanded", String(Boolean(open)));
+    }
+  });
+
+  document.querySelectorAll("input.search").forEach(function (input) {
+    input.addEventListener("input", search);
+  });
+
+  document.querySelector(".dine-search")?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var hero = document.getElementById("restaurant-search");
+    var filterInput = document.querySelector(".filters .search");
+    if (hero && filterInput) filterInput.value = hero.value;
+    search();
+    document.getElementById("restaurants")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("quickbook")?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      toast("Choose a date. Nothing was sent.");
+      return;
+    }
+    document.getElementById("availability")?.scrollIntoView({ behavior: "smooth" });
+    toast("Sample times are shown below. No table was held.");
+  });
+
+  document.querySelectorAll(".mobile-nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var nav = document.getElementById("mobile-nav");
+      var toggle = document.querySelector(".mobile-menu-toggle");
+      if (nav) nav.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  restoreFavorites();
+  search();
 })();
