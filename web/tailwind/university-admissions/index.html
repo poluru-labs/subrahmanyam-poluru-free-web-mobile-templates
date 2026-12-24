@@ -10,8 +10,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Subrahmanyam Poluru" />
-  <meta name="description" content="Harborwell — university admissions portal for Leela Poluru: application tracking, document uploads, and status timelines." />
-  <title>Harborwell — Admissions · Leela Poluru</title>
+  <meta name="description" content="Harborwell is a fictional admissions page for Leela Poluru. Three sample programs, file notes, and replies stay in this browser. By Subrahmanyam Poluru." />
+  <title>Harborwell — Three sample programs for Leela Poluru</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -136,10 +136,10 @@
             <div>
               <p class="hw-kicker" id="hwClock">Wednesday, September 9</p>
               <h1 class="hw-page-title font-display" id="overview-title">Good evening, Leela.</h1>
-              <p class="hw-page-sub"><span id="hwProgramLabel">Computer Science</span> is in review. Maya Poluru still wants the Harborwell supplement before October 15.</p>
+              <p class="hw-page-sub"><span id="hwProgramLabel">Computer Science</span> is in review. Maya Poluru still lists the Harborwell supplement before October 15. Notes stay in this browser.</p>
             </div>
             <button type="button" class="hw-btn hw-btn-primary" data-view-jump="documents">
-              <i class="bi bi-cloud-arrow-up"></i> Upload files
+              <i class="bi bi-cloud-arrow-up"></i> Keep a file note
             </button>
           </div>
 
@@ -184,7 +184,7 @@
                   <span class="hw-feed-when">Rec</span>
                   <div>
                     <strong>Rohan Poluru · counselor</strong>
-                    <span>Pending from Ashbury · Subbu Poluru copied</span>
+                    <span>Pending from Ashbury · Subbu Poluru listed</span>
                   </div>
                 </li>
                 <li>
@@ -220,7 +220,7 @@
                   <span class="hw-avatar hw-avatar-ink" style="width:2rem;height:2rem;font-size:0.68rem">KP</span>
                   <div>
                     <strong>Kavya Poluru</strong>
-                    <span>Campus tour booked with Dev Poluru</span>
+                    <span>Campus tour listed with Dev Poluru</span>
                   </div>
                 </li>
               </ul>
@@ -242,7 +242,6 @@
               <h2>Computer Science</h2>
               <span class="hw-status is-review">In review</span>
               <p>Anika Poluru is first reader. Supplement still open. Interview with Kiran Poluru is on hold.</p>
-              <div class="hw-progress" aria-hidden="true"><span style="width:67%"></span></div>
               <p>4 of 6 files · due Oct 15</p>
               <div class="hw-app-actions">
                 <button type="button" class="hw-btn hw-btn-primary" data-view-jump="timeline" data-program="cs">Timeline</button>
@@ -254,7 +253,6 @@
               <h2>Biology</h2>
               <span class="hw-status is-materials">Materials</span>
               <p>Lab rec from Priya Poluru is in. Transcript from Ashbury is still the fall addendum.</p>
-              <div class="hw-progress" aria-hidden="true"><span style="width:50%"></span></div>
               <p>3 of 6 files · due Nov 1</p>
               <div class="hw-app-actions">
                 <button type="button" class="hw-btn hw-btn-primary" data-view-jump="timeline" data-program="bio">Timeline</button>
@@ -266,7 +264,6 @@
               <h2>Architecture</h2>
               <span class="hw-status is-start">Started</span>
               <p>Ishaan Poluru is applying the same studio. Portfolio drop is empty. Nila Poluru runs the review day.</p>
-              <div class="hw-progress" aria-hidden="true"><span style="width:33%"></span></div>
               <p>2 of 6 files · due Jan 6</p>
               <div class="hw-app-actions">
                 <button type="button" class="hw-btn hw-btn-primary" data-view-jump="timeline" data-program="arch">Timeline</button>
@@ -281,14 +278,14 @@
             <div>
               <p class="hw-kicker">Required file set</p>
               <h1 class="hw-page-title font-display" id="docs-title">Documents</h1>
-              <p class="hw-page-sub">Drop a PDF or pick a file. Nothing leaves this browser. Maya Poluru sees the demo queue only.</p>
+              <p class="hw-page-sub">Drop a PDF or pick a file. The file note stays in this browser. Nothing is sent.</p>
             </div>
           </div>
 
           <label class="hw-drop hw-card mb-4 block cursor-pointer" id="hwDrop" for="hwFileInput">
             <input class="hw-file" id="hwFileInput" type="file" accept=".pdf,.doc,.docx,.png,.jpg" />
             <i class="bi bi-cloud-arrow-up text-2xl text-brand" aria-hidden="true"></i>
-            <p><strong>Upload to the active program</strong><br />PDF, Word, or image · 10 MB demo limit</p>
+            <p><strong>Keep a file note on the active program</strong><br />PDF, Word, or image · 10 MB sample limit</p>
           </label>
 
           <div class="grid gap-3" id="hwDocList">
@@ -296,7 +293,7 @@
               <span class="hw-doc-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
               <div>
                 <h3>Official transcript</h3>
-                <p>Ashbury Academy · uploaded Sep 2 · Kavya Poluru requested</p>
+                <p>Ashbury Academy · listed Sep 2 · Kavya Poluru requested</p>
               </div>
               <span class="hw-status is-ready">In</span>
             </article>
@@ -304,7 +301,7 @@
               <span class="hw-doc-icon" aria-hidden="true"><i class="bi bi-pencil-square"></i></span>
               <div>
                 <h3>Personal essay</h3>
-                <p>Common essay · 648 words · Subbu Poluru paid the fee</p>
+                <p>Common essay · 648 words · Subbu Poluru listed the fee</p>
               </div>
               <span class="hw-status is-ready">In</span>
             </article>
@@ -336,7 +333,7 @@
               <span class="hw-doc-icon" aria-hidden="true"><i class="bi bi-graph-up"></i></span>
               <div>
                 <h3>Test scores</h3>
-                <p>SAT superscore · uploaded Aug 28</p>
+                <p>SAT superscore · listed Aug 28</p>
               </div>
               <span class="hw-status is-ready">In</span>
             </article>
@@ -397,19 +394,19 @@
                 <span class="hw-event-dot" aria-hidden="true"></span>
                 <time datetime="2026-08-12">Aug 12</time>
                 <h3>Application started</h3>
-                <p>Leela Poluru opened Computer Science. Subbu Poluru paid the Harborwell fee.</p>
+                <p>Leela Poluru opened Computer Science. Subbu Poluru listed the Harborwell fee.</p>
               </li>
               <li class="hw-event" data-program-row="cs">
                 <span class="hw-event-dot" aria-hidden="true"></span>
                 <time datetime="2026-09-02">Sep 2</time>
                 <h3>Transcript received</h3>
-                <p>Ashbury Academy sent the official file. Kavya Poluru confirmed the address.</p>
+                <p>Ashbury Academy file listed. Kavya Poluru confirmed the address.</p>
               </li>
               <li class="hw-event" data-program-row="cs">
                 <span class="hw-event-dot" aria-hidden="true"></span>
                 <time datetime="2026-09-04">Sep 4</time>
                 <h3>Teacher rec in</h3>
-                <p>Priya Poluru submitted the Literature 11A letter.</p>
+                <p>Priya Poluru listed the Literature 11A letter.</p>
               </li>
               <li class="hw-event" data-program-row="cs">
                 <span class="hw-event-dot" aria-hidden="true"></span>
@@ -433,7 +430,7 @@
                 <span class="hw-event-dot" aria-hidden="true"></span>
                 <time datetime="2026-09-06">Sep 6</time>
                 <h3>Lab rec received</h3>
-                <p>Priya Poluru posted the biology recommendation.</p>
+                <p>Priya Poluru listed the biology recommendation.</p>
               </li>
               <li class="hw-event is-pending" data-program-row="bio">
                 <span class="hw-event-dot" aria-hidden="true"></span>
@@ -462,7 +459,7 @@
             <div>
               <p class="hw-kicker">Admissions desk</p>
               <h1 class="hw-page-title font-display" id="msg-title">Messages</h1>
-              <p class="hw-page-sub">Maya Poluru, Anika Poluru, and Asha Poluru write here. Replies stay on this page.</p>
+              <p class="hw-page-sub">Maya Poluru, Anika Poluru, and Asha Poluru write here. Reply notes stay in this browser. Nothing is sent.</p>
             </div>
           </div>
           <article class="hw-card">
@@ -470,7 +467,7 @@
               <span class="hw-avatar hw-avatar-ink">MP</span>
               <div>
                 <strong>Maya Poluru · counselor</strong>
-                <p>Leela — CS will not go to interview until the Harborwell supplement is in. Keep it under 400 words. Subbu Poluru is copied.</p>
+                <p>Leela — CS will not go to interview until the Harborwell supplement is in. Keep it under 400 words. Subbu Poluru is listed.</p>
               </div>
             </div>
             <div class="hw-note" data-program-row="cs">
@@ -501,10 +498,10 @@
                 <p>CSS Profile is open. No award letter until CS is complete.</p>
               </div>
             </div>
-            <form class="hw-reply" id="hwReplyForm">
+            <form class="hw-reply" id="hwReplyForm" novalidate>
               <label class="sr-only" for="hwReply">Reply to the desk</label>
-              <input id="hwReply" type="text" placeholder="Reply to Maya Poluru…" />
-              <button type="submit" class="hw-btn hw-btn-primary">Send</button>
+              <input id="hwReply" type="text" placeholder="Keep a reply note for Maya Poluru" required />
+              <button type="submit" class="hw-btn hw-btn-primary">Keep reply</button>
             </form>
           </article>
         </section>
@@ -516,7 +513,7 @@
     <i class="bi bi-check-circle-fill"></i>
     <div>
       <strong id="hwToastTitle">Done</strong>
-      <p id="hwToastBody">Action completed.</p>
+      <p id="hwToastBody">Nothing was sent.</p>
     </div>
   </div>
 
