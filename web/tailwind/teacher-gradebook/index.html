@@ -10,8 +10,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Subrahmanyam Poluru" />
-  <meta name="description" content="Ledger — teacher gradebook for Kavya Poluru: classes, scores, attendance, and report cards." />
-  <title>Ledger — Gradebook · Kavya Poluru</title>
+  <meta name="description" content="Ledger is a fictional teacher gradebook for Kavya Poluru. Scores, attendance marks, and comments stay in this browser. By Subrahmanyam Poluru." />
+  <title>Ledger — Three sample sections for Kavya Poluru</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -120,7 +120,7 @@
             <div>
               <p class="gb-kicker" id="gbClock">Tuesday, September 8</p>
               <h1 class="gb-page-title font-display" id="dash-title">Good evening, Kavya.</h1>
-              <p class="gb-page-sub"><span id="gbSectionLabel">Literature 11A</span> — three essays still open, attendance is live for period 3.</p>
+              <p class="gb-page-sub"><span id="gbSectionLabel">Literature 11A</span> — three sample items still need a mark. Notes stay in this browser.</p>
             </div>
             <button type="button" class="gb-btn gb-btn-primary" data-view-jump="scores">
               <i class="bi bi-table"></i> Open scores
@@ -129,9 +129,14 @@
 
           <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <article class="gb-stat">
-              <p class="gb-stat-label">Students</p>
-              <p class="gb-stat-value font-display">62</p>
-              <p class="gb-stat-meta">Across three sections</p>
+              <p class="gb-stat-label">Sections</p>
+              <p class="gb-stat-value font-display">3</p>
+              <p class="gb-stat-meta">Lit 11A, Lit 11B, Homeroom</p>
+            </article>
+            <article class="gb-stat">
+              <p class="gb-stat-label">Lit 11A rows</p>
+              <p class="gb-stat-value font-display">6</p>
+              <p class="gb-stat-meta">Sample score table</p>
             </article>
             <article class="gb-stat">
               <p class="gb-stat-label">To grade</p>
@@ -139,14 +144,9 @@
               <p class="gb-stat-meta">Essay 2 · Lit 11A</p>
             </article>
             <article class="gb-stat">
-              <p class="gb-stat-label">Class average</p>
-              <p class="gb-stat-value font-display">87%</p>
-              <p class="gb-stat-meta">Up 2 points this week</p>
-            </article>
-            <article class="gb-stat">
-              <p class="gb-stat-label">Attendance</p>
-              <p class="gb-stat-value font-display">96%</p>
-              <p class="gb-stat-meta">One tardy this morning</p>
+              <p class="gb-stat-label">Notes</p>
+              <p class="gb-stat-value font-display">This browser</p>
+              <p class="gb-stat-meta">Nothing is posted</p>
             </article>
           </div>
 
@@ -161,14 +161,14 @@
                   <span class="gb-feed-when">Essay</span>
                   <div>
                     <strong>Leela Poluru · Essay 2</strong>
-                    <span>Submitted Sep 7 · Lit 11A</span>
+                    <span>Listed Sep 7 · Lit 11A</span>
                   </div>
                 </li>
                 <li>
                   <span class="gb-feed-when">Essay</span>
                   <div>
                     <strong>Tara Poluru · Essay 2</strong>
-                    <span>Submitted Sep 8 · Lit 11A</span>
+                    <span>Listed Sep 8 · Lit 11A</span>
                   </div>
                 </li>
                 <li>
@@ -197,7 +197,7 @@
                   <span class="gb-avatar gb-avatar-ink" style="width:2rem;height:2rem;font-size:0.68rem">TP</span>
                   <div>
                     <strong>Tara Poluru</strong>
-                    <span>Tardy period 1 · Priya Poluru copied</span>
+                    <span>Tardy period 1 · Priya Poluru listed</span>
                   </div>
                 </li>
                 <li>
@@ -226,8 +226,7 @@
               <div class="gb-course-body">
                 <p class="gb-kicker">Period 3 · Room 118</p>
                 <h2>Literature 11A</h2>
-                <p>24 students · average 88% · 3 to grade</p>
-                <div class="gb-progress" aria-hidden="true"><span style="width:72%"></span></div>
+                <p>6 sample score rows · 3 still need a mark</p>
                 <div class="gb-course-actions">
                   <button type="button" class="gb-btn gb-btn-primary" data-view-jump="scores" data-section="lit11a">Scores</button>
                   <button type="button" class="gb-btn gb-btn-ghost" data-view-jump="attendance" data-section="lit11a">Attend</button>
@@ -239,8 +238,7 @@
               <div class="gb-course-body">
                 <p class="gb-kicker">Period 5 · Room 118</p>
                 <h2>Literature 11B</h2>
-                <p>22 students · average 85% · quizzes posted</p>
-                <div class="gb-progress" aria-hidden="true"><span style="width:64%"></span></div>
+                <p>4 sample score rows · quizzes listed</p>
                 <div class="gb-course-actions">
                   <button type="button" class="gb-btn gb-btn-primary" data-view-jump="scores" data-section="lit11b">Scores</button>
                   <button type="button" class="gb-btn gb-btn-ghost" data-view-jump="attendance" data-section="lit11b">Attend</button>
@@ -252,8 +250,7 @@
               <div class="gb-course-body">
                 <p class="gb-kicker">Period 1 · Room 118</p>
                 <h2>Homeroom 11</h2>
-                <p>16 students · attendance only · Priya Poluru copied</p>
-                <div class="gb-progress" aria-hidden="true"><span style="width:96%"></span></div>
+                <p>2 sample roster rows · attendance only · Priya Poluru listed</p>
                 <div class="gb-course-actions">
                   <button type="button" class="gb-btn gb-btn-primary" data-view-jump="attendance" data-section="homeroom">Attend</button>
                   <button type="button" class="gb-btn gb-btn-ghost" data-view-jump="reports" data-section="homeroom">Reports</button>
@@ -268,9 +265,9 @@
             <div>
               <p class="gb-kicker">Gradebook</p>
               <h1 class="gb-page-title font-display" id="scores-title">Scores</h1>
-              <p class="gb-page-sub">Edit a cell and it toasts. Nothing leaves this browser. Weights: essays 40%, quizzes 30%, discussion 15%, midterm 15%.</p>
+              <p class="gb-page-sub">Edit a cell and the note stays in this browser. Weights on this sample board: essays 40%, quizzes 30%, discussion 15%, midterm 15%.</p>
             </div>
-            <button type="button" class="gb-btn gb-btn-ghost" id="gbExportBtn"><i class="bi bi-download"></i> Export</button>
+            <button type="button" class="gb-btn gb-btn-ghost" id="gbExportBtn"><i class="bi bi-download"></i> Keep a CSV</button>
           </div>
           <div class="gb-toolbar">
             <p class="gb-result" id="gbScoreCount">6 students</p>
@@ -371,7 +368,7 @@
                   </tr>
                   <tr data-section="homeroom">
                     <td><strong>Leela Poluru</strong><span>Homeroom</span></td>
-                    <td colspan="4"><span>Scores live in Literature 11A</span></td>
+                    <td colspan="4"><span>Scores sit on Literature 11A</span></td>
                     <td><span class="gb-mark">—</span></td>
                   </tr>
                   <tr data-section="homeroom">
@@ -390,9 +387,9 @@
             <div>
               <p class="gb-kicker">Today</p>
               <h1 class="gb-page-title font-display" id="attend-title">Attendance</h1>
-              <p class="gb-page-sub">Mark present, tardy, or absent. Save posts a demo roster to Maya Poluru.</p>
+              <p class="gb-page-sub">Mark present, tardy, or absent. The roster note stays in this browser. Nothing is posted.</p>
             </div>
-            <button type="button" class="gb-btn gb-btn-primary" id="gbSaveAttend">Save roster</button>
+            <button type="button" class="gb-btn gb-btn-primary" id="gbSaveAttend">Keep roster note</button>
           </div>
           <div class="gb-card gb-card-flush">
             <div class="gb-table-wrap">
@@ -504,7 +501,7 @@
             <div>
               <p class="gb-kicker">Fall comments</p>
               <h1 class="gb-page-title font-display" id="reports-title">Report cards</h1>
-              <p class="gb-page-sub">Drafts for the current section. Publish queues Maya Poluru at the registrar desk.</p>
+              <p class="gb-page-sub">Drafts for the current section. Comments stay in this browser. Nothing is published.</p>
             </div>
           </div>
           <div class="grid gap-4 lg:grid-cols-2">
@@ -515,7 +512,7 @@
               </div>
               <label class="sr-only" for="rep-leela">Comment for Leela Poluru</label>
               <textarea id="rep-leela">Leela Poluru writes with a clean line. Essay 2 still needs one claim, not three. Attendance is excellent.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Leela Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Leela Poluru">Keep comment</button>
             </article>
             <article class="gb-card gb-report" data-section-row="lit11a">
               <div class="gb-card-head">
@@ -524,7 +521,7 @@
               </div>
               <label class="sr-only" for="rep-nila">Comment for Nila Poluru</label>
               <textarea id="rep-nila">Nila Poluru sets the bar for discussion. The midterm was precise. Keep pushing her to disagree on the page, not only in class.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Nila Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Nila Poluru">Keep comment</button>
             </article>
             <article class="gb-card gb-report" data-section-row="lit11a">
               <div class="gb-card-head">
@@ -533,7 +530,7 @@
               </div>
               <label class="sr-only" for="rep-tara">Comment for Tara Poluru</label>
               <textarea id="rep-tara">Tara Poluru has the ideas. Tardies and missing talk points are holding the mark. Priya Poluru and I will sit with her on Thursday.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Tara Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Tara Poluru">Keep comment</button>
             </article>
             <article class="gb-card gb-report" data-section-row="lit11b">
               <div class="gb-card-head">
@@ -542,7 +539,7 @@
               </div>
               <label class="sr-only" for="rep-kiran">Comment for Kiran Poluru</label>
               <textarea id="rep-kiran">Kiran Poluru’s essays arrive on time and actually argue. Next term: slower close reading, fewer summaries.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Kiran Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Kiran Poluru">Keep comment</button>
             </article>
             <article class="gb-card gb-report" data-section-row="lit11b">
               <div class="gb-card-head">
@@ -551,7 +548,7 @@
               </div>
               <label class="sr-only" for="rep-sia">Comment for Sia Poluru</label>
               <textarea id="rep-sia">Sia Poluru is close. Quiz 3 showed the gap in evidence. Office hour with me after period 5.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Sia Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Sia Poluru">Keep comment</button>
             </article>
             <article class="gb-card gb-report" data-section-row="homeroom">
               <div class="gb-card-head">
@@ -560,7 +557,7 @@
               </div>
               <label class="sr-only" for="rep-dev">Comment for Dev Poluru</label>
               <textarea id="rep-dev">Dev Poluru is a solid presence when he is here. Today’s absence is excused with Maya Poluru. No academic comment from this homeroom.</textarea>
-              <button type="button" class="gb-btn gb-btn-primary" data-publish="Dev Poluru">Publish</button>
+              <button type="button" class="gb-btn gb-btn-primary" data-publish="Dev Poluru">Keep comment</button>
             </article>
           </div>
         </section>
@@ -572,7 +569,7 @@
     <i class="bi bi-check-circle-fill"></i>
     <div>
       <strong id="gbToastTitle">Done</strong>
-      <p id="gbToastBody">Action completed.</p>
+      <p id="gbToastBody">Nothing was sent.</p>
     </div>
   </div>
 
