@@ -1,10 +1,17 @@
 <!doctype html>
+<!--
+  Poluru Trips — Travel itinerary planner
+  Author: Subrahmanyam Poluru
+  Website: https://polurus.com
+  License: Free for Personal and Commercial Use
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Poluru Trips — Travel itinerary planner</title>
-  <meta name="description" content="Plan day-by-day trips, track bookings, and pack smarter in one calm travel workspace.">
+  <title>Poluru Trips — Four sample trips on this board</title>
+  <meta name="description" content="Poluru Trips is a fictional itinerary page with four sample trips, a day timeline, and notes kept in this browser. By Subrahmanyam Poluru.">
+  <meta name="author" content="Subrahmanyam Poluru">
   <meta name="theme-color" content="#FFDE00">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +35,7 @@
       </nav>
       <div class="trip-header-actions">
         <button class="secondary" type="button" data-action="modal" data-title="Saved trips" data-kind="View saved">Saved</button>
-        <button class="primary" type="button" data-action="modal" data-title="New trip" data-kind="Plan trip">Plan a trip</button>
+        <button class="primary" type="button" data-action="modal" data-title="New trip" data-kind="Plan trip">Keep a trip note</button>
       </div>
       <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-action="menu">
         <span class="sr-only">Open menu</span>
@@ -42,7 +49,7 @@
       <a href="#itinerary">Itinerary</a>
       <a href="#destinations">Destinations</a>
       <a href="#pack">Pack list</a>
-      <button class="primary" type="button" data-action="modal" data-title="New trip" data-kind="Plan trip">Plan a trip</button>
+      <button class="primary" type="button" data-action="modal" data-title="New trip" data-kind="Plan trip">Keep a trip note</button>
     </div>
   </header>
 
@@ -50,26 +57,26 @@
     <section class="trip-hero">
       <div class="container trip-hero-grid">
         <div class="trip-hero-copy">
-          <p class="eyebrow">TRAVEL ITINERARY PLANNER</p>
-          <h1>Your route.<br>Day by day.</h1>
-          <p>Build itineraries, stash confirmations, and see what’s next—flights, stays, and experiences in one light, focused planner.</p>
+          <p class="eyebrow">SAMPLE ITINERARY BOARD</p>
+          <h1>Four sample trips on this board</h1>
+          <p>Poluru Trips is a fictional itinerary page. Filter the four cards, open the Tokyo day-1 timeline, and keep a local note. Nothing is booked and no confirmation is sent.</p>
           <form class="trip-search" role="search" aria-label="Search trips">
             <label class="sr-only" for="trip-search">Search trips</label>
-            <input class="search trip-search-input" id="trip-search" type="search" placeholder="City, trip name, or traveler…" autocomplete="off">
+            <input class="search trip-search-input" id="trip-search" type="search" placeholder="City, trip name, or traveler" autocomplete="off">
             <button class="primary" type="submit">Search</button>
           </form>
           <div class="trip-kpi">
             <div>
               <strong>4</strong>
-              <span>Upcoming trips</span>
-            </div>
-            <div>
-              <strong>12</strong>
-              <span>Days on the road</span>
+              <span>Sample trips</span>
             </div>
             <div>
               <strong>3</strong>
-              <span>Time zones</span>
+              <span>Type filters</span>
+            </div>
+            <div>
+              <strong>This browser</strong>
+              <span>Notes stay here</span>
             </div>
           </div>
         </div>
@@ -78,7 +85,7 @@
           <div class="trip-featured-body">
             <span class="trip-pill trip-leisure">Leisure</span>
             <strong>Tokyo &amp; Kyoto · Autumn</strong>
-            <p class="small">Oct 28 – Nov 8 · Poluru &amp; Subra · 12 days</p>
+            <p class="small">Oct 28 – Nov 8 · Poluru &amp; Subra · sample dates</p>
             <button class="primary" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="View trip">Open itinerary</button>
           </div>
         </aside>
@@ -88,49 +95,49 @@
     <section id="about" class="feature-grid trip-features">
       <div>
         <b>01 /</b>
-        <h3>Timeline view</h3>
-        <p>Morning, afternoon, and evening blocks—drag-free demo with clear times and notes.</p>
+        <h3>Four trip cards</h3>
+        <p>Leisure, business, and family labels. Filter or search the four titles on this page.</p>
       </div>
       <div>
         <b>02 /</b>
-        <h3>Docs in one place</h3>
-        <p>Flight, hotel, and activity confirmations linked from each day (demo placeholders).</p>
+        <h3>Day-1 timeline</h3>
+        <p>Four sample blocks sit on the Tokyo itinerary. Times are sample copy on this page.</p>
       </div>
       <div>
         <b>03 /</b>
-        <h3>Shared packing</h3>
-        <p>Check off essentials—progress saves in this browser for the demo.</p>
+        <h3>Pack list</h3>
+        <p>Five items can be checked in this browser. The count stays on this page.</p>
       </div>
     </section>
 
     <section id="trips" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">MY TRIPS</p>
-          <h2>Where you’re headed.</h2>
+          <p class="eyebrow">SAMPLE TRIPS</p>
+          <h2>Four trips on this board</h2>
         </div>
-        <p>Demo trips—filter by type or search by destination.</p>
+        <p>Filter by type or search by destination. These cards are sample copy.</p>
       </div>
       <div class="filters">
         <button class="filter active" type="button" data-filter="All" aria-pressed="true">All</button>
         <button class="filter" type="button" data-filter="Leisure" aria-pressed="false">Leisure</button>
         <button class="filter" type="button" data-filter="Business" aria-pressed="false">Business</button>
         <button class="filter" type="button" data-filter="Family" aria-pressed="false">Family</button>
-        <input class="search" type="search" placeholder="Filter trips…" aria-label="Filter trips">
+        <input class="search" type="search" placeholder="Filter trips" aria-label="Filter trips">
       </div>
       <div class="grid collection">
         <article class="trip-card" data-search="Tokyo Kyoto Japan Leisure Poluru Subra" data-category="Leisure">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Tokyo cityscape at dusk" loading="lazy" width="1200" height="800">
             <span class="trip-pill trip-leisure">Leisure</span>
-            <button class="favorite" aria-label="Save Tokyo and Kyoto trip" aria-pressed="false" data-action="favorite">♡</button>
+            <button class="favorite" aria-label="Pin Tokyo and Kyoto trip" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
             <h3>Tokyo &amp; Kyoto · Autumn</h3>
-            <p class="small">Oct 28 – Nov 8 · 12 days · 2 travelers</p>
+            <p class="small">Oct 28 – Nov 8 · Poluru &amp; Subra</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="View trip">Itinerary</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="Plan trip">Edit</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="Plan trip">Keep a note</button>
             </div>
           </div>
         </article>
@@ -138,14 +145,14 @@
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Convention center exterior" loading="lazy" width="1200" height="800">
             <span class="trip-pill trip-business">Business</span>
-            <button class="favorite" aria-label="Save Austin conference trip" aria-pressed="false" data-action="favorite">♡</button>
+            <button class="favorite" aria-label="Pin Austin conference trip" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
             <h3>Austin · Product summit</h3>
-            <p class="small">Nov 12 – Nov 15 · 4 days · 1 traveler</p>
+            <p class="small">Nov 12 – Nov 15 · Listed by Subbu</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Austin · Product summit" data-kind="View trip">Itinerary</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Austin · Product summit" data-kind="Plan trip">Edit</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Austin · Product summit" data-kind="Plan trip">Keep a note</button>
             </div>
           </div>
         </article>
@@ -153,14 +160,14 @@
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Beach and palm trees" loading="lazy" width="1200" height="800">
             <span class="trip-pill trip-family">Family</span>
-            <button class="favorite" aria-label="Save Orlando family trip" aria-pressed="false" data-action="favorite">♡</button>
+            <button class="favorite" aria-label="Pin Orlando family trip" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
             <h3>Orlando · Family week</h3>
-            <p class="small">Dec 18 – Dec 25 · 8 days · 4 travelers</p>
+            <p class="small">Dec 18 – Dec 25 · Listed by Poluru</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Orlando · Family week" data-kind="View trip">Itinerary</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Orlando · Family week" data-kind="Plan trip">Edit</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Orlando · Family week" data-kind="Plan trip">Keep a note</button>
             </div>
           </div>
         </article>
@@ -168,20 +175,20 @@
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Barcelona architecture" loading="lazy" width="1200" height="800">
             <span class="trip-pill trip-leisure">Leisure</span>
-            <button class="favorite" aria-label="Save Barcelona trip" aria-pressed="false" data-action="favorite">♡</button>
+            <button class="favorite" aria-label="Pin Barcelona trip" aria-pressed="false" data-action="favorite">♡</button>
           </div>
           <div class="card-body">
             <h3>Barcelona · City &amp; coast</h3>
-            <p class="small">Mar 4 – Mar 11 · 8 days · 2 travelers</p>
+            <p class="small">Mar 4 – Mar 11 · Listed by Subra</p>
             <div class="card-bottom">
               <button class="text-button" type="button" data-action="modal" data-title="Barcelona · City &amp; coast" data-kind="View trip">Itinerary</button>
-              <button class="secondary card-action" type="button" data-action="modal" data-title="Barcelona · City &amp; coast" data-kind="Plan trip">Edit</button>
+              <button class="secondary card-action" type="button" data-action="modal" data-title="Barcelona · City &amp; coast" data-kind="Plan trip">Keep a note</button>
             </div>
           </div>
         </article>
         <p class="empty" hidden>No trips match your search.</p>
       </div>
-      <p class="trip-disclaimer">Demo planner only. Flights, hotels, and itineraries are fictional. Not connected to booking systems.</p>
+      <p class="trip-disclaimer">Sample board only. Trips, flights, hotels, and guides are fictional. This page does not book travel or send a confirmation.</p>
     </section>
 
     <section id="itinerary" class="section">
@@ -190,14 +197,14 @@
           <p class="eyebrow">ITINERARY</p>
           <h2>Tokyo &amp; Kyoto · Day 1</h2>
         </div>
-        <p>Sample timeline for the featured trip—times are demo placeholders.</p>
+        <p>Four sample blocks for the featured trip. Times are sample copy.</p>
       </div>
       <div class="itinerary-timeline">
         <article class="itinerary-block">
           <time datetime="2026-10-28T08:00">8:00 AM</time>
           <div>
-            <strong>Land at HND · Immigration &amp; bag claim</strong>
-            <p class="small">Flight JL 62 · Confirmation demo #PLR-8842</p>
+            <strong>Land at HND · Immigration and bag claim</strong>
+            <p class="small">Flight JL 62 · Sample note #PLR-8842</p>
           </div>
           <button class="text-button" type="button" data-action="modal" data-title="Arrival at HND" data-kind="View activity">Details</button>
         </article>
@@ -205,15 +212,15 @@
           <time datetime="2026-10-28T11:30">11:30 AM</time>
           <div>
             <strong>Check-in · Shinjuku hotel</strong>
-            <p class="small">Early drop bags · Rooftop views</p>
+            <p class="small">Early bag drop · sample hotel note</p>
           </div>
           <button class="text-button" type="button" data-action="modal" data-title="Shinjuku hotel" data-kind="View activity">Details</button>
         </article>
         <article class="itinerary-block">
           <time datetime="2026-10-28T14:00">2:00 PM</time>
           <div>
-            <strong>Meiji Shrine &amp; Harajuku walk</strong>
-            <p class="small">2.5 hr · Walking shoes recommended</p>
+            <strong>Meiji Shrine and Harajuku walk</strong>
+            <p class="small">About 2.5 hours · walking shoes</p>
           </div>
           <button class="text-button" type="button" data-action="modal" data-title="Meiji Shrine walk" data-kind="View activity">Details</button>
         </article>
@@ -221,42 +228,42 @@
           <time datetime="2026-10-28T19:00">7:00 PM</time>
           <div>
             <strong>Ramen dinner · Shibuya</strong>
-            <p class="small">Reservation under Poluru · Party of 2</p>
+            <p class="small">Sample dinner · party of 2 · Poluru listed</p>
           </div>
           <button class="text-button" type="button" data-action="modal" data-title="Ramen dinner Shibuya" data-kind="View activity">Details</button>
         </article>
       </div>
-      <button class="text-button" type="button" data-action="modal" data-title="Add activity · Day 1" data-kind="Add activity" style="margin-top:20px">+ Add activity</button>
+      <button class="text-button" type="button" data-action="modal" data-title="Add activity · Day 1" data-kind="Add activity" style="margin-top:20px">Keep an activity note</button>
     </section>
 
     <section id="destinations" class="section">
       <div class="section-head">
         <div>
           <p class="eyebrow">DESTINATIONS</p>
-          <h2>Guides &amp; tips.</h2>
+          <h2>Three sample guides</h2>
         </div>
-        <p>Search applies; trip-type filters do not hide guides.</p>
+        <p>Search applies. Type filters do not hide these cards.</p>
       </div>
       <div class="grid collection">
         <article class="guide-card" data-search="Japan rail pass transport Tokyo">
           <span class="doc-icon" aria-hidden="true">🚆</span>
           <p class="small">Japan · Transport</p>
           <h3>JR Pass basics</h3>
-          <p class="small">When to buy, activation, and Shinkansen seat reservations.</p>
+          <p class="small">When to buy, activation, and Shinkansen seat notes.</p>
           <button class="text-button" type="button" data-action="modal" data-title="JR Pass basics" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Packing carry-on checklist">
           <span class="doc-icon" aria-hidden="true">🎒</span>
           <p class="small">Any trip · Packing</p>
           <h3>Carry-on essentials</h3>
-          <p class="small">Liquids, chargers, and documents—TSA-friendly list.</p>
+          <p class="small">Liquids, chargers, and documents on a sample list.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Carry-on essentials" data-kind="View guide">Read guide</button>
         </article>
         <article class="guide-card" data-search="Time zones jet lag wellness">
           <span class="doc-icon" aria-hidden="true">🌙</span>
           <p class="small">Wellness · Jet lag</p>
           <h3>Adjusting time zones</h3>
-          <p class="small">Sleep, light exposure, and first-day scheduling tips.</p>
+          <p class="small">Sleep, light, and first-day scheduling notes.</p>
           <button class="text-button" type="button" data-action="modal" data-title="Adjusting time zones" data-kind="View guide">Read guide</button>
         </article>
         <p class="empty" hidden>No guides match your search.</p>
@@ -267,9 +274,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">PACK LIST</p>
-          <h2>Tokyo trip essentials.</h2>
+          <h2>Five Tokyo items</h2>
         </div>
-        <p>Tap to mark packed—saved in this browser (<span id="pack-progress">0 / 5</span>).</p>
+        <p>Tap to mark packed. The count stays in this browser (<span id="pack-progress">0 / 5</span>).</p>
       </div>
       <div class="pack-list">
         <div class="habit-grid habit-grid-head">
@@ -277,34 +284,34 @@
           <span>Packed</span>
         </div>
         <div class="habit-grid">
-          <div><strong>Passport &amp; copies</strong><small>Documents</small></div>
-          <button type="button" data-action="habit" data-key="passport" aria-pressed="false">·</button>
+          <div><strong>Passport and copies</strong><small>Documents</small></div>
+          <button type="button" data-action="habit" data-key="passport" aria-pressed="false" aria-label="Mark passport packed">·</button>
         </div>
         <div class="habit-grid">
           <div><strong>Universal adapter</strong><small>Electronics</small></div>
-          <button type="button" data-action="habit" data-key="adapter" aria-pressed="false">·</button>
+          <button type="button" data-action="habit" data-key="adapter" aria-pressed="false" aria-label="Mark adapter packed">·</button>
         </div>
         <div class="habit-grid">
           <div><strong>Comfortable walking shoes</strong><small>Clothing</small></div>
-          <button type="button" data-action="habit" data-key="shoes" aria-pressed="false">·</button>
+          <button type="button" data-action="habit" data-key="shoes" aria-pressed="false" aria-label="Mark shoes packed">·</button>
         </div>
         <div class="habit-grid">
           <div><strong>Light rain jacket</strong><small>Weather</small></div>
-          <button type="button" data-action="habit" data-key="jacket" aria-pressed="false">·</button>
+          <button type="button" data-action="habit" data-key="jacket" aria-pressed="false" aria-label="Mark jacket packed">·</button>
         </div>
         <div class="habit-grid">
-          <div><strong>Pocket Wi‑Fi confirmation</strong><small>Connectivity</small></div>
-          <button type="button" data-action="habit" data-key="wifi" aria-pressed="false">·</button>
+          <div><strong>Pocket Wi‑Fi note</strong><small>Connectivity</small></div>
+          <button type="button" data-action="habit" data-key="wifi" aria-pressed="false" aria-label="Mark Wi-Fi note packed">·</button>
         </div>
       </div>
     </section>
 
     <section class="banner trip-banner">
       <div>
-        <h2>Share your itinerary.</h2>
-        <p>Send a read-only link to travel companions—demo only; nothing is sent.</p>
+        <h2>Show a sample itinerary link</h2>
+        <p>The share panel shows a sample link on this page. Nothing is hosted and nothing is sent.</p>
       </div>
-      <button class="primary" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="Share trip">Share trip</button>
+      <button class="primary" type="button" data-action="modal" data-title="Tokyo &amp; Kyoto · Autumn" data-kind="Share trip">Show sample link</button>
     </section>
   </main>
 
@@ -312,10 +319,10 @@
     <div class="container trip-footer-grid">
       <div class="trip-footer-brand">
         <span class="brand">Poluru Trips<span style="color:var(--brand)">.</span></span>
-        <p class="small">Travel itinerary planner template. Trips, bookings, and guides are fictional demo content.</p>
+        <p class="small">Fictional itinerary page with four sample trips. Notes stay in this browser.</p>
       </div>
       <div class="trip-footer-links">
-        <p class="footer-label">Planner</p>
+        <p class="footer-label">Board</p>
         <a href="#trips">Trips</a>
         <a href="#itinerary">Itinerary</a>
         <a href="#destinations">Destinations</a>
@@ -324,13 +331,13 @@
       <div class="trip-footer-author">
         <p class="footer-label">Author</p>
         <p><strong>Subrahmanyam Poluru</strong></p>
-        <p class="small">Designer &amp; developer · Poluru Labs</p>
-        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio →</a>
+        <p class="small">Designer and developer · Poluru Labs</p>
+        <a class="footer-portfolio" href="https://polurus.com" target="_blank" rel="noopener noreferrer">View portfolio</a>
       </div>
     </div>
     <div class="container trip-footer-bottom">
       <span>© 2026 Poluru Trips</span>
-      <span>Created and generated by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
+      <span>Template by <a href="https://polurus.com" target="_blank" rel="noopener noreferrer">Subrahmanyam Poluru</a></span>
     </div>
   </footer>
 
