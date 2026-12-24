@@ -715,6 +715,22 @@ body {
   outline-offset: 1px;
 }
 
+.form-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--gb-muted);
+}
+
+.was-validated input:invalid,
+.was-validated textarea:invalid,
+.was-validated select:invalid {
+  border-color: #b42318;
+}
+
+.gb-stat-value {
+  overflow-wrap: anywhere;
+}
+
 .gb-mark {
   display: inline-flex;
   min-width: 2.2rem;
