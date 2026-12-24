@@ -1,63 +1,361 @@
-(() => {
-'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const key='poluru:'+document.body.dataset.template+':';
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(key+k))??f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let toastTimer;
-function toast(message){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.setAttribute('role','status');n.textContent=message;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),4500)}
-const dialog=$('dialog');
-function show(title,body){$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=body;dialog.showModal()}
-$('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
-let filter='All';
-const surveyFilters=['Feedback','NPS','Research','HR'];
-function search(){const q=($('.search')?.value||'').trim().toLowerCase();const items=$$('[data-search]');items.forEach(item=>{const cat=item.dataset.category;const typeOk=!cat||filter==='All'||(surveyFilters.includes(filter)?cat===filter:true);const match=typeOk&&item.dataset.search.toLowerCase().includes(q);item.hidden=!match});$$('.empty').forEach(n=>{const scope=n.closest('.collection');if(!scope)return;const vis=$$('[data-search]',scope).filter(el=>!el.hidden).length;n.hidden=vis>0})}
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b))});search()}));
-$('.search')?.addEventListener('input',search);
-$$('.search').forEach(input=>{if(input!==$('.search'))input.addEventListener('input',()=>{const hero=$('#survey-search');if(input!==hero&&hero)hero.value=input.value;search()});});
-document.querySelector('.forms-search')?.addEventListener('submit',event=>{event.preventDefault();search();const q=$('#survey-search')?.value?.trim();if(q)toast('Showing surveys matching “'+q+'”.')});
-function updateQuestionCount(){const extra=read('extra-questions',[]).length;const base=$$('.builder-canvas .question-block').length;const el=$('#question-count');if(el)el.textContent=(base+extra)+' questions in canvas (demo)'}
-updateQuestionCount();
-function surveyForm(title){show(title,`<p class="small">Create a demo survey—saved in this browser only.</p><form id="survey-form"><label>Survey title<input name="title" value="${esc(title==='Untitled survey'?'':title)}" required maxlength="120"></label><label>Type<select name="type"><option>Feedback</option><option>NPS</option><option>Research</option><option>HR</option></select></label><label>Description<textarea name="desc" placeholder="What are you measuring?" maxlength="500"></textarea></label><button class="primary" type="submit">Save demo survey</button></form>`);$('#survey-form').addEventListener('submit',event=>{event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const list=read('surveys',[]);list.push(data);if(write('surveys',list)){dialog.close();toast('Demo survey saved locally.')}else toast('Browser storage is unavailable.')})}
-const saved=read('favorites',[]);$$('.favorite').forEach(b=>{if(saved.includes(b.getAttribute('aria-label'))){b.setAttribute('aria-pressed','true');b.textContent='♥'}});
-const habits=read('habits',{});$$('[data-action="habit"]').forEach(b=>{if(b.dataset.key in habits){b.setAttribute('aria-pressed',String(habits[b.dataset.key]));b.textContent=habits[b.dataset.key]?'✓':'·'}});
-function habitTotals(){const bs=$$('[data-action="habit"]');if(!bs.length)return;const n=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;$$('.metric')[1]?.textContent&&( $$('.metric')[1].textContent=`${n} / ${bs.length}`)}
-habitTotals();if($('#journal'))$('#journal').value=read('journal','');
-$$('[data-grocery]').forEach(b=>{b.checked=read('grocery:'+b.dataset.grocery,false);b.addEventListener('change',()=>{if(!write('grocery:'+b.dataset.grocery,b.checked))toast('Browser storage is unavailable; this check lasts for this visit.')})});
-function totals(){if(!$('#invoice-lines'))return;let subtotal=0;$$('.invoice-line').forEach(r=>{const qty=Math.min(10000,Math.max(0,Number($('.item-qty',r).value)||0));const rate=Math.min(1000000,Math.max(0,Number($('.item-rate',r).value)||0));subtotal+=qty*rate});const pct=Math.min(100,Math.max(0,Number($('#tax-rate').value)||0));const tax=subtotal*pct/100;const fmt=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});$('#subtotal').textContent=fmt(subtotal);$('#tax-total').textContent=fmt(tax);$('#tax-label').textContent=pct;$('#grand-total').textContent=fmt(subtotal+tax)}
-document.addEventListener('input',e=>{if(e.target.matches('.item-qty,.item-rate,#tax-rate'))totals()});
-$('[data-chart-period]')?.addEventListener('change',event=>{const values=event.target.selectedIndex?[27,32,38,45,42,51,48,60,64,69,72,78]:[35,48,42,58,51,66,62,78,69,83,76,90];$$('.bar').forEach((bar,i)=>bar.style.setProperty('--height',values[i]+'%'));$('.chart')?.setAttribute('aria-label',event.target.value+' activity: '+values.join(', '))});
-let ctx,oscillators=[],playing=false;
-async function play(){try{if(playing){oscillators.forEach(o=>o.stop());oscillators=[];playing=false;await ctx.suspend()}else{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();[130.81,164.81,196].forEach((f,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=f;osc.type='sine';g.gain.value=.025;osc.connect(g);g.connect(ctx.destination);osc.start();oscillators.push(osc)});playing=true}const b=$('[data-action="play"]');if(b)b.textContent=playing?'Ⅱ Pause':'▶ Play'}catch{toast('Audio is unavailable in this browser.')}}
-document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,title=b.dataset.title||'Let’s make something good.';
-if(action==='favorite'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'♥':'♡';const all=$$('.favorite').filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.getAttribute('aria-label'));if(!write('favorites',all))toast('Saved for this visit; browser storage is unavailable.')}
-else if(action==='save'){const books=read('reading-list',[]);if(!books.includes(title))books.push(title);if(write('reading-list',books)){b.textContent='On your reading list ✓';toast('Saved to your reading list in this browser.')}else toast('Browser storage is unavailable.')}
-else if(action==='habit'){const active=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(active));b.textContent=active?'✓':'·';habits[b.dataset.key]=active;if(!write('habits',habits))toast('This check lasts for this visit; browser storage is unavailable.');habitTotals()}
-else if(action==='journal'){toast(write('journal',$('#journal').value)?'Reflection saved in this browser.':'Browser storage is unavailable. Your reflection was not saved.')}
-else if(action==='add-line'){const line=$('.invoice-line').cloneNode(true);$('.item-name',line).value='';$('.item-qty',line).value=1;$('.item-rate',line).value=0;$('#invoice-lines').append(line);$('.item-name',line).focus();totals()}
-else if(action==='remove-line'){if($$('.invoice-line').length>1){b.closest('.invoice-line').remove();totals()}else toast('Keep at least one invoice item.')}
-else if(action==='print'){window.print()}
-else if(action==='move'){const card=b.closest('.job-card'),col=card.closest('.kanban-column'),next=col.nextElementSibling;if(next){next.append(card);if(!next.nextElementSibling){b.textContent='Done ✓';b.disabled=true}$$('.kanban-column').forEach(c=>$('.badge',c).textContent=$$('.job-card',c).length);toast('Moved to '+next.dataset.stage+'.')}}
-else if(action==='swap'){const card=b.closest('.day'),h=$('h4',card),alternate=h.textContent==='Roasted veggie & chickpea bowl';h.textContent=alternate?'Garden harvest bowl':'Roasted veggie & chickpea bowl';$('img',card).src='https://images.unsplash.com/'+(alternate?'photo-1512621776951-a57141f2eefd':'photo-1546069901-ba9599a7e63c')+'?auto=format&fit=crop&w=600&q=80';$('img',card).alt=h.textContent;toast('Dinner updated for '+$('h3',card).textContent+'.')}
-else if(action==='play'){await play()}
-else if(action==='workout'){show('Your full-body session','<p class="small">Coach Subra · 45 minutes · Check each exercise as you go.</p>'+['5-minute warm-up','Goblet squat · 3 × 12','Dumbbell row · 3 × 10','Push-ups · 3 × 8','Plank · 3 × 30 seconds','5-minute cool-down'].map(x=>'<label class="row"><input type="checkbox"><span>'+x+'</span></label>').join(''))}
-else if(action==='ticket'){show(title,'<p class="small">From '+esc(b.dataset.sender)+' · '+esc(b.dataset.status)+'</p><p>Hi team, '+esc(title.toLowerCase())+' I’d appreciate a hand when you have a moment. Thank you!</p><form id="reply-form"><label>Your reply<textarea required placeholder="Hi '+esc(b.dataset.sender)+', happy to help…"></textarea></label><button class="primary">Save reply draft</button><p class="small">A local demo draft. No message is sent.</p></form>');$('#reply-form').addEventListener('submit',event=>{event.preventDefault();if(write('reply:'+title,$('textarea',event.target).value)){dialog.close();toast('Reply draft saved locally. Nothing was sent.')}else toast('Browser storage is unavailable.')})}
-else if(action==='export'){const rows=$$('table tr').map(r=>$$('th,td',r).map(c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(','));const data=rows.length?rows.join('\n'):'Survey,Responses\nDemo,0';const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=document.body.dataset.template+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your report has been downloaded.')}
-else if(action==='menu'){const nav=$('#mobile-nav');if(!nav)return;const open=nav.hidden;nav.hidden=!open;b.setAttribute('aria-expanded',String(open))}
-else if(action==='modal'){const kind=b.dataset.kind||'Send inquiry';if(kind==='View survey'){show(title,'<p class="eyebrow">SURVEY EDITOR</p><p class="small">Demo survey · Logic &amp; theme settings</p><h3>Questions</h3><ul><li>Overall satisfaction (scale)</li><li>Open feedback (text)</li><li>NPS follow-up</li></ul><button class="primary" type="button" data-action="modal" data-title="'+esc(title)+'" data-kind="Preview survey">Preview</button>')}
-else if(kind==='Preview survey'){show(title,'<p class="small">Respondent view preview.</p><p>Your branded header, progress bar, and thank-you screen would render here.</p><button class="primary" type="button" data-action="modal" data-title="'+esc(title)+'" data-kind="Share survey">Get share link</button>')}
-else if(kind==='Share survey'){show(title,'<p class="small">Demo publish panel.</p><p><strong>Link:</strong> https://forms.poluru.demo/'+esc(title.toLowerCase().replace(/\s+/g,'-').slice(0,24))+'</p><p class="small">Copy is simulated—no live hosting.</p>')}
-else if(kind==='View response'){show(title,'<p class="eyebrow">RESPONSE</p><p class="small">Individual submission preview.</p><ul><li>Q1: 5 / 5</li><li>Q2: “Love the new dashboard.”</li><li>Q3: NPS 9</li></ul>')}
-else if(kind==='Create survey'||kind==='Use template')surveyForm(kind==='Use template'?title:'Untitled survey')
-else if(kind==='Add question'){const extra=read('extra-questions',[]);extra.push(title);if(write('extra-questions',extra)){dialog.close();updateQuestionCount();toast('“'+title+'” added to demo canvas count.')}else toast('Browser storage is unavailable.')}
-else if(kind==='Play mix'){if($('#track-name'))$('#track-name').textContent=title;if(!playing)await play();toast('Playing an original ambient demo for '+title+'.')}
-else if(kind==='Add to order'){const cart=read('cart',[]);cart.push(title);if(write('cart',cart)){b.textContent='Added ✓';toast(cart.length+' item'+(cart.length===1?'':'s')+' in your demo cart.')}else toast('Browser storage is unavailable.')}
-else if(kind==='View recipe'){const pasta=/Sunday/.test(title),greens=/Garden/.test(title);const ingredients=pasta?['250 g pasta','2 tbsp olive oil','2 garlic cloves','2 cups cherry tomatoes','Fresh basil']:greens?['4 cups mixed greens','1 cucumber','1 avocado','2 tbsp lemon juice','2 tbsp olive oil']:['1 cup cooked grains','1 can chickpeas, drained','2 cups seasonal vegetables','2 tbsp tahini','Lemon juice and fresh herbs'];show(title,'<p class="small">From Subra, Poluru & Subbu’s kitchen · Serves '+(pasta?'4':'2')+'</p><h3>What you’ll need</h3><ul>'+ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3>Make it yours</h3><ol><li>'+(pasta?'Cook the pasta in salted water until tender.':greens?'Wash and dry the greens. Slice the cucumber and avocado.':'Warm the grains and chickpeas. Chop the vegetables.')+'</li><li>'+(pasta?'Warm the oil, soften the garlic, then add tomatoes and cook for 10 minutes.':greens?'Whisk olive oil and lemon juice with a pinch of salt.':'Roast the vegetables with olive oil at 400°F for 20 minutes.')+'</li><li>'+(pasta?'Toss pasta with the sauce and finish with fresh basil.':greens?'Toss gently with the dressing and serve right away.':'Arrange in bowls, drizzle with tahini and lemon, and finish with herbs.')+'</li></ol>')}
-else if(/View course|View program/.test(kind)){show(title,'<p class="small">Led by Poluru, Subra & Subbu · Self-paced learning</p><h3>Your learning path</h3>'+['Start with the foundations','Practice the core concepts','Build a small project','Review, refine, and share'].map((x,i)=>'<div class="row"><span class="badge">0'+(i+1)+'</span><strong>'+x+'</strong></div>').join('')+'<p class="small" style="margin-top:20px">This is a course catalog demo. Lessons and enrollment are not connected.</p>')}
-else if(kind==='View property'||kind==='Explore celebration'||kind==='Offer details'){show(title,'<p class="eyebrow">THE DETAILS</p><h3>'+esc(title)+'</h3><p>'+(kind==='View property'?'A thoughtfully maintained property with bright shared spaces, a welcoming community, and a dedicated team. Your property contact is Subra.':kind==='Offer details'?'Senior designer · Remote · Full-time. Contact: Subbu. Review the role, discuss your next steps, and celebrate how far you’ve come.':'A warm, personal gathering brought to life with seasonal flowers, thoughtful details, and the people who matter most. Planned by Subra with Poluru and Subbu.')+'</p><p class="small">Sample content for this template.</p>')}
-else surveyForm(title)}
-});
-totals();
+/**
+ * Poluru Forms — survey form builder
+ */
+(function () {
+  "use strict";
+
+  var storeKey = "poluru:survey-form-builder:";
+  var dialog = document.querySelector("dialog");
+  var dialogTitle = document.getElementById("dialog-title");
+  var dialogBody = document.getElementById("dialog-body");
+  var toastTimer;
+  var filter = "All";
+  var surveyFilters = ["Feedback", "NPS", "Research", "HR"];
+
+  function read(name, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(storeKey + name));
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(storeKey + name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function toast(message) {
+    document.querySelector(".toast")?.remove();
+    var node = document.createElement("div");
+    node.className = "toast";
+    node.setAttribute("role", "status");
+    node.textContent = message;
+    document.body.append(node);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      node.remove();
+    }, 4500);
+  }
+
+  function addText(parent, tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function showDialog(title) {
+    if (dialogTitle) dialogTitle.textContent = title;
+    if (dialogBody) dialogBody.replaceChildren();
+    dialog?.showModal();
+  }
+
+  function searchValue() {
+    var hero = document.getElementById("survey-search");
+    var filterInput = document.querySelector(".filters .search");
+    return ((hero && hero.value) || (filterInput && filterInput.value) || "").trim().toLowerCase();
+  }
+
+  function search() {
+    var query = searchValue();
+    document.querySelectorAll("[data-search]").forEach(function (item) {
+      var category = item.getAttribute("data-category");
+      var typeOk = !category || filter === "All" || (surveyFilters.indexOf(filter) >= 0 ? category === filter : true);
+      var haystack = (item.getAttribute("data-search") || "").toLowerCase();
+      item.hidden = !(typeOk && haystack.indexOf(query) >= 0);
+    });
+    document.querySelectorAll(".empty").forEach(function (empty) {
+      var scope = empty.closest(".collection");
+      if (!scope) return;
+      var visible = Array.prototype.filter.call(scope.querySelectorAll("[data-search]"), function (el) {
+        return !el.hidden;
+      }).length;
+      empty.hidden = visible > 0;
+    });
+  }
+
+  function restoreFavorites() {
+    var saved = read("favorites", []);
+    document.querySelectorAll(".favorite").forEach(function (button) {
+      var on = saved.indexOf(button.getAttribute("aria-label")) >= 0;
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "♥" : "♡";
+    });
+  }
+
+  function toggleFavorite(button) {
+    var name = button.getAttribute("aria-label");
+    var saved = read("favorites", []);
+    var index = saved.indexOf(name);
+    if (index >= 0) saved.splice(index, 1);
+    else saved.push(name);
+    write("favorites", saved);
+    var on = saved.indexOf(name) >= 0;
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "♥" : "♡";
+    toast(on ? "Pinned in this browser." : "Pin removed from this browser.");
+  }
+
+  function questionCount() {
+    var extra = read("extra-questions", []).length;
+    var base = document.querySelectorAll(".builder-canvas .question-block").length;
+    var el = document.getElementById("question-count");
+    if (el) el.textContent = (base + extra) + " questions on this canvas";
+  }
+
+  function field(labelText, name, type, extra) {
+    var label = document.createElement("label");
+    label.textContent = labelText;
+    var input;
+    if (type === "select") {
+      input = document.createElement("select");
+      (extra.options || []).forEach(function (option) {
+        var node = document.createElement("option");
+        node.value = option;
+        node.textContent = option;
+        input.append(node);
+      });
+      if (extra.value) input.value = extra.value;
+    } else if (type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = extra.rows || 3;
+      if (extra.placeholder) input.placeholder = extra.placeholder;
+    } else {
+      input = document.createElement("input");
+      input.type = type;
+      if (extra.value) input.value = extra.value;
+      if (extra.placeholder) input.placeholder = extra.placeholder;
+    }
+    input.name = name;
+    if (extra.required) input.required = true;
+    label.append(input);
+    return label;
+  }
+
+  function showSurvey(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "eyebrow", "SAMPLE SURVEY");
+    addText(dialogBody, "p", "small", "Three sample questions sit on this card. Nothing is published.");
+    var list = document.createElement("ul");
+    ["Overall satisfaction (scale)", "Open feedback (text)", "NPS follow-up"].forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      list.append(li);
+    });
+    dialogBody.append(list);
+    var preview = document.createElement("button");
+    preview.type = "button";
+    preview.className = "primary";
+    preview.textContent = "View sample form";
+    preview.addEventListener("click", function () {
+      showPreview(title);
+    });
+    dialogBody.append(preview);
+  }
+
+  function showPreview(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "This is the sample respondent view on this page.");
+    addText(dialogBody, "p", "", "A header, three questions, and a thank-you line would sit on this card. No answers are collected.");
+    var share = document.createElement("button");
+    share.type = "button";
+    share.className = "primary";
+    share.textContent = "Show sample link";
+    share.addEventListener("click", function () {
+      showShare(title);
+    });
+    dialogBody.append(share);
+  }
+
+  function showShare(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "Sample link on this page only.");
+    var slug = title.toLowerCase().replace(/\s+/g, "-").slice(0, 24);
+    addText(dialogBody, "p", "", "Link: https://forms.poluru.demo/" + slug);
+    addText(dialogBody, "p", "small", "This link is sample copy. Nothing is hosted and nothing is sent.");
+  }
+
+  function showResponse(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "eyebrow", "SAMPLE RESPONSE");
+    addText(dialogBody, "p", "small", "One sample row from the table on this page.");
+    var list = document.createElement("ul");
+    ["Q1: 5 / 5", "Q2: “The sample board is easy to scan.”", "Q3: NPS 9"].forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      list.append(li);
+    });
+    dialogBody.append(list);
+  }
+
+  function showSurveyForm(title) {
+    showDialog(title);
+    addText(dialogBody, "p", "small", "Keep a survey note in this browser. Nothing is published.");
+    var form = document.createElement("form");
+    form.noValidate = true;
+    form.append(
+      field("Survey title", "title", "text", {
+        required: true,
+        value: title === "Untitled survey" ? "" : title,
+      }),
+      field("Type", "type", "select", { options: ["Feedback", "NPS", "Research", "HR"] }),
+      field("Description", "desc", "textarea", { placeholder: "What should this sample form ask?" })
+    );
+    var submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "primary";
+    submit.textContent = "Keep this note";
+    form.append(submit);
+    var note = addText(form, "p", "form-note", "");
+    note.hidden = true;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) {
+        note.hidden = false;
+        note.textContent = "Fill in the required fields. Nothing was sent.";
+        return;
+      }
+      var surveys = read("surveys", []);
+      surveys.push({
+        title: form.elements.title.value,
+        type: form.elements.type.value,
+        desc: form.elements.desc.value,
+      });
+      write("surveys", surveys);
+      note.hidden = false;
+      note.textContent = "This survey note is kept in this browser. Nothing was published.";
+      toast("Survey note kept in this browser. Nothing was published.");
+    });
+    dialogBody.append(form);
+  }
+
+  function addQuestion(title) {
+    var extra = read("extra-questions", []);
+    extra.push(title);
+    if (!write("extra-questions", extra)) {
+      toast("Browser storage is unavailable. The count was not saved.");
+      return;
+    }
+    questionCount();
+    toast("“" + title + "” is counted on this canvas. Nothing was published.");
+  }
+
+  function exportCsv() {
+    var rows = Array.prototype.map.call(document.querySelectorAll("table tr"), function (row) {
+      return Array.prototype.map.call(row.querySelectorAll("th,td"), function (cell) {
+        return '"' + cell.textContent.replace(/"/g, '""') + '"';
+      }).join(",");
+    });
+    var data = rows.length ? rows.join("\n") : "Survey,Respondent,Score,Listed";
+    var url = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=utf-8" }));
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "survey-form-builder.csv";
+    link.click();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+    toast("A CSV of the sample table is kept on this device. Nothing was sent.");
+  }
+
+  function openModal(button) {
+    var title = button.getAttribute("data-title") || "Poluru Forms";
+    var kind = button.getAttribute("data-kind") || "";
+    if (kind === "View survey") {
+      showSurvey(title);
+      return;
+    }
+    if (kind === "Preview survey") {
+      showPreview(title);
+      return;
+    }
+    if (kind === "Share survey") {
+      showShare(title);
+      return;
+    }
+    if (kind === "View response") {
+      showResponse(title);
+      return;
+    }
+    if (kind === "Add question") {
+      addQuestion(title);
+      return;
+    }
+    if (kind === "Create survey" || kind === "Use template") {
+      showSurveyForm(kind === "Use template" ? title : "Untitled survey");
+      return;
+    }
+    showSurveyForm(title);
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-action], .filter, .close");
+    if (!button) return;
+    if (button.classList.contains("close")) {
+      dialog?.close();
+      return;
+    }
+    if (button.classList.contains("filter")) {
+      filter = button.getAttribute("data-filter") || "All";
+      document.querySelectorAll(".filter").forEach(function (item) {
+        var on = item === button;
+        item.classList.toggle("active", on);
+        item.setAttribute("aria-pressed", String(on));
+      });
+      search();
+      return;
+    }
+    var action = button.getAttribute("data-action");
+    if (action === "favorite") toggleFavorite(button);
+    if (action === "modal") openModal(button);
+    if (action === "export") exportCsv();
+    if (action === "menu") {
+      var nav = document.getElementById("mobile-nav");
+      var open = nav && nav.hidden;
+      if (nav) nav.hidden = !open;
+      button.setAttribute("aria-expanded", String(Boolean(open)));
+    }
+  });
+
+  document.querySelectorAll("input.search").forEach(function (input) {
+    input.addEventListener("input", search);
+  });
+
+  document.querySelector(".forms-search")?.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var hero = document.getElementById("survey-search");
+    var filterInput = document.querySelector(".filters .search");
+    if (hero && filterInput) filterInput.value = hero.value;
+    search();
+    document.getElementById("surveys")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.querySelectorAll(".mobile-nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var nav = document.getElementById("mobile-nav");
+      var toggle = document.querySelector(".mobile-menu-toggle");
+      if (nav) nav.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  dialog?.addEventListener("click", function (event) {
+    if (event.target !== dialog) return;
+    var box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      dialog.close();
+    }
+  });
+
+  restoreFavorites();
+  questionCount();
+  search();
 })();
