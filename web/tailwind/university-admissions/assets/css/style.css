@@ -851,6 +851,18 @@ body {
   outline-offset: 1px;
 }
 
+.form-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--hw-muted);
+}
+
+.was-validated input:invalid,
+.was-validated textarea:invalid,
+.was-validated select:invalid {
+  border-color: #b42318;
+}
+
 .hw-toast {
   position: fixed;
   right: 1.15rem;
