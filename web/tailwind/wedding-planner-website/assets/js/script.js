@@ -1,5 +1,5 @@
 /**
- * Vowline — Wedding planner
+ * Vowline — six sample celebrations
  */
 (function () {
   "use strict";
@@ -10,13 +10,14 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   var savedKey = "vowline:saved";
-  var inquiryKey = "vowline:inquiries";
+  var noteKey = "vowline:notes";
+  var contactKey = "vowline:contact";
   var toastEl = document.getElementById("vwToast");
   var toastTimer;
   var category = "all";
   var savedOnly = false;
   var saved = [];
-  var inquiries = [];
+  var notes = [];
 
   var celebrationTitles = {
     "wildflower-court": "Wildflower courtyard vow",
@@ -34,6 +35,12 @@
     winter: "Winter 2025",
   };
 
+  var packageLabels = {
+    essential: "Essential coordination",
+    full: "Full planning",
+    destination: "Destination week",
+  };
+
   try {
     saved = JSON.parse(localStorage.getItem(savedKey) || "[]") || [];
   } catch {
@@ -41,9 +48,9 @@
   }
 
   try {
-    inquiries = JSON.parse(localStorage.getItem(inquiryKey) || "[]") || [];
+    notes = JSON.parse(localStorage.getItem(noteKey) || "[]") || [];
   } catch {
-    inquiries = [];
+    notes = [];
   }
 
   function showToast(title, body) {
@@ -67,10 +74,13 @@
     }
   }
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
-    });
+  function field(form, id) {
+    return form.querySelector("#" + id)?.value?.trim() || "";
+  }
+
+  function setNote(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
   }
 
   var navToggle = document.getElementById("vwNavToggle");
@@ -200,10 +210,10 @@
     var idx = saved.indexOf(id);
     if (idx === -1) {
       saved.push(id);
-      showToast("Saved", celebrationTitles[id] || "Look saved on this device.");
+      showToast("Pinned", (celebrationTitles[id] || "Look") + " is pinned in this browser.");
     } else {
       saved.splice(idx, 1);
-      showToast("Removed", "Celebration left your saved list.");
+      showToast("Removed", "Celebration left the pin list.");
     }
     writeList(savedKey, saved);
     updateSavedCount();
@@ -211,32 +221,46 @@
     applyFilters();
   });
 
-  function renderInquiries() {
+  function emptyNote(text) {
+    var item = document.createElement("li");
+    item.className = "rounded-xl border border-dashed border-line px-3 py-4 text-center text-muted";
+    item.textContent = text;
+    return item;
+  }
+
+  function renderNotes() {
     var list = document.getElementById("vwInquiryList");
     if (!list) return;
-    if (!inquiries.length) {
-      list.innerHTML =
-        '<li class="rounded-xl border border-dashed border-line px-3 py-4 text-center text-muted">No inquiries yet.</li>';
+    list.replaceChildren();
+    if (!notes.length) {
+      list.appendChild(emptyNote("No planning notes yet."));
       return;
     }
-    list.innerHTML = inquiries
+    notes
       .slice()
       .reverse()
-      .map(function (item, index) {
-        var realIndex = inquiries.length - 1 - index;
-        return (
-          '<li class="rounded-xl border border-line bg-brand-soft px-3 py-2"><div class="flex justify-between gap-2"><strong class="font-display text-sm text-ink">' +
-          esc(item.name) +
-          '</strong><button type="button" class="font-ui text-xs font-bold text-brand-ink vw-remove-inquiry" data-index="' +
-          realIndex +
-          '">Remove</button></div><span class="text-xs text-muted">' +
-          esc(item.packageLabel) +
-          " · " +
-          esc(seasonLabels[item.season] || item.season) +
-          "</span></li>"
-        );
-      })
-      .join("");
+      .forEach(function (item, index) {
+        var realIndex = notes.length - 1 - index;
+        var row = document.createElement("li");
+        row.className = "rounded-xl border border-line bg-brand-soft px-3 py-2";
+        var head = document.createElement("div");
+        head.className = "flex justify-between gap-2";
+        var name = document.createElement("strong");
+        name.className = "font-display text-sm text-ink";
+        name.textContent = item.name;
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "font-ui text-xs font-bold text-brand-ink vw-remove-inquiry";
+        remove.setAttribute("data-index", String(realIndex));
+        remove.textContent = "Remove";
+        head.append(name, remove);
+        var meta = document.createElement("span");
+        meta.className = "text-xs text-muted";
+        meta.textContent =
+          (item.packageLabel || item.package) + " · " + (seasonLabels[item.season] || item.season);
+        row.append(head, meta);
+        list.appendChild(row);
+      });
   }
 
   document.getElementById("vwInquiryList")?.addEventListener("click", function (event) {
@@ -244,50 +268,67 @@
     if (!btn) return;
     var index = Number(btn.getAttribute("data-index"));
     if (Number.isNaN(index)) return;
-    inquiries.splice(index, 1);
-    writeList(inquiryKey, inquiries);
-    renderInquiries();
-    showToast("Removed", "Inquiry deleted from this browser.");
+    notes.splice(index, 1);
+    writeList(noteKey, notes);
+    renderNotes();
+    showToast("Removed", "Planning note left this browser.");
   });
-
-  var packageLabels = {
-    essential: "Essential coordination",
-    full: "Full planning",
-    destination: "Destination week",
-  };
 
   document.getElementById("vwInquiryForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
     var form = event.currentTarget;
-    var name = form.querySelector("#vwInquiryName")?.value?.trim() || "";
-    var email = form.querySelector("#vwInquiryEmail")?.value?.trim() || "";
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("vwInquiryNote", "Fill in the required fields. Nothing was sent.");
+      return;
+    }
     var pkg = form.querySelector("#vwInquiryPackage")?.value || "";
-    var season = form.querySelector("#vwInquirySeason")?.value || "";
-    if (!name || !email || !pkg || !season) return;
-    inquiries.push({
-      name: name,
-      email: email,
+    notes.push({
+      name: field(form, "vwInquiryName"),
+      email: field(form, "vwInquiryEmail"),
       package: pkg,
       packageLabel: packageLabels[pkg] || pkg,
-      season: season,
-      notes: form.querySelector("#vwInquiryNotes")?.value?.trim() || "",
-      saved: saved.slice(),
+      season: form.querySelector("#vwInquirySeason")?.value || "",
+      notes: field(form, "vwInquiryNotes"),
       at: new Date().toISOString(),
     });
-    writeList(inquiryKey, inquiries);
-    renderInquiries();
+    writeList(noteKey, notes);
+    renderNotes();
     form.reset();
-    showToast("Inquiry saved", "Demo request stored locally.");
+    form.classList.remove("was-validated");
+    setNote("vwInquiryNote", "Note kept in this browser. Nothing was booked and nothing was sent.");
+    showToast("Note kept", "Planning note stayed in this browser. Nothing was sent.");
   });
 
   document.getElementById("vwContactForm")?.addEventListener("submit", function (event) {
     event.preventDefault();
-    event.currentTarget.reset();
-    showToast("Note saved", "Demo only — nothing was emailed.");
+    var form = event.currentTarget;
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) {
+      setNote("vwContactNote", "Fill in the required fields. Nothing was emailed.");
+      return;
+    }
+    var stored = [];
+    try {
+      stored = JSON.parse(localStorage.getItem(contactKey) || "[]") || [];
+    } catch {
+      stored = [];
+    }
+    stored.push({
+      name: field(form, "vwContactName"),
+      email: field(form, "vwContactEmail"),
+      message: field(form, "vwContactMsg"),
+      at: new Date().toISOString(),
+    });
+    writeList(contactKey, stored);
+    form.reset();
+    form.classList.remove("was-validated");
+    setNote("vwContactNote", "Note kept in this browser. Nothing was emailed.");
+    showToast("Note kept", "Contact note stayed in this browser. Nothing was emailed.");
   });
 
   updateSavedCount();
   syncSaveButtons();
-  renderInquiries();
+  renderNotes();
   applyFilters();
 })();

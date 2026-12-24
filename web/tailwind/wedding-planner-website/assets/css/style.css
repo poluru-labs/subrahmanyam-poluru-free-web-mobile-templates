@@ -77,6 +77,16 @@ html {
   color: #1f1a14;
 }
 
+.form-note {
+  color: #5c5348;
+}
+
+.was-validated input:invalid,
+.was-validated select:invalid,
+.was-validated textarea:invalid {
+  border-color: #9a3412;
+}
+
 .vw-toast {
   position: fixed;
   right: 1.15rem;
