@@ -48,12 +48,12 @@
         <p class="eyebrow">{{ eyebrow }}</p>
         <h1>{{ heading() }}</h1>
       </div>
-      <button type="button" class="btn-primary">Export brand kit</button>
+      <button type="button" class="btn-primary" (click)="keepAssetList()">Keep an asset CSV</button>
     </header>
 
     <div class="content">
       <router-outlet />
-      <p class="demo-note">Sample data for demonstration only.</p>
+      <p class="demo-note">{{ boardNote() }}</p>
     </div>
 
     <footer class="site-footer">
