@@ -1,6 +1,6 @@
 <section class="intro">
-  <h2>Guidelines</h2>
-  <p>Published rules for logo, color, typography, and voice.</p>
+  <h2>Four sample guideline sections</h2>
+  <p>Sample notes for logo, color, voice, and photography. These rows are not a published brand book.</p>
 </section>
 
 <article class="card">
@@ -8,7 +8,7 @@
     <thead>
       <tr>
         <th scope="col">Section</th>
-        <th scope="col">Pages</th>
+        <th scope="col">On this board</th>
         <th scope="col">Updated</th>
         <th scope="col">Owner</th>
       </tr>
@@ -17,7 +17,7 @@
       @for (s of sections; track s.title) {
         <tr>
           <td><strong>{{ s.title }}</strong></td>
-          <td>{{ s.pages }}</td>
+          <td>{{ s.note }}</td>
           <td>{{ s.updated }}</td>
           <td>{{ s.owner }}</td>
         </tr>

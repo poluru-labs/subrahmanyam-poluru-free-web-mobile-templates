@@ -8,9 +8,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class GuidelinesComponent {
   protected readonly sections = [
-    { title: 'Logo usage', pages: 12, updated: 'Oct 24', owner: 'Kiran Poluru' },
-    { title: 'Color system', pages: 8, updated: 'Oct 18', owner: 'Ananya Poluru' },
-    { title: 'Voice & tone', pages: 6, updated: 'Oct 02', owner: 'Meera Poluru' },
-    { title: 'Photography', pages: 10, updated: 'Sep 28', owner: 'Rohan Poluru' },
+    { title: 'Logo usage', note: 'Sample section', updated: 'Oct 24', owner: 'Kiran Poluru' },
+    { title: 'Color system', note: 'Sample section', updated: 'Oct 18', owner: 'Ananya Poluru' },
+    { title: 'Voice and tone', note: 'Sample section', updated: 'Oct 02', owner: 'Meera Poluru' },
+    { title: 'Photography', note: 'Sample section', updated: 'Sep 28', owner: 'Rohan Poluru' },
   ];
 }
