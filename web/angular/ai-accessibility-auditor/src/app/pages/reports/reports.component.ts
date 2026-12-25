@@ -8,8 +8,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class ReportsComponent {
   protected readonly reports = [
-    { name: 'September WCAG sweep', author: 'Kavita Poluru', date: 'Sep 26, 2026', status: 'Published' },
-    { name: 'Checkout regression', author: 'Rohan Poluru', date: 'Sep 18, 2026', status: 'Draft' },
-    { name: 'Marketing pages audit', author: 'Ananya Poluru', date: 'Sep 10, 2026', status: 'Published' },
+    { name: 'Checkout contrast sample', author: 'Kavita Poluru', date: 'Sep 26, 2026', status: 'Sample note' },
+    { name: 'Signup label sample', author: 'Rohan Poluru', date: 'Sep 18, 2026', status: 'Draft sample' },
+    { name: 'Pricing heading sample', author: 'Ananya Poluru', date: 'Sep 10, 2026', status: 'Sample note' },
   ];
 }

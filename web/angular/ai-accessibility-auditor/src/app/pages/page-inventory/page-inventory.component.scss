@@ -31,26 +31,6 @@ code {
   color: var(--muted);
 }
 
-.coverage span {
-  font-size: 0.75rem;
-  color: var(--primary-dark);
-  font-weight: 600;
-}
-
-.bar {
-  margin-top: 0.35rem;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  overflow: hidden;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  background: var(--primary);
-}
-
 .findings {
   margin: 0.5rem 0 0;
   font-size: 0.8rem;

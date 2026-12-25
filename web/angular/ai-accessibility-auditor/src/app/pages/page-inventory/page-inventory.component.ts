@@ -8,9 +8,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class PageInventoryComponent {
   protected readonly pages = [
-    { path: '/home', coverage: 100, findings: 2, owner: 'Tara Poluru' },
-    { path: '/products', coverage: 94, findings: 5, owner: 'Kavita Poluru' },
-    { path: '/checkout', coverage: 78, findings: 12, owner: 'Nila Poluru' },
-    { path: '/support', coverage: 88, findings: 4, owner: 'Aarav Poluru' },
+    { path: '/checkout', findings: 1, owner: 'Nila Poluru' },
+    { path: '/pricing', findings: 1, owner: 'Ananya Poluru' },
+    { path: '/blog/launch', findings: 1, owner: 'Rohan Poluru' },
+    { path: '/signup', findings: 1, owner: 'Meera Poluru' },
   ];
 }
