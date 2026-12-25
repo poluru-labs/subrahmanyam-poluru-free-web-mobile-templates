@@ -150,12 +150,13 @@ h1 {
 }
 
 .icon-btn {
-  width: 2.1rem;
-  height: 2.1rem;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
-  color: var(--muted);
+  color: var(--ink);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .content {

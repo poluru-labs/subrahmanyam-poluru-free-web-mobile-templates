@@ -34,12 +34,12 @@
         <p class="eyebrow">{{ eyebrow }}</p>
         <h1>{{ heading() }}</h1>
       </div>
-      <button type="button" class="icon-btn" aria-label="Refresh workspace">↻</button>
+      <button type="button" class="icon-btn" (click)="resetBoard()">Reset sample view</button>
     </header>
 
     <div class="content">
       <router-outlet />
-      <p class="demo-note">Sample data for demonstration only.</p>
+      <p class="demo-note">{{ boardNote() }}</p>
     </div>
 
     <footer class="site-footer">
