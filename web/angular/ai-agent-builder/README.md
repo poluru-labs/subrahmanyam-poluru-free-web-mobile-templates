@@ -16,23 +16,23 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path | What it shows |
-|---|---|
-| `/` | Four sample agents, run filters, and counts that match the lists |
-| `/agents` | The four sample agent rows |
-| `/tools` | The four sample tools |
-| `/deployments` | Three sample deployment rows |
+| Path           | What it shows                                                    |
+| -------------- | ---------------------------------------------------------------- |
+| `/`            | Four sample agents, run filters, and counts that match the lists |
+| `/agents`      | The four sample agent rows                                       |
+| `/tools`       | The four sample tools                                            |
+| `/deployments` | Three sample deployment rows                                     |
 
 Keep a run CSV saves the three sample runs on this device. Nothing is sent.
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm start` | Dev server |
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
 | `npm run build` | Production SSR build |
-| `npm test` | Unit tests |
-| `npm run lint` | ESLint |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
 ## Files
 

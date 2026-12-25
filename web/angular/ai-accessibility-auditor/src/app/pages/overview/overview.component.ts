@@ -21,10 +21,38 @@ export class OverviewComponent {
   protected readonly filter = signal<FindingFilter>('all');
 
   protected readonly findings: Finding[] = [
-    { id: 'A11Y-102', rule: '1.4.3 Contrast', criterion: 'Contrast', page: '/checkout', owner: 'Nila Poluru', severity: 'Critical' },
-    { id: 'A11Y-098', rule: '2.4.6 Headings', criterion: 'Headings', page: '/pricing', owner: 'Ananya Poluru', severity: 'Serious' },
-    { id: 'A11Y-091', rule: '1.1.1 Alt text', criterion: 'Alt text', page: '/blog/launch', owner: 'Rohan Poluru', severity: 'Moderate' },
-    { id: 'A11Y-087', rule: '3.3.2 Labels', criterion: 'Labels', page: '/signup', owner: 'Meera Poluru', severity: 'Serious' },
+    {
+      id: 'A11Y-102',
+      rule: '1.4.3 Contrast',
+      criterion: 'Contrast',
+      page: '/checkout',
+      owner: 'Nila Poluru',
+      severity: 'Critical',
+    },
+    {
+      id: 'A11Y-098',
+      rule: '2.4.6 Headings',
+      criterion: 'Headings',
+      page: '/pricing',
+      owner: 'Ananya Poluru',
+      severity: 'Serious',
+    },
+    {
+      id: 'A11Y-091',
+      rule: '1.1.1 Alt text',
+      criterion: 'Alt text',
+      page: '/blog/launch',
+      owner: 'Rohan Poluru',
+      severity: 'Moderate',
+    },
+    {
+      id: 'A11Y-087',
+      rule: '3.3.2 Labels',
+      criterion: 'Labels',
+      page: '/signup',
+      owner: 'Meera Poluru',
+      severity: 'Serious',
+    },
   ];
 
   protected readonly visibleFindings = computed(() => {
@@ -74,9 +102,17 @@ export class OverviewComponent {
   });
 
   protected readonly activity = [
-    { time: '11:04', title: 'Checkout finding listed', detail: 'Nila Poluru · Contrast on the primary button' },
+    {
+      time: '11:04',
+      title: 'Checkout finding listed',
+      detail: 'Nila Poluru · Contrast on the primary button',
+    },
     { time: '10:37', title: 'Signup finding listed', detail: 'Meera Poluru · Date field label' },
-    { time: '09:52', title: 'Report row listed', detail: 'Kavita Poluru · Checkout contrast sample' },
+    {
+      time: '09:52',
+      title: 'Report row listed',
+      detail: 'Kavita Poluru · Checkout contrast sample',
+    },
   ];
 
   protected setFilter(next: FindingFilter): void {

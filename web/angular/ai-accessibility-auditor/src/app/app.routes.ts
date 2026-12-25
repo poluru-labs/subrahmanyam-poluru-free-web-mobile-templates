@@ -18,7 +18,9 @@ export const routes: Routes = [
   {
     path: 'pages',
     loadComponent: () =>
-      import('./pages/page-inventory/page-inventory.component').then((m) => m.PageInventoryComponent),
+      import('./pages/page-inventory/page-inventory.component').then(
+        (m) => m.PageInventoryComponent,
+      ),
     title: 'Clearpath — Four sample pages',
     data: { heading: 'Four sample pages' },
   },

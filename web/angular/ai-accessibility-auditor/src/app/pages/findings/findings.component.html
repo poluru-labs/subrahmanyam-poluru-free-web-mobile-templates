@@ -1,4 +1,6 @@
-<p class="lede">Four sample WCAG findings on this board. Owners are the names listed on each row.</p>
+<p class="lede">
+  Four sample WCAG findings on this board. Owners are the names listed on each row.
+</p>
 <article class="card">
   <table>
     <thead>
@@ -15,9 +17,13 @@
         <tr>
           <td>{{ r.id }}</td>
           <td>{{ r.rule }}</td>
-          <td><code>{{ r.page }}</code></td>
+          <td>
+            <code>{{ r.page }}</code>
+          </td>
           <td>{{ r.owner }}</td>
-          <td><span class="sev" [attr.data-level]="r.severity">{{ r.severity }}</span></td>
+          <td>
+            <span class="sev" [attr.data-level]="r.severity">{{ r.severity }}</span>
+          </td>
         </tr>
       }
     </tbody>

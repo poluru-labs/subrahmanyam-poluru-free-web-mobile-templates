@@ -1,12 +1,36 @@
 <section class="intro">
   <h2>Four sample findings on this board</h2>
-  <p>The counts match the finding list, the four pages, and the three reports. They are sample rows on this page.</p>
+  <p>
+    The counts match the finding list, the four pages, and the three reports. They are sample rows
+    on this page.
+  </p>
 </section>
 
 <div class="period" role="group" aria-label="Finding filter">
-  <button type="button" class="period-btn" [class.active]="filter() === 'all'" (click)="setFilter('all')">All four findings</button>
-  <button type="button" class="period-btn" [class.active]="filter() === 'critical'" (click)="setFilter('critical')">Critical</button>
-  <button type="button" class="period-btn" [class.active]="filter() === 'serious'" (click)="setFilter('serious')">Serious</button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All four findings
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'critical'"
+    (click)="setFilter('critical')"
+  >
+    Critical
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'serious'"
+    (click)="setFilter('serious')"
+  >
+    Serious
+  </button>
 </div>
 
 <div class="stats">
@@ -59,15 +83,24 @@
   </header>
   <table>
     <thead>
-      <tr><th scope="col">Page</th><th scope="col">Criterion</th><th scope="col">Owner</th><th scope="col">Severity</th></tr>
+      <tr>
+        <th scope="col">Page</th>
+        <th scope="col">Criterion</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Severity</th>
+      </tr>
     </thead>
     <tbody>
       @for (row of visibleFindings(); track row.id) {
         <tr>
-          <td><code>{{ row.page }}</code></td>
+          <td>
+            <code>{{ row.page }}</code>
+          </td>
           <td>{{ row.rule }}</td>
           <td>{{ row.owner }}</td>
-          <td><span class="pill">{{ row.severity }}</span></td>
+          <td>
+            <span class="pill">{{ row.severity }}</span>
+          </td>
         </tr>
       }
     </tbody>
@@ -80,7 +113,10 @@
     @for (a of activity; track a.time) {
       <li>
         <time>{{ a.time }}</time>
-        <div><strong>{{ a.title }}</strong><p>{{ a.detail }}</p></div>
+        <div>
+          <strong>{{ a.title }}</strong>
+          <p>{{ a.detail }}</p>
+        </div>
       </li>
     }
   </ul>

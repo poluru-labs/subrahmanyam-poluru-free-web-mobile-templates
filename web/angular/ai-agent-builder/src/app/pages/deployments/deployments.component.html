@@ -1,6 +1,8 @@
 <section class="intro">
   <h2>Three sample deployments</h2>
-  <p>Sample environment rows for this board. The health labels are sample notes, not a live check.</p>
+  <p>
+    Sample environment rows for this board. The health labels are sample notes, not a live check.
+  </p>
 </section>
 
 <article class="card">
@@ -18,8 +20,12 @@
     <tbody>
       @for (d of deploys; track d.build) {
         <tr>
-          <td><span class="env" [class.prod]="d.env === 'production'">{{ d.env }}</span></td>
-          <td><code>{{ d.agent }}</code></td>
+          <td>
+            <span class="env" [class.prod]="d.env === 'production'">{{ d.env }}</span>
+          </td>
+          <td>
+            <code>{{ d.agent }}</code>
+          </td>
           <td class="mono">{{ d.build }}</td>
           <td>{{ d.deployedBy }}</td>
           <td class="mono muted">{{ d.when }}</td>

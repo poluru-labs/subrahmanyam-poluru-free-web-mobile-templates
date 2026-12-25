@@ -48,7 +48,9 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.1rem 1.15rem;
-  box-shadow: 0 1px 0 #05966914, 0 12px 28px #0f172a0a;
+  box-shadow:
+    0 1px 0 #05966914,
+    0 12px 28px #0f172a0a;
 }
 
 .stat .label {

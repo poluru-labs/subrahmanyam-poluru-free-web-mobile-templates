@@ -1,6 +1,8 @@
 <section class="intro">
   <h2>Three sample approvals</h2>
-  <p>Sample review rows on this board. The status labels stay on this page and do not approve a file.</p>
+  <p>
+    Sample review rows on this board. The status labels stay on this page and do not approve a file.
+  </p>
 </section>
 
 <article class="card">
@@ -17,10 +19,19 @@
     <tbody>
       @for (q of queue; track q.item) {
         <tr>
-          <td><strong>{{ q.item }}</strong></td>
+          <td>
+            <strong>{{ q.item }}</strong>
+          </td>
           <td>{{ q.requester }}</td>
           <td>{{ q.reviewer }}</td>
-          <td><span class="pill" [class.ok]="q.status === 'Approved'" [class.warn]="q.status === 'Changes'">{{ q.status }}</span></td>
+          <td>
+            <span
+              class="pill"
+              [class.ok]="q.status === 'Approved'"
+              [class.warn]="q.status === 'Changes'"
+              >{{ q.status }}</span
+            >
+          </td>
           <td>{{ q.due }}</td>
         </tr>
       }

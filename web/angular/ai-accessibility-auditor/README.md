@@ -16,23 +16,23 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path | What it shows |
-|---|---|
-| `/` | Four sample findings, filters, and counts that match the lists |
-| `/findings` | The four sample WCAG rows |
-| `/pages` | The four sample pages that own those findings |
-| `/reports` | Three sample report notes |
+| Path        | What it shows                                                  |
+| ----------- | -------------------------------------------------------------- |
+| `/`         | Four sample findings, filters, and counts that match the lists |
+| `/findings` | The four sample WCAG rows                                      |
+| `/pages`    | The four sample pages that own those findings                  |
+| `/reports`  | Three sample report notes                                      |
 
 Reset sample view returns to the overview. Nothing is sent from this board.
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm start` | Dev server |
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
 | `npm run build` | Production SSR build |
-| `npm test` | Unit tests |
-| `npm run lint` | ESLint |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
 ## Files
 

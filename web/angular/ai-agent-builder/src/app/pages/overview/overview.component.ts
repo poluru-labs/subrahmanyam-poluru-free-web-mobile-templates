@@ -38,7 +38,11 @@ export class OverviewComponent {
   protected readonly stats = computed(() => [
     { label: 'Sample agents', value: '4', note: 'Listed on the Agents screen' },
     { label: 'Sample tools', value: '4', note: 'Listed on the Tools screen' },
-    { label: 'Sample runs', value: String(this.visibleRuns().length), note: 'Rows in the list below' },
+    {
+      label: 'Sample runs',
+      value: String(this.visibleRuns().length),
+      note: 'Rows in the list below',
+    },
     {
       label: 'Queued on this list',
       value: String(this.visibleRuns().filter((row) => row.status === 'Queued').length),

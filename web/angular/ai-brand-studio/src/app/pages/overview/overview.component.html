@@ -1,12 +1,36 @@
 <section class="intro">
   <h2>Four sample assets on this board</h2>
-  <p>The counts match the asset list, the four guideline sections, and the three approval rows. They are sample rows on this page.</p>
+  <p>
+    The counts match the asset list, the four guideline sections, and the three approval rows. They
+    are sample rows on this page.
+  </p>
 </section>
 
 <div class="period" role="group" aria-label="Asset filter">
-  <button type="button" class="period-btn" [class.active]="filter() === 'all'" (click)="setFilter('all')">All four assets</button>
-  <button type="button" class="period-btn" [class.active]="filter() === 'approved'" (click)="setFilter('approved')">Approved</button>
-  <button type="button" class="period-btn" [class.active]="filter() === 'draft'" (click)="setFilter('draft')">Draft</button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All four assets
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'approved'"
+    (click)="setFilter('approved')"
+  >
+    Approved
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'draft'"
+    (click)="setFilter('draft')"
+  >
+    Draft
+  </button>
 </div>
 
 <div class="stats">
@@ -57,7 +81,9 @@
     <header><h3>Typography scale</h3></header>
     <ul class="type-list">
       @for (t of typescale; track t.role) {
-        <li><span>{{ t.role }}</span><strong>{{ t.spec }}</strong></li>
+        <li>
+          <span>{{ t.role }}</span><strong>{{ t.spec }}</strong>
+        </li>
       }
     </ul>
   </article>
@@ -82,7 +108,10 @@
     @for (a of activity; track a.time) {
       <li>
         <time>{{ a.time }}</time>
-        <div><strong>{{ a.title }}</strong><p>{{ a.detail }}</p></div>
+        <div>
+          <strong>{{ a.title }}</strong>
+          <p>{{ a.detail }}</p>
+        </div>
       </li>
     }
   </ul>

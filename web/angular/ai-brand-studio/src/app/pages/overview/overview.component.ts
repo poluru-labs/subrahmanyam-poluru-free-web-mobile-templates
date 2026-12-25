@@ -37,7 +37,11 @@ export class OverviewComponent {
   });
 
   protected readonly stats = computed(() => [
-    { label: 'Sample assets', value: String(this.visibleAssets().length), note: 'Rows in the list below' },
+    {
+      label: 'Sample assets',
+      value: String(this.visibleAssets().length),
+      note: 'Rows in the list below',
+    },
     { label: 'Guideline sections', value: '4', note: 'Listed on the Guidelines screen' },
     { label: 'Sample approvals', value: '3', note: 'Listed on the Approvals screen' },
     {

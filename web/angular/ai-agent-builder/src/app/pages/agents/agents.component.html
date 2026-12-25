@@ -1,6 +1,8 @@
 <section class="intro">
   <h2>Four sample agents</h2>
-  <p>Names, versions, and stages for the four rows on this board. Nothing is deployed from this list.</p>
+  <p>
+    Names, versions, and stages for the four rows on this board. Nothing is deployed from this list.
+  </p>
 </section>
 
 <article class="card table-card">
@@ -19,10 +21,14 @@
       @for (a of agents; track a.id) {
         <tr>
           <td class="mono muted">{{ a.id }}</td>
-          <td><code>{{ a.name }}</code></td>
+          <td>
+            <code>{{ a.name }}</code>
+          </td>
           <td class="mono">{{ a.version }}</td>
           <td>{{ a.owner }}</td>
-          <td><span class="pill" [class.draft]="a.stage === 'Draft'">{{ a.stage }}</span></td>
+          <td>
+            <span class="pill" [class.draft]="a.stage === 'Draft'">{{ a.stage }}</span>
+          </td>
           <td class="mono">{{ a.tools }}</td>
         </tr>
       }
