@@ -14,7 +14,7 @@ export class AgentsComponent {
       version: '3.2.0',
       owner: 'Nila Poluru',
       stage: 'Production',
-      tools: 4,
+      tools: 2,
     },
     {
       id: 'agt_71bc',
@@ -22,7 +22,7 @@ export class AgentsComponent {
       version: '1.8.1',
       owner: 'Aarav Poluru',
       stage: 'Validated',
-      tools: 6,
+      tools: 2,
     },
     {
       id: 'agt_3e19',
@@ -30,7 +30,7 @@ export class AgentsComponent {
       version: '0.9.4',
       owner: 'Meera Poluru',
       stage: 'Draft',
-      tools: 2,
+      tools: 1,
     },
     {
       id: 'agt_55d0',
@@ -38,7 +38,7 @@ export class AgentsComponent {
       version: '2.0.0',
       owner: 'Ananya Poluru',
       stage: 'Production',
-      tools: 3,
+      tools: 1,
     },
   ];
 }
