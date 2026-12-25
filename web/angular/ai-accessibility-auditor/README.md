@@ -1,74 +1,51 @@
-# Angular starter
+# Clearpath — Accessibility auditor
 
-Copy this project when you start a new Angular template. It is a small, strict Angular 21 app with server-side rendering, lazy routes, and the shared design system already wired in.
+Fictional Angular board with four sample WCAG findings, four sample pages, and three sample reports. Brand color **#FFA1C5**.
 
-Created by [Subrahmanyam Poluru](https://polurus.com). Built with [`@poluru-labs/enterprise-design-system-angular`](https://www.npmjs.com/package/@poluru-labs/enterprise-design-system-angular).
+Created by [Subrahmanyam Poluru](https://polurus.com).
 
-## Stack
+## Preview
 
-- Angular 21, standalone components, `OnPush`
-- Server rendering with Express (`src/server.ts`)
-- Vitest through `ng test`
-- Prettier and ESLint (flat config)
-- SCSS, with design tokens imported in `src/styles.scss`
+```bash
+cd web/angular/ai-accessibility-auditor
+npm install
+npm start
+```
 
-Node `22` is recorded in `.nvmrc` and used in CI. Angular also accepts Node `^20.19`, `^24`, and `^25`.
+Open the URL the CLI prints (default [http://localhost:4200](http://localhost:4200)).
+
+## Screens
+
+| Path | What it shows |
+|---|---|
+| `/` | Four sample findings, filters, and counts that match the lists |
+| `/findings` | The four sample WCAG rows |
+| `/pages` | The four sample pages that own those findings |
+| `/reports` | Three sample report notes |
+
+Reset sample view returns to the overview. Nothing is sent from this board.
 
 ## Scripts
 
-```bash
-npm install          # install dependencies
-npm start            # dev server at http://localhost:4200/
-npm run build        # production SSR build in dist/
-npm test             # unit tests
-npm run lint         # ESLint
-npm run format       # write Prettier formatting
-npm run serve:ssr:ng-boilerplate
-```
+| Command | Description |
+|---|---|
+| `npm start` | Dev server |
+| `npm run build` | Production SSR build |
+| `npm test` | Unit tests |
+| `npm run lint` | ESLint |
 
-After a production build, the last command serves `dist/ng-boilerplate`.
-
-## Layout
+## Files
 
 ```text
-src/
-  main.ts                 browser bootstrap
-  main.server.ts          server bootstrap
-  server.ts               Express host and /api/health
-  styles.scss             global styles and design-system tokens
-  environments/           public build-time config (no secrets)
-  app/
-    app.ts                shell: header, nav, router outlet
-    app.config.ts         router, HTTP, hydration
-    app.routes.ts         lazy routes — add pages here
-    pages/                one folder per screen
-public/                   static files copied as-is (favicon)
+src/app/app.ts                 shell, nav, reset
+src/app/pages/overview/        sample counts and finding filter
+src/app/pages/findings/        four sample findings
+src/app/pages/page-inventory/  four sample pages
+src/app/pages/reports/         three sample reports
 ```
 
-`ng serve` swaps `environment.ts` for `environment.development.ts`. Production builds keep `environment.ts`.
+## Author
 
-## Add a page
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
 
-1. Generate a component: `ng generate component pages/reports --type=component`
-2. Register a lazy route in `src/app/app.routes.ts`.
-3. Add a link in `src/app/app.html` if it belongs in the main nav.
-4. If the page cannot be prerendered, set its `renderMode` in `app.routes.server.ts`.
-
-## API routes
-
-Add Express handlers in `src/server.ts` **before** the Angular catch-all. `GET /api/health` is the working example. The browser calls that origin with `environment.apiBaseUrl`.
-
-## Checks
-
-```bash
-npm run format:check
-npm run lint
-npm test -- --watch=false
-npm run build
-```
-
-The same steps run in `.github/workflows/ci.yml`.
-
-## License
-
-[MIT](LICENSE)
+Findings, pages, and reports are fictional samples.
