@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+
+type FindingFilter = 'all' | 'critical' | 'serious';
+
+interface Finding {
+  id: string;
+  rule: string;
+  criterion: string;
+  page: string;
+  owner: string;
+  severity: 'Critical' | 'Serious' | 'Moderate';
+}
 
 @Component({
   selector: 'app-overview',
@@ -7,29 +18,68 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverviewComponent {
-  protected readonly stats = [
-    { label: 'Open findings', value: '122', trend: '−14%', up: false },
-    { label: 'WCAG coverage', value: '91.6%', trend: '+4.8%', up: true },
-    { label: 'Resolved issues', value: '357', trend: '+22%', up: true },
-    { label: 'Critical blockers', value: '6', trend: '−2', up: false },
+  protected readonly filter = signal<FindingFilter>('all');
+
+  protected readonly findings: Finding[] = [
+    { id: 'A11Y-102', rule: '1.4.3 Contrast', criterion: 'Contrast', page: '/checkout', owner: 'Nila Poluru', severity: 'Critical' },
+    { id: 'A11Y-098', rule: '2.4.6 Headings', criterion: 'Headings', page: '/pricing', owner: 'Ananya Poluru', severity: 'Serious' },
+    { id: 'A11Y-091', rule: '1.1.1 Alt text', criterion: 'Alt text', page: '/blog/launch', owner: 'Rohan Poluru', severity: 'Moderate' },
+    { id: 'A11Y-087', rule: '3.3.2 Labels', criterion: 'Labels', page: '/signup', owner: 'Meera Poluru', severity: 'Serious' },
   ];
 
-  protected readonly categories = [
-    { name: 'Color contrast', count: 48, pct: 72 },
-    { name: 'Form labels', count: 31, pct: 55 },
-    { name: 'Keyboard focus', count: 24, pct: 44 },
-    { name: 'Alt text & media', count: 19, pct: 36 },
-  ];
+  protected readonly visibleFindings = computed(() => {
+    const current = this.filter();
+    if (current === 'critical') {
+      return this.findings.filter((row) => row.severity === 'Critical');
+    }
+    if (current === 'serious') {
+      return this.findings.filter((row) => row.severity === 'Serious');
+    }
+    return this.findings;
+  });
 
-  protected readonly priorityPages = [
-    { route: '/checkout', issues: 12, owner: 'Nila Poluru', status: 'In progress' },
-    { route: '/account/settings', issues: 8, owner: 'Aarav Poluru', status: 'Review' },
-    { route: '/help/contact', issues: 5, owner: 'Meera Poluru', status: 'Ready to verify' },
-  ];
+  protected readonly stats = computed(() => {
+    const rows = this.visibleFindings();
+    return [
+      { label: 'Sample findings', value: String(rows.length), note: 'Rows in the list below' },
+      { label: 'Sample pages', value: '4', note: 'Listed on the Pages screen' },
+      { label: 'Sample reports', value: '3', note: 'Listed on the Reports screen' },
+      {
+        label: 'Critical on this list',
+        value: String(rows.filter((row) => row.severity === 'Critical').length),
+        note: 'From the four sample findings',
+      },
+    ];
+  });
+
+  protected readonly categories = computed(() => {
+    const rows = this.visibleFindings();
+    return ['Contrast', 'Headings', 'Alt text', 'Labels'].map((name) => {
+      const count = rows.filter((row) => row.criterion === name).length;
+      return {
+        name,
+        count,
+        pct: rows.length ? Math.round((count / rows.length) * 100) : 0,
+      };
+    });
+  });
+
+  protected readonly severityCounts = computed(() => {
+    const rows = this.visibleFindings();
+    return [
+      { name: 'Critical', count: rows.filter((row) => row.severity === 'Critical').length },
+      { name: 'Serious', count: rows.filter((row) => row.severity === 'Serious').length },
+      { name: 'Moderate', count: rows.filter((row) => row.severity === 'Moderate').length },
+    ];
+  });
 
   protected readonly activity = [
-    { time: '11:04', title: 'Contrast fix merged', detail: 'Kavita Poluru · Checkout primary button' },
-    { time: '10:37', title: 'Finding assigned', detail: 'Rohan Poluru · Date picker label' },
-    { time: '09:52', title: 'Page verified', detail: 'Tara Poluru · Help contact form' },
+    { time: '11:04', title: 'Checkout finding listed', detail: 'Nila Poluru · Contrast on the primary button' },
+    { time: '10:37', title: 'Signup finding listed', detail: 'Meera Poluru · Date field label' },
+    { time: '09:52', title: 'Report row listed', detail: 'Kavita Poluru · Checkout contrast sample' },
   ];
+
+  protected setFilter(next: FindingFilter): void {
+    this.filter.set(next);
+  }
 }

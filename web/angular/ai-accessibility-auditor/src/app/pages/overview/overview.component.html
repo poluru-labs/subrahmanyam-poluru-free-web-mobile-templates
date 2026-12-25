@@ -1,20 +1,20 @@
 <section class="intro">
-  <h2>Remediation progress</h2>
-  <p>Track WCAG findings, owner assignments, and verification status across your product.</p>
+  <h2>Four sample findings on this board</h2>
+  <p>The counts match the finding list, the four pages, and the three reports. They are sample rows on this page.</p>
 </section>
 
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">30 days</button>
-  <button type="button" class="period-btn">7 days</button>
-  <button type="button" class="period-btn">90 days</button>
+<div class="period" role="group" aria-label="Finding filter">
+  <button type="button" class="period-btn" [class.active]="filter() === 'all'" (click)="setFilter('all')">All four findings</button>
+  <button type="button" class="period-btn" [class.active]="filter() === 'critical'" (click)="setFilter('critical')">Critical</button>
+  <button type="button" class="period-btn" [class.active]="filter() === 'serious'" (click)="setFilter('serious')">Serious</button>
 </div>
 
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
@@ -22,28 +22,11 @@
 <div class="grid">
   <article class="card chart-card">
     <header>
-      <h3>Page coverage</h3>
-      <p>Routes audited this period</p>
-    </header>
-  <svg class="chart" viewBox="0 0 400 120" role="img" aria-label="Coverage trend rising over four weeks">
-      <defs>
-        <linearGradient id="a11yFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFA1C5" stop-opacity="0.35" />
-          <stop offset="100%" stop-color="#FFA1C5" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path fill="url(#a11yFill)" d="M0 95 L0 75 80 70 160 58 240 48 320 35 400 28 L400 120 L0 120Z" />
-      <path fill="none" stroke="#FFA1C5" stroke-width="3" d="M0 75 80 70 160 58 240 48 320 35 400 28" />
-    </svg>
-  </article>
-
-  <article class="card">
-    <header>
-      <h3>Severity breakdown</h3>
-      <p>By open issue count</p>
+      <h3>Sample finding bars</h3>
+      <p>Bar widths follow the findings in the current filter. They are not live coverage.</p>
     </header>
     <ul class="breakdown">
-      @for (c of categories; track c.name) {
+      @for (c of categories(); track c.name) {
         <li>
           <span>{{ c.name }}</span>
           <strong>{{ c.count }}</strong>
@@ -52,24 +35,39 @@
       }
     </ul>
   </article>
+
+  <article class="card">
+    <header>
+      <h3>Severity on this list</h3>
+      <p>Counted from the sample findings below</p>
+    </header>
+    <ul class="breakdown">
+      @for (item of severityCounts(); track item.name) {
+        <li>
+          <span>{{ item.name }}</span>
+          <strong>{{ item.count }}</strong>
+        </li>
+      }
+    </ul>
+  </article>
 </div>
 
 <article class="card table-card">
   <header>
-    <h3>Priority pages</h3>
-    <p>Remediation owners</p>
+    <h3>Sample findings</h3>
+    <p>{{ visibleFindings().length }} rows on this filter</p>
   </header>
   <table>
     <thead>
-      <tr><th scope="col">Route</th><th scope="col">Issues</th><th scope="col">Owner</th><th scope="col">Status</th></tr>
+      <tr><th scope="col">Page</th><th scope="col">Criterion</th><th scope="col">Owner</th><th scope="col">Severity</th></tr>
     </thead>
     <tbody>
-      @for (row of priorityPages; track row.route) {
+      @for (row of visibleFindings(); track row.id) {
         <tr>
-          <td><code>{{ row.route }}</code></td>
-          <td>{{ row.issues }}</td>
+          <td><code>{{ row.page }}</code></td>
+          <td>{{ row.rule }}</td>
           <td>{{ row.owner }}</td>
-          <td><span class="pill">{{ row.status }}</span></td>
+          <td><span class="pill">{{ row.severity }}</span></td>
         </tr>
       }
     </tbody>
@@ -77,7 +75,7 @@
 </article>
 
 <article class="card">
-  <header><h3>Recent activity</h3></header>
+  <header><h3>Notes on this board</h3></header>
   <ul class="activity">
     @for (a of activity; track a.time) {
       <li>
