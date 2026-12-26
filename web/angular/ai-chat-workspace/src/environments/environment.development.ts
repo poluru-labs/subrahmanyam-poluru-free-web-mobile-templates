@@ -2,7 +2,7 @@ export const environment = {
   production: false,
   brand: 'Threadline',
   tagline: 'Workspace',
-  eyebrow: 'Team conversations',
+  eyebrow: 'Sample chat board',
   leadName: 'Priya Poluru',
   leadRole: 'Support lead',
   themeColor: '#2563EB',
