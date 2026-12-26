@@ -5,27 +5,27 @@ export const routes: Routes = [
     path: '',
     loadComponent: () =>
       import('./pages/overview/overview.component').then((m) => m.OverviewComponent),
-    title: 'Overview',
-    data: { heading: 'Overview' },
+    title: 'Chartsmith — Four sample charts',
+    data: { heading: 'Four sample charts' },
   },
   {
     path: 'charts',
     loadComponent: () => import('./pages/charts/charts.component').then((m) => m.ChartsComponent),
-    title: 'Charts',
-    data: { heading: 'Charts' },
+    title: 'Chartsmith — Four sample charts',
+    data: { heading: 'Four sample charts' },
   },
   {
     path: 'datasets',
     loadComponent: () =>
       import('./pages/datasets/datasets.component').then((m) => m.DatasetsComponent),
-    title: 'Datasets',
-    data: { heading: 'Datasets' },
+    title: 'Chartsmith — Three sample datasets',
+    data: { heading: 'Three sample datasets' },
   },
   {
     path: 'sharing',
     loadComponent: () => import('./pages/sharing/sharing.component').then((m) => m.SharingComponent),
-    title: 'Sharing',
-    data: { heading: 'Sharing' },
+    title: 'Chartsmith — Three sample embed rows',
+    data: { heading: 'Three sample embed rows' },
   },
   { path: '**', redirectTo: '' },
 ];

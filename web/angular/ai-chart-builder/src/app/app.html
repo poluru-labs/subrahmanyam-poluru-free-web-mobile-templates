@@ -52,12 +52,12 @@
         <p class="eyebrow">{{ eyebrow }}</p>
         <h1>{{ heading() }}</h1>
       </div>
-      <button type="button" class="btn-outline">New visual</button>
+      <button type="button" class="btn-outline" (click)="keepChartNote()">Keep a chart note</button>
     </header>
 
     <div class="content">
       <router-outlet />
-      <p class="demo-note">Sample data for demonstration only.</p>
+      <p class="demo-note">{{ boardNote() }}</p>
     </div>
 
     <footer class="site-footer">

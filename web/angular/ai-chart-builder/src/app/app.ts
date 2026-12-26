@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs/operators';
@@ -20,6 +20,9 @@ export class App {
   protected readonly eyebrow = environment.eyebrow;
   protected readonly leadName = environment.leadName;
   protected readonly leadRole = environment.leadRole;
+  protected readonly boardNote = signal(
+    'Four sample charts, three datasets, and three embed rows. Counts match the lists on this board.',
+  );
 
   protected readonly nav = [
     { path: '/', label: 'Overview', exact: true, icon: 'home' },
@@ -34,7 +37,7 @@ export class App {
       map(() => this.resolveHeading()),
       startWith(this.resolveHeading()),
     ),
-    { initialValue: 'Overview' },
+    { initialValue: 'Four sample charts' },
   );
 
   protected initials(name: string): string {
@@ -46,11 +49,15 @@ export class App {
       .toUpperCase();
   }
 
+  protected keepChartNote(): void {
+    this.boardNote.set('Chart note kept on this page. Nothing was published and nothing was sent.');
+  }
+
   private resolveHeading(): string {
     let route = this.router.routerState.root;
     while (route.firstChild) {
       route = route.firstChild;
     }
-    return (route.snapshot.data['heading'] as string) ?? 'Overview';
+    return (route.snapshot.data['heading'] as string) ?? 'Four sample charts';
   }
 }
