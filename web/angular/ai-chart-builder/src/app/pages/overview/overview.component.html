@@ -1,43 +1,56 @@
 <section class="intro">
-  <h2>Visualization pulse</h2>
-  <p>Published charts, dataset bindings, and embed traffic.</p>
+  <h2>Four sample charts on this board</h2>
+  <p>
+    The counts match the chart list, the three datasets, and the three embed rows. They are sample
+    rows on this page.
+  </p>
 </section>
 
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">7d</button>
-  <button type="button" class="period-btn">30d</button>
-  <button type="button" class="period-btn">Quarter</button>
+<div class="period" role="group" aria-label="Chart filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All four charts
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'published'"
+    (click)="setFilter('published')"
+  >
+    Published
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'draft'"
+    (click)="setFilter('draft')"
+  >
+    Draft
+  </button>
 </div>
 
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
 
 <div class="grid">
   <article class="card chart-card">
-    <header><h3>Embed views</h3><p>Traffic to published embeds</p></header>
-    <svg class="chart" viewBox="0 0 400 120" role="img" aria-label="Embed views increasing over the week">
-      <defs>
-        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0D9488" stop-opacity="0.35" />
-          <stop offset="100%" stop-color="#0D9488" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path fill="url(#chartFill)" d="M0 90 L0 70 100 65 200 50 300 38 400 32 L400 120 L0 120Z" />
-      <path fill="none" stroke="#0D9488" stroke-width="3" d="M0 70 100 65 200 50 300 38 400 32" />
-    </svg>
-  </article>
-
-  <article class="card">
-    <header><h3>Chart types</h3><p>Distribution in library</p></header>
+    <header>
+      <h3>Sample chart bars</h3>
+      <p>Bar widths follow the charts in the current filter. They are not live embed traffic.</p>
+    </header>
     <ul class="breakdown">
-      @for (t of types; track t.name) {
+      @for (t of types(); track t.name) {
         <li>
           <span>{{ t.name }}</span>
           <strong class="mono">{{ t.count }}</strong>
@@ -46,18 +59,33 @@
       }
     </ul>
   </article>
+
+  <article class="card">
+    <header>
+      <h3>Chart types</h3>
+      <p>Counted from the sample charts below</p>
+    </header>
+    <ul class="breakdown">
+      @for (t of types(); track t.name) {
+        <li>
+          <span>{{ t.name }}</span>
+          <strong class="mono">{{ t.count }}</strong>
+        </li>
+      }
+    </ul>
+  </article>
 </div>
 
 <div class="grid two">
   <article class="card">
-    <header><h3>Live previews</h3></header>
+    <header><h3>Sample charts</h3></header>
     <ul class="previews">
-      @for (p of previews; track p.title) {
+      @for (p of visibleCharts(); track p.name) {
         <li>
           <span class="mini-chart" aria-hidden="true"></span>
           <div>
-            <strong>{{ p.title }}</strong>
-            <span class="mono">{{ p.type }} · {{ p.dataset }}</span>
+            <strong>{{ p.name }}</strong>
+            <span class="mono">{{ p.type }} · {{ p.dataset }} · {{ p.status }}</span>
           </div>
         </li>
       }
@@ -65,13 +93,13 @@
   </article>
 
   <article class="card">
-    <header><h3>Top embeds</h3></header>
+    <header><h3>Sample embed rows</h3></header>
     <ul class="embeds">
       @for (e of embeds; track e.host) {
         <li>
           <strong>{{ e.chart }}</strong>
           <span class="mono muted">{{ e.host }}</span>
-          <span>{{ e.views }} views · {{ e.owner }}</span>
+          <span>{{ e.owner }}</span>
         </li>
       }
     </ul>
@@ -79,12 +107,15 @@
 </div>
 
 <article class="card">
-  <header><h3>Studio log</h3></header>
+  <header><h3>Notes on this board</h3></header>
   <ul class="activity">
     @for (a of activity; track a.time) {
       <li>
         <time class="mono">{{ a.time }}</time>
-        <div><strong>{{ a.title }}</strong><p>{{ a.detail }}</p></div>
+        <div>
+          <strong>{{ a.title }}</strong>
+          <p>{{ a.detail }}</p>
+        </div>
       </li>
     }
   </ul>

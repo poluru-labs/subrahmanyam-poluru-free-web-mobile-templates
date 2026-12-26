@@ -67,11 +67,7 @@
 .stat .trend {
   margin: 0.2rem 0 0;
   font-size: 0.72rem;
-  color: #b45309;
-}
-
-.stat .trend.up {
-  color: var(--primary);
+  color: var(--muted);
 }
 
 .grid {
@@ -94,10 +90,6 @@
   margin: -0.5rem 0 0.75rem;
   font-size: 0.78rem;
   color: var(--muted);
-}
-
-.chart {
-  width: 100%;
 }
 
 .mono {
