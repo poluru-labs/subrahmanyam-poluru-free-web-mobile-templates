@@ -1,6 +1,6 @@
 <section class="intro">
-  <h2>Dataset bindings</h2>
-  <p>Sources linked to one or more chart definitions.</p>
+  <h2>Three sample datasets</h2>
+  <p>Sample sources linked to the four charts on this board. Nothing is refreshed from a warehouse.</p>
 </section>
 
 <article class="card">
@@ -11,7 +11,7 @@
         <th scope="col">Source</th>
         <th scope="col">Charts</th>
         <th scope="col">Steward</th>
-        <th scope="col">Refreshed</th>
+        <th scope="col">On this board</th>
       </tr>
     </thead>
     <tbody>
@@ -21,7 +21,7 @@
           <td>{{ d.source }}</td>
           <td class="mono">{{ d.charts }}</td>
           <td>{{ d.steward }}</td>
-          <td class="mono muted">{{ d.refreshed }}</td>
+          <td>{{ d.note }}</td>
         </tr>
       }
     </tbody>

@@ -1,6 +1,6 @@
 <section class="intro">
-  <h2>Embed share log</h2>
-  <p>Where published charts are embedded and how often they load.</p>
+  <h2>Three sample embed rows</h2>
+  <p>Sample host names for this board. These rows do not load a live embed or count views.</p>
 </section>
 
 <article class="card">
@@ -10,8 +10,7 @@
         <th scope="col">Chart</th>
         <th scope="col">Embed ID</th>
         <th scope="col">Domain</th>
-        <th scope="col">Views</th>
-        <th scope="col">Last seen</th>
+        <th scope="col">Owner</th>
       </tr>
     </thead>
     <tbody>
@@ -20,8 +19,7 @@
           <td><code>{{ row.chart }}</code></td>
           <td class="mono muted">{{ row.embedId }}</td>
           <td>{{ row.domain }}</td>
-          <td class="mono">{{ row.views }}</td>
-          <td>{{ row.lastSeen }}</td>
+          <td>{{ row.owner }}</td>
         </tr>
       }
     </tbody>
