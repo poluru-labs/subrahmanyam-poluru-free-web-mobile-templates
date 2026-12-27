@@ -1,17 +1,25 @@
 <section class="intro">
-  <h2>Reviews</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample reviews</h2>
+  <p>Sample pull request rows on this board. Opening a row does not merge a change.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">PR</th><th scope="col">Repo</th><th scope="col">Author</th><th scope="col">Status</th></tr>
+      <tr>
+        <th scope="col">PR</th>
+        <th scope="col">Repo</th>
+        <th scope="col">Author</th>
+        <th scope="col">Status</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.pr) {
         <tr>
-          <td>{{ row.pr }}</td><td>{{ row.repo }}</td><td>{{ row.author }}</td><td>{{ row.status }}</td>
+          <td>{{ row.pr }}</td>
+          <td>{{ row.repo }}</td>
+          <td>{{ row.author }}</td>
+          <td>{{ row.status }}</td>
         </tr>
       }
     </tbody>

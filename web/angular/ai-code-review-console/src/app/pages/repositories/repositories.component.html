@@ -1,17 +1,23 @@
 <section class="intro">
-  <h2>Repositories</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample repositories</h2>
+  <p>Each repository lists one sample review on this board. These rows do not load a live remote.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">Repository</th><th scope="col">Open PRs</th><th scope="col">Coverage</th><th scope="col">Lead</th></tr>
+      <tr>
+        <th scope="col">Repository</th>
+        <th scope="col">On this board</th>
+        <th scope="col">Lead</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.repository) {
         <tr>
-          <td>{{ row.repository }}</td><td>{{ row.openPRs }}</td><td>{{ row.coverage }}</td><td>{{ row.lead }}</td>
+          <td>{{ row.repository }}</td>
+          <td>{{ row.reviews }}</td>
+          <td>{{ row.lead }}</td>
         </tr>
       }
     </tbody>

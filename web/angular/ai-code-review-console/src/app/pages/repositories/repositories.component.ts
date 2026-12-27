@@ -7,9 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RepositoriesComponent {
-  protected readonly rows: Array<{ repository: string; openPRs: string; coverage: string; lead: string }> = [
-    { repository: 'platform-api', openPRs: '8', coverage: '87%', lead: 'Dev Poluru' },
-    { repository: 'web-app', openPRs: '6', coverage: '92%', lead: 'Ananya Poluru' },
-    { repository: 'data-pipeline', openPRs: '4', coverage: '81%', lead: 'Rohan Poluru' },
+  protected readonly rows: Array<{ repository: string; reviews: string; lead: string }> = [
+    { repository: 'platform-api', reviews: '1', lead: 'Dev Poluru' },
+    { repository: 'web-app', reviews: '1', lead: 'Ananya Poluru' },
+    { repository: 'data-pipeline', reviews: '1', lead: 'Rohan Poluru' },
   ];
 }

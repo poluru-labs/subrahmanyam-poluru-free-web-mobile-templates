@@ -1,17 +1,23 @@
 <section class="intro">
-  <h2>Metrics</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample metrics</h2>
+  <p>These counts match the three sample reviews. They are not live turnaround times.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">Metric</th><th scope="col">This week</th><th scope="col">Trend</th></tr>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">On this board</th>
+        <th scope="col">Note</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.metric) {
         <tr>
-          <td>{{ row.metric }}</td><td>{{ row.thisWeek }}</td><td>{{ row.trend }}</td>
+          <td>{{ row.metric }}</td>
+          <td>{{ row.count }}</td>
+          <td>{{ row.note }}</td>
         </tr>
       }
     </tbody>
