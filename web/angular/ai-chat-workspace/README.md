@@ -16,23 +16,23 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path | What it shows |
-| --- | --- |
-| `/` | Three sample threads, inbox filters, and counts that match the lists |
-| `/threads` | The three sample thread rows |
-| `/inbox` | Three sample inbox rows |
-| `/settings` | Three sample workspace settings |
+| Path        | What it shows                                                        |
+| ----------- | -------------------------------------------------------------------- |
+| `/`         | Three sample threads, inbox filters, and counts that match the lists |
+| `/threads`  | The three sample thread rows                                         |
+| `/inbox`    | Three sample inbox rows                                              |
+| `/settings` | Three sample workspace settings                                      |
 
 Keep a thread note stays on this page. Nothing is sent.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Dev server |
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
 | `npm run build` | Production SSR build |
-| `npm test` | Unit tests |
-| `npm run lint` | ESLint |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
 ## Files
 

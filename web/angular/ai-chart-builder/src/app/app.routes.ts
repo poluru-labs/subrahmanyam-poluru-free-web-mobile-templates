@@ -23,7 +23,8 @@ export const routes: Routes = [
   },
   {
     path: 'sharing',
-    loadComponent: () => import('./pages/sharing/sharing.component').then((m) => m.SharingComponent),
+    loadComponent: () =>
+      import('./pages/sharing/sharing.component').then((m) => m.SharingComponent),
     title: 'Chartsmith — Three sample embed rows',
     data: { heading: 'Three sample embed rows' },
   },

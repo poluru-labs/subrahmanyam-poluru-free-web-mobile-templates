@@ -16,23 +16,23 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path | What it shows |
-| --- | --- |
-| `/` | Four sample charts, filters, and counts that match the lists |
-| `/charts` | The four sample chart tiles |
-| `/datasets` | Three sample datasets linked to those charts |
-| `/sharing` | Three sample embed rows |
+| Path        | What it shows                                                |
+| ----------- | ------------------------------------------------------------ |
+| `/`         | Four sample charts, filters, and counts that match the lists |
+| `/charts`   | The four sample chart tiles                                  |
+| `/datasets` | Three sample datasets linked to those charts                 |
+| `/sharing`  | Three sample embed rows                                      |
 
 Keep a chart note stays on this page. Nothing is published and nothing is sent.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Dev server |
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
 | `npm run build` | Production SSR build |
-| `npm test` | Unit tests |
-| `npm run lint` | ESLint |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
 ## Files
 

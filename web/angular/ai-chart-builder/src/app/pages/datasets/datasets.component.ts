@@ -8,7 +8,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class DatasetsComponent {
   protected readonly datasets = [
-    { id: 'finance_q4', source: 'Warehouse', charts: 1, steward: 'Meera Poluru', note: 'Sample dataset' },
+    {
+      id: 'finance_q4',
+      source: 'Warehouse',
+      charts: 1,
+      steward: 'Meera Poluru',
+      note: 'Sample dataset',
+    },
     {
       id: 'growth_weekly',
       source: 'Product API',
@@ -16,6 +22,12 @@ export class DatasetsComponent {
       steward: 'Ananya Poluru',
       note: 'Sample dataset',
     },
-    { id: 'ops_metrics', source: 'Time series', charts: 1, steward: 'Aarav Poluru', note: 'Sample dataset' },
+    {
+      id: 'ops_metrics',
+      source: 'Time series',
+      charts: 1,
+      steward: 'Aarav Poluru',
+      note: 'Sample dataset',
+    },
   ];
 }

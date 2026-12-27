@@ -10,7 +10,8 @@ export const routes: Routes = [
   },
   {
     path: 'reviews',
-    loadComponent: () => import('./pages/reviews/reviews.component').then((m) => m.ReviewsComponent),
+    loadComponent: () =>
+      import('./pages/reviews/reviews.component').then((m) => m.ReviewsComponent),
     title: 'Reviewkit — Three sample reviews',
     data: { heading: 'Three sample reviews' },
   },
@@ -23,7 +24,8 @@ export const routes: Routes = [
   },
   {
     path: 'metrics',
-    loadComponent: () => import('./pages/metrics/metrics.component').then((m) => m.MetricsComponent),
+    loadComponent: () =>
+      import('./pages/metrics/metrics.component').then((m) => m.MetricsComponent),
     title: 'Reviewkit — Three sample metrics',
     data: { heading: 'Three sample metrics' },
   },

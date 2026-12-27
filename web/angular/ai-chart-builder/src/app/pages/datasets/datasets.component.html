@@ -1,6 +1,8 @@
 <section class="intro">
   <h2>Three sample datasets</h2>
-  <p>Sample sources linked to the four charts on this board. Nothing is refreshed from a warehouse.</p>
+  <p>
+    Sample sources linked to the four charts on this board. Nothing is refreshed from a warehouse.
+  </p>
 </section>
 
 <article class="card">
@@ -17,7 +19,9 @@
     <tbody>
       @for (d of datasets; track d.id) {
         <tr>
-          <td><code>{{ d.id }}</code></td>
+          <td>
+            <code>{{ d.id }}</code>
+          </td>
           <td>{{ d.source }}</td>
           <td class="mono">{{ d.charts }}</td>
           <td>{{ d.steward }}</td>

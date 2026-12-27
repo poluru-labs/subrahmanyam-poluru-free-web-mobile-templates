@@ -10,7 +10,8 @@ export const routes: Routes = [
   },
   {
     path: 'threads',
-    loadComponent: () => import('./pages/threads/threads.component').then((m) => m.ThreadsComponent),
+    loadComponent: () =>
+      import('./pages/threads/threads.component').then((m) => m.ThreadsComponent),
     title: 'Threadline — Three sample threads',
     data: { heading: 'Three sample threads' },
   },

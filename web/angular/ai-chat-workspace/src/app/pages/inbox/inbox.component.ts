@@ -7,9 +7,19 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InboxComponent {
-  protected readonly rows: Array<{ thread: string; priority: string; assignee: string; status: string }> = [
+  protected readonly rows: Array<{
+    thread: string;
+    priority: string;
+    assignee: string;
+    status: string;
+  }> = [
     { thread: 'Enterprise renewal', priority: 'High', assignee: 'Priya Poluru', status: 'Open' },
-    { thread: 'SSO configuration', priority: 'Medium', assignee: 'Ananya Poluru', status: 'Waiting' },
+    {
+      thread: 'SSO configuration',
+      priority: 'Medium',
+      assignee: 'Ananya Poluru',
+      status: 'Waiting',
+    },
     { thread: 'Invoice export', priority: 'Low', assignee: 'Rohan Poluru', status: 'Open' },
   ];
 }

@@ -26,7 +26,12 @@ export class OverviewComponent {
 
   protected readonly inbox: InboxRow[] = [
     { thread: 'Enterprise renewal', priority: 'High', assignee: 'Priya Poluru', status: 'Open' },
-    { thread: 'SSO configuration', priority: 'Medium', assignee: 'Ananya Poluru', status: 'Waiting' },
+    {
+      thread: 'SSO configuration',
+      priority: 'Medium',
+      assignee: 'Ananya Poluru',
+      status: 'Waiting',
+    },
     { thread: 'Invoice export', priority: 'Low', assignee: 'Rohan Poluru', status: 'Open' },
   ];
 

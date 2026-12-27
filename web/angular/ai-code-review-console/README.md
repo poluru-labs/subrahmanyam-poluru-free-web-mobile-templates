@@ -16,23 +16,23 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path | What it shows |
-| --- | --- |
-| `/` | Three sample reviews, status filters, and counts that match the lists |
-| `/reviews` | The three sample review rows |
-| `/repositories` | Three sample repositories, each with one review on this board |
-| `/metrics` | Three sample metric rows counted from those reviews |
+| Path            | What it shows                                                         |
+| --------------- | --------------------------------------------------------------------- |
+| `/`             | Three sample reviews, status filters, and counts that match the lists |
+| `/reviews`      | The three sample review rows                                          |
+| `/repositories` | Three sample repositories, each with one review on this board         |
+| `/metrics`      | Three sample metric rows counted from those reviews                   |
 
 Keep a review note stays on this page. Nothing is synced.
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Dev server |
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
 | `npm run build` | Production SSR build |
-| `npm test` | Unit tests |
-| `npm run lint` | ESLint |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
 ## Files
 
