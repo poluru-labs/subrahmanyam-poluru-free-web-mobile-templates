@@ -1,17 +1,25 @@
 <section class="intro">
-  <h2>Inbox</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample inbox rows</h2>
+  <p>Sample queue rows on this board. The status labels stay on this page and do not close a thread.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">Thread</th><th scope="col">Priority</th><th scope="col">Assignee</th><th scope="col">Status</th></tr>
+      <tr>
+        <th scope="col">Thread</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Assignee</th>
+        <th scope="col">Status</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.thread) {
         <tr>
-          <td>{{ row.thread }}</td><td>{{ row.priority }}</td><td>{{ row.assignee }}</td><td>{{ row.status }}</td>
+          <td>{{ row.thread }}</td>
+          <td>{{ row.priority }}</td>
+          <td>{{ row.assignee }}</td>
+          <td>{{ row.status }}</td>
         </tr>
       }
     </tbody>

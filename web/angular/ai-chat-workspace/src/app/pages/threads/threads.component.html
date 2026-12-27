@@ -1,17 +1,25 @@
 <section class="intro">
-  <h2>Threads</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample threads</h2>
+  <p>Sample channel rows on this board. Opening a row does not send a reply.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">Channel</th><th scope="col">Subject</th><th scope="col">Unread</th><th scope="col">Owner</th></tr>
+      <tr>
+        <th scope="col">Channel</th>
+        <th scope="col">Subject</th>
+        <th scope="col">Unread</th>
+        <th scope="col">Owner</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.channel) {
         <tr>
-          <td>{{ row.channel }}</td><td>{{ row.subject }}</td><td>{{ row.unread }}</td><td>{{ row.owner }}</td>
+          <td>{{ row.channel }}</td>
+          <td>{{ row.subject }}</td>
+          <td>{{ row.unread }}</td>
+          <td>{{ row.owner }}</td>
         </tr>
       }
     </tbody>

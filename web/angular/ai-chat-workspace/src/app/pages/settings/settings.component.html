@@ -1,17 +1,23 @@
 <section class="intro">
-  <h2>Settings</h2>
-  <p>Sample queue and ownership for demonstration.</p>
+  <h2>Three sample settings</h2>
+  <p>Sample workspace notes on this board. Changing a row here does not update a live inbox.</p>
 </section>
 
 <article class="card">
   <table>
     <thead>
-      <tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Owner</th></tr>
+      <tr>
+        <th scope="col">Setting</th>
+        <th scope="col">Value</th>
+        <th scope="col">Owner</th>
+      </tr>
     </thead>
     <tbody>
-      @for (row of rows; track $index) {
+      @for (row of rows; track row.setting) {
         <tr>
-          <td>{{ row.setting }}</td><td>{{ row.value }}</td><td>{{ row.owner }}</td>
+          <td>{{ row.setting }}</td>
+          <td>{{ row.value }}</td>
+          <td>{{ row.owner }}</td>
         </tr>
       }
     </tbody>
