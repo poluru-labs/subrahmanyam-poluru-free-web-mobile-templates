@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReviewsComponent {
-  protected readonly rows: Array<{ pr: string; repo: string; author: string; status: string }> = [
+  protected readonly rows: { pr: string; repo: string; author: string; status: string }[] = [
     {
       pr: '#842 auth middleware',
       repo: 'platform-api',
