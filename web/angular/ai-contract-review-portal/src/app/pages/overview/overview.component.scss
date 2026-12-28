@@ -12,6 +12,7 @@
 
 .period {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   margin-bottom: 1rem;
   padding: 0.2rem;
@@ -65,15 +66,65 @@
 .stat .trend {
   margin: 0.2rem 0 0;
   font-size: 0.72rem;
-  color: #b45309;
+  color: var(--muted);
 }
 
-.stat .trend.up {
-  color: #059669;
+.chart-card {
+  margin-bottom: 1rem;
 }
 
-.chart {
-  width: 100%;
+.chart-card header h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+}
+
+.chart-card header p {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breakdown li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.card + .card {
+  margin-top: 1rem;
+}
+
+.card header h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.card header p {
+  margin: -0.5rem 0 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 table {

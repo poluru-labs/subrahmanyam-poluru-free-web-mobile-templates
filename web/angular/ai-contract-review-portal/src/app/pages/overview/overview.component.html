@@ -1,26 +1,117 @@
 <section class="intro">
-  <h2>Agreement desk</h2>
-  <p>Queue health, playbook match, and counsel sign-off.</p>
+  <h2>Three sample contracts on this board</h2>
+  <p>
+    The counts match the contract list, the three clauses, and the three playbook rows. They are
+    sample rows on this page.
+  </p>
 </section>
 
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">7d</button>
-  <button type="button" class="period-btn">30d</button>
+<div class="period" role="group" aria-label="Contract filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three contracts
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'review'"
+    (click)="setFilter('review')"
+  >
+    Legal review
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'negotiation'"
+    (click)="setFilter('negotiation')"
+  >
+    Negotiation
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'sign'"
+    (click)="setFilter('sign')"
+  >
+    Awaiting sign
+  </button>
 </div>
 
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
 
 <article class="card chart-card">
-  <header><h3>Sign-off timeline</h3></header>
-  <svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Sign-off timeline">
-    <path fill="none" stroke="#090088" stroke-width="3" d="M0 70 80 62 160 58 240 40 320 38 400 28" />
-  </svg>
+  <header>
+    <h3>Sample contract bars</h3>
+    <p>Bar widths follow the contracts in the current filter. They are not live sign-off times.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of stageBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample contracts</h3>
+    <p>{{ visibleContracts().length }} rows on this filter</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Agreement</th>
+        <th scope="col">Counterparty</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleContracts(); track row.agreement) {
+        <tr>
+          <td>{{ row.agreement }}</td>
+          <td>{{ row.counterparty }}</td>
+          <td>{{ row.stage }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample clauses</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Clause</th>
+        <th scope="col">Playbook</th>
+        <th scope="col">On this board</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of clauses; track row.clause) {
+        <tr>
+          <td>{{ row.clause }}</td>
+          <td>{{ row.playbook }}</td>
+          <td>{{ row.note }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </article>
