@@ -1,20 +1,115 @@
-<section class="intro"><h2>Insights workspace</h2><p>Connected datasets, report runs, and data quality signals.</p></section>
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">7d</button>
-  <button type="button" class="period-btn">30d</button>
+<section class="intro">
+  <h2>Three sample datasets on this board</h2>
+  <p>
+    The counts match the dataset list, the three reports, and the three notebooks. They are sample
+    rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Dataset filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three datasets
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'warehouse'"
+    (click)="setFilter('warehouse')"
+  >
+    Warehouse
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'stream'"
+    (click)="setFilter('stream')"
+  >
+    Stream
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'file'"
+    (click)="setFilter('file')"
+  >
+    File
+  </button>
 </div>
+
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
+
 <article class="card chart-card">
-  <header><h3>Trend</h3></header>
-  <svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend chart">
-    <path fill="none" stroke="#1E3A8A" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28" />
-  </svg>
+  <header>
+    <h3>Sample dataset bars</h3>
+    <p>Bar widths follow the datasets in the current filter. They are not live job times.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of sourceBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample datasets</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Dataset</th>
+        <th scope="col">Source</th>
+        <th scope="col">Steward</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleDatasets(); track row.dataset) {
+        <tr>
+          <td>{{ row.dataset }}</td>
+          <td>{{ row.source }}</td>
+          <td>{{ row.steward }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample reports</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Report</th>
+        <th scope="col">Schedule</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of reports; track row.report) {
+        <tr>
+          <td>{{ row.report }}</td>
+          <td>{{ row.schedule }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </article>
