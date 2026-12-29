@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModulesComponent {
-  protected readonly rows: Array<{ module: string; course: string; completion: string; reviewer: string }> = [
-    { module: 'Lesson 4 quiz', course: 'Onboarding 101', completion: '72%', reviewer: 'Kavita Poluru' },
-    { module: 'Lab setup', course: 'Security basics', completion: '100%', reviewer: 'Ananya Poluru' },
+  protected readonly rows: { module: string; course: string; stage: string; reviewer: string }[] = [
+    { module: 'Lesson 4 quiz', course: 'Onboarding 101', stage: 'Draft', reviewer: 'Kavita Poluru' },
+    { module: 'Lab setup', course: 'Security basics', stage: 'Review', reviewer: 'Ananya Poluru' },
+    { module: 'Admin checklist', course: 'Billing admin', stage: 'Ready', reviewer: 'Meera Poluru' },
   ];
 }

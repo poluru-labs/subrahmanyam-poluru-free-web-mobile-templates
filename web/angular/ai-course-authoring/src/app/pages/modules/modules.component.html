@@ -1,9 +1,27 @@
-<section class="intro"><h2>Modules</h2><p>Sample queue for demonstration only.</p></section>
-<article class="card"><table>
-  <thead><tr><th scope="col">Module</th><th scope="col">Course</th><th scope="col">Completion</th><th scope="col">Reviewer</th></tr></thead>
-  <tbody>
-    @for (row of rows; track $index) {
-      <tr><td>{{ row.module }}</td><td>{{ row.course }}</td><td>{{ row.completion }}</td><td>{{ row.reviewer }}</td></tr>
-    }
-  </tbody>
-</table></article>
+<section class="intro">
+  <h2>Three sample modules</h2>
+  <p>Each module belongs to one sample course on this board. These rows do not track live completion.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Module</th>
+        <th scope="col">Course</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Reviewer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.module) {
+        <tr>
+          <td>{{ row.module }}</td>
+          <td>{{ row.course }}</td>
+          <td>{{ row.stage }}</td>
+          <td>{{ row.reviewer }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

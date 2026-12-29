@@ -1,9 +1,27 @@
-<section class="intro"><h2>Courses</h2><p>Sample queue for demonstration only.</p></section>
-<article class="card"><table>
-  <thead><tr><th scope="col">Course</th><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col">Modules</th></tr></thead>
-  <tbody>
-    @for (row of rows; track $index) {
-      <tr><td>{{ row.course }}</td><td>{{ row.stage }}</td><td>{{ row.owner }}</td><td>{{ row.modules }}</td></tr>
-    }
-  </tbody>
-</table></article>
+<section class="intro">
+  <h2>Three sample courses</h2>
+  <p>Sample course rows on this board. Opening a row does not publish a course.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Course</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Owner</th>
+        <th scope="col">On this board</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.course) {
+        <tr>
+          <td>{{ row.course }}</td>
+          <td>{{ row.stage }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.modules }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
