@@ -1,3 +1,25 @@
-<section class="intro"><h2>Queue</h2><p>Sample data for demonstration only.</p></section>
-<article class="card"><table><thead><tr><th scope="col">Batch</th><th scope="col">Priority</th><th scope="col">Assignee</th><th scope="col">Remaining</th></tr></thead>
-<tbody>@for (row of rows; track $index) {<tr><td>{{ row.batch }}</td><td>{{ row.priority }}</td><td>{{ row.assignee }}</td><td>{{ row.remaining }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample queue rows</h2>
+  <p>Sample batch rows on this board. These rows do not assign a batch.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Batch</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Assignee</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.batch) {
+        <tr>
+          <td>{{ row.batch }}</td>
+          <td>{{ row.priority }}</td>
+          <td>{{ row.assignee }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

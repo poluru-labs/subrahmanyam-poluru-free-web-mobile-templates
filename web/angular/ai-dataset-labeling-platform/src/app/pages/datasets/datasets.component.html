@@ -1,3 +1,25 @@
-<section class="intro"><h2>Datasets</h2><p>Sample data for demonstration only.</p></section>
-<article class="card"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Items</th><th scope="col">Lead</th><th scope="col">Status</th></tr></thead>
-<tbody>@for (row of rows; track $index) {<tr><td>{{ row.dataset }}</td><td>{{ row.items }}</td><td>{{ row.lead }}</td><td>{{ row.status }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample datasets</h2>
+  <p>Sample dataset rows on this board. Opening a row does not start a labeling job.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Dataset</th>
+        <th scope="col">Lead</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.dataset) {
+        <tr>
+          <td>{{ row.dataset }}</td>
+          <td>{{ row.lead }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
