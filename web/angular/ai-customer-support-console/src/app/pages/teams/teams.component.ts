@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamsComponent {
-  protected readonly rows: Array<{ team: string; agents: string; openLoad: string; lead: string }> = [
-    { team: 'Tier 1', agents: '12', openLoad: '94', lead: 'Tara Poluru' },
-    { team: 'Tier 2', agents: '6', openLoad: '41', lead: 'Ananya Poluru' },
+  protected readonly rows: { team: string; ticket: string; lead: string }[] = [
+    { team: 'Tier 1', ticket: '#4821 Login loop', lead: 'Ananya Poluru' },
+    { team: 'Billing', ticket: '#4810 Invoice PDF', lead: 'Rohan Poluru' },
+    { team: 'Platform', ticket: '#4802 API timeout', lead: 'Meera Poluru' },
   ];
 }

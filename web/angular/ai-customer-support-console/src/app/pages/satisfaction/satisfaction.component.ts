@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SatisfactionComponent {
-  protected readonly rows: Array<{ survey: string; score: string; responses: string; period: string }> = [
-    { survey: 'Post-resolve', score: '4.7', responses: '412', period: '30d' },
-    { survey: 'NPS pulse', score: '42', responses: '188', period: 'Quarter' },
+  protected readonly rows: { status: string; count: string; note: string }[] = [
+    { status: 'Open tickets', count: '1', note: 'From the three sample tickets' },
+    { status: 'Waiting tickets', count: '1', note: 'From the three sample tickets' },
+    { status: 'Escalated tickets', count: '1', note: 'From the three sample tickets' },
   ];
 }

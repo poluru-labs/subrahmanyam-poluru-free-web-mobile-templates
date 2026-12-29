@@ -1,9 +1,25 @@
-<section class="intro"><h2>Satisfaction</h2><p>Sample queue for demonstration only.</p></section>
-<article class="card"><table>
-  <thead><tr><th scope="col">Survey</th><th scope="col">Score</th><th scope="col">Responses</th><th scope="col">Period</th></tr></thead>
-  <tbody>
-    @for (row of rows; track $index) {
-      <tr><td>{{ row.survey }}</td><td>{{ row.score }}</td><td>{{ row.responses }}</td><td>{{ row.period }}</td></tr>
-    }
-  </tbody>
-</table></article>
+<section class="intro">
+  <h2>Three sample status rows</h2>
+  <p>These counts match the three sample tickets. They are not live survey scores.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Status</th>
+        <th scope="col">On this board</th>
+        <th scope="col">Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.status) {
+        <tr>
+          <td>{{ row.status }}</td>
+          <td>{{ row.count }}</td>
+          <td>{{ row.note }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
