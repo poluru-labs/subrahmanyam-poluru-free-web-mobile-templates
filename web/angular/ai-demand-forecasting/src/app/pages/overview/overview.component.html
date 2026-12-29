@@ -1,4 +1,113 @@
-<section class="intro"><h2>Plan vs. actual</h2><p>Accuracy, SKU coverage, and override workflow.</p></section>
-<div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div>
-<div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div>
-<article class="card chart-card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#17BEBB" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample forecasts on this board</h2>
+  <p>
+    The counts match the forecast list, the three SKUs, and the three adjustments. They are sample
+    rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Forecast filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three forecasts
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'na'"
+    (click)="setFilter('na')"
+  >
+    North America
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'eu'"
+    (click)="setFilter('eu')"
+  >
+    EU
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'apac'"
+    (click)="setFilter('apac')"
+  >
+    APAC
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample forecast bars</h3>
+    <p>Bar widths follow the forecasts in the current filter. They are not live accuracy scores.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of regionBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample forecasts</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Region</th>
+        <th scope="col">Horizon</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleForecasts(); track row.region) {
+        <tr>
+          <td>{{ row.region }}</td>
+          <td>{{ row.horizon }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample SKUs</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">SKU</th>
+        <th scope="col">Risk on this board</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of skus; track row.sku) {
+        <tr>
+          <td>{{ row.sku }}</td>
+          <td>{{ row.risk }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
