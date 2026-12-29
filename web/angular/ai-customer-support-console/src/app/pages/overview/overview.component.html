@@ -1,20 +1,117 @@
-<section class="intro"><h2>Desk overview</h2><p>Ticket queue, CSAT, and agent workload at a glance.</p></section>
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">7d</button>
-  <button type="button" class="period-btn">30d</button>
+<section class="intro">
+  <h2>Three sample tickets on this board</h2>
+  <p>
+    The counts match the ticket list, the three teams, and the three status rows. They are sample
+    rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Ticket filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three tickets
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'open'"
+    (click)="setFilter('open')"
+  >
+    Open
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'waiting'"
+    (click)="setFilter('waiting')"
+  >
+    Waiting
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'escalated'"
+    (click)="setFilter('escalated')"
+  >
+    Escalated
+  </button>
 </div>
+
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
+
 <article class="card chart-card">
-  <header><h3>Trend</h3></header>
-  <svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend chart">
-    <path fill="none" stroke="#0284C7" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28" />
-  </svg>
+  <header>
+    <h3>Sample ticket bars</h3>
+    <p>Bar widths follow the tickets in the current filter. They are not live response times.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample tickets</h3>
+    <p>{{ visibleTickets().length }} rows on this filter</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Ticket</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Assignee</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleTickets(); track row.ticket) {
+        <tr>
+          <td>{{ row.ticket }}</td>
+          <td>{{ row.priority }}</td>
+          <td>{{ row.assignee }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample teams</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Team</th>
+        <th scope="col">Ticket on this board</th>
+        <th scope="col">Lead</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of teams; track row.team) {
+        <tr>
+          <td>{{ row.team }}</td>
+          <td>{{ row.ticket }}</td>
+          <td>{{ row.lead }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </article>
