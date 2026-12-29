@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs/operators';
@@ -20,12 +20,15 @@ export class App {
   protected readonly eyebrow = environment.eyebrow;
   protected readonly leadName = environment.leadName;
   protected readonly leadRole = environment.leadRole;
+  protected readonly boardNote = signal(
+    'Three sample courses, three modules, and three schedule rows. Counts match the lists on this board.',
+  );
 
   protected readonly nav = [
     { path: '/', label: 'Overview', exact: true },
     { path: '/courses', label: 'Courses', exact: false },
     { path: '/modules', label: 'Modules', exact: false },
-    { path: '/publish', label: 'Publish', exact: false },
+    { path: '/publish', label: 'Schedule', exact: false },
   ];
 
   protected readonly heading = toSignal(
@@ -34,7 +37,7 @@ export class App {
       map(() => this.resolveHeading()),
       startWith(this.resolveHeading()),
     ),
-    { initialValue: 'Overview' },
+    { initialValue: 'Three sample courses' },
   );
 
   protected initials(name: string): string {
@@ -46,9 +49,15 @@ export class App {
       .toUpperCase();
   }
 
+  protected keepCourseNote(): void {
+    this.boardNote.set('Course note kept on this page. Nothing was published.');
+  }
+
   private resolveHeading(): string {
     let route = this.router.routerState.root;
-    while (route.firstChild) route = route.firstChild;
-    return (route.snapshot.data['heading'] as string) ?? 'Overview';
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return (route.snapshot.data['heading'] as string) ?? 'Three sample courses';
   }
 }
