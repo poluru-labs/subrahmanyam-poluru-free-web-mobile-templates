@@ -2,7 +2,7 @@
   "name": "ai-demand-forecasting",
   "version": "1.0.0",
   "private": true,
-  "description": "Angular SSR starter with routing, strict TypeScript, Prettier, ESLint, and the Poluru Labs design system.",
+  "description": "Forecasthub demand forecasting dashboard (Angular SSR).",
   "license": "MIT",
   "author": "Subrahmanyam Poluru",
   "packageManager": "npm@11.6.2",
