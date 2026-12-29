@@ -17,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'reviews',
-    loadComponent: () => import('./pages/reviews/reviews.component').then((m) => m.ReviewsComponent),
+    loadComponent: () =>
+      import('./pages/reviews/reviews.component').then((m) => m.ReviewsComponent),
     title: 'Docline — Three sample reviews',
     data: { heading: 'Three sample reviews' },
   },

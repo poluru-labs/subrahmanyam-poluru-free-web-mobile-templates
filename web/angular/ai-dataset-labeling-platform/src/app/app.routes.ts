@@ -23,7 +23,8 @@ export const routes: Routes = [
   },
   {
     path: 'quality',
-    loadComponent: () => import('./pages/quality/quality.component').then((m) => m.QualityComponent),
+    loadComponent: () =>
+      import('./pages/quality/quality.component').then((m) => m.QualityComponent),
     title: 'Labelwise — Three sample quality rows',
     data: { heading: 'Three sample quality rows' },
   },

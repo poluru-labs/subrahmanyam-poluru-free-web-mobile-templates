@@ -17,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'reports',
-    loadComponent: () => import('./pages/reports/reports.component').then((m) => m.ReportsComponent),
+    loadComponent: () =>
+      import('./pages/reports/reports.component').then((m) => m.ReportsComponent),
     title: 'Metriclab — Three sample reports',
     data: { heading: 'Three sample reports' },
   },
