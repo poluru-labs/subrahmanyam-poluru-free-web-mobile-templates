@@ -8,8 +8,18 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class ModulesComponent {
   protected readonly rows: { module: string; course: string; stage: string; reviewer: string }[] = [
-    { module: 'Lesson 4 quiz', course: 'Onboarding 101', stage: 'Draft', reviewer: 'Kavita Poluru' },
+    {
+      module: 'Lesson 4 quiz',
+      course: 'Onboarding 101',
+      stage: 'Draft',
+      reviewer: 'Kavita Poluru',
+    },
     { module: 'Lab setup', course: 'Security basics', stage: 'Review', reviewer: 'Ananya Poluru' },
-    { module: 'Admin checklist', course: 'Billing admin', stage: 'Ready', reviewer: 'Meera Poluru' },
+    {
+      module: 'Admin checklist',
+      course: 'Billing admin',
+      stage: 'Ready',
+      reviewer: 'Meera Poluru',
+    },
   ];
 }

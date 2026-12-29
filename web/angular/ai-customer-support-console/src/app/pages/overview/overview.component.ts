@@ -20,8 +20,18 @@ export class OverviewComponent {
 
   protected readonly tickets: TicketRow[] = [
     { ticket: '#4821 Login loop', priority: 'High', assignee: 'Ananya Poluru', status: 'Open' },
-    { ticket: '#4810 Invoice PDF', priority: 'Medium', assignee: 'Rohan Poluru', status: 'Waiting' },
-    { ticket: '#4802 API timeout', priority: 'High', assignee: 'Meera Poluru', status: 'Escalated' },
+    {
+      ticket: '#4810 Invoice PDF',
+      priority: 'Medium',
+      assignee: 'Rohan Poluru',
+      status: 'Waiting',
+    },
+    {
+      ticket: '#4802 API timeout',
+      priority: 'High',
+      assignee: 'Meera Poluru',
+      status: 'Escalated',
+    },
   ];
 
   protected readonly teams = [

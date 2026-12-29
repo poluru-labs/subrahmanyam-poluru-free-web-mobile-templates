@@ -10,7 +10,8 @@ export const routes: Routes = [
   },
   {
     path: 'tickets',
-    loadComponent: () => import('./pages/tickets/tickets.component').then((m) => m.TicketsComponent),
+    loadComponent: () =>
+      import('./pages/tickets/tickets.component').then((m) => m.TicketsComponent),
     title: 'Helpline — Three sample tickets',
     data: { heading: 'Three sample tickets' },
   },

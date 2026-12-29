@@ -17,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'clauses',
-    loadComponent: () => import('./pages/clauses/clauses.component').then((m) => m.ClausesComponent),
+    loadComponent: () =>
+      import('./pages/clauses/clauses.component').then((m) => m.ClausesComponent),
     title: 'Clausewise — Three sample clauses',
     data: { heading: 'Three sample clauses' },
   },
