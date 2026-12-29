@@ -147,6 +147,11 @@ h1 {
   background: var(--primary-soft);
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .content {
   flex: 1;
   padding: 1.25rem 2rem 0.5rem;
