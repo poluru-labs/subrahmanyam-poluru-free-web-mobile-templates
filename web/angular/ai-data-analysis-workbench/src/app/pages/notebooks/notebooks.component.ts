@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotebooksComponent {
-  protected readonly rows: Array<{ notebook: string; runtime: string; updated: string; author: string }> = [
-    { notebook: 'funnel_explore', runtime: 'Python', updated: 'Today', author: 'Aarav Poluru' },
-    { notebook: 'pricing_sim', runtime: 'SQL', updated: 'Yesterday', author: 'Meera Poluru' },
+  protected readonly rows: { notebook: string; runtime: string; author: string }[] = [
+    { notebook: 'funnel_explore', runtime: 'Python', author: 'Aarav Poluru' },
+    { notebook: 'pricing_sim', runtime: 'SQL', author: 'Meera Poluru' },
+    { notebook: 'cohort_notes', runtime: 'SQL', author: 'Ananya Poluru' },
   ];
 }

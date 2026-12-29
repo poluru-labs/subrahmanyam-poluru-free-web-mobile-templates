@@ -7,8 +7,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatasetsComponent {
-  protected readonly rows: Array<{ dataset: string; source: string; rows: string; steward: string }> = [
-    { dataset: 'orders_fact', source: 'Warehouse', rows: '4.2M', steward: 'Aarav Poluru' },
-    { dataset: 'web_events', source: 'Stream', rows: '890M', steward: 'Meera Poluru' },
+  protected readonly rows: { dataset: string; source: string; steward: string }[] = [
+    { dataset: 'orders_fact', source: 'Warehouse', steward: 'Aarav Poluru' },
+    { dataset: 'web_events', source: 'Stream', steward: 'Meera Poluru' },
+    { dataset: 'catalog_dim', source: 'File', steward: 'Ananya Poluru' },
   ];
 }
