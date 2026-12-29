@@ -1,20 +1,117 @@
-<section class="intro"><h2>Production pipeline</h2><p>Draft courses, module readiness, and scheduled launches.</p></section>
-<div class="period" role="group" aria-label="Time period">
-  <button type="button" class="period-btn active">7d</button>
-  <button type="button" class="period-btn">30d</button>
+<section class="intro">
+  <h2>Three sample courses on this board</h2>
+  <p>
+    The counts match the course list, the three modules, and the three schedule rows. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Course filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three courses
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'draft'"
+    (click)="setFilter('draft')"
+  >
+    Draft
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'review'"
+    (click)="setFilter('review')"
+  >
+    Review
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'ready'"
+    (click)="setFilter('ready')"
+  >
+    Ready
+  </button>
 </div>
+
 <div class="stats">
-  @for (s of stats; track s.label) {
+  @for (s of stats(); track s.label) {
     <article class="card stat">
       <p class="label">{{ s.label }}</p>
       <p class="value">{{ s.value }}</p>
-      <p class="trend" [class.up]="s.up">{{ s.trend }}</p>
+      <p class="trend">{{ s.note }}</p>
     </article>
   }
 </div>
+
 <article class="card chart-card">
-  <header><h3>Trend</h3></header>
-  <svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend chart">
-    <path fill="none" stroke="#2563EB" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28" />
-  </svg>
+  <header>
+    <h3>Sample course bars</h3>
+    <p>Bar widths follow the courses in the current filter. They are not live launch counts.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of stageBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample courses</h3>
+    <p>{{ visibleCourses().length }} rows on this filter</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Course</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Owner</th>
+        <th scope="col">On this board</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleCourses(); track row.course) {
+        <tr>
+          <td>{{ row.course }}</td>
+          <td>{{ row.stage }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.modules }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample modules</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Module</th>
+        <th scope="col">Course</th>
+        <th scope="col">Stage</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of modules; track row.module) {
+        <tr>
+          <td>{{ row.module }}</td>
+          <td>{{ row.course }}</td>
+          <td>{{ row.stage }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </article>
