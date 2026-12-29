@@ -1,4 +1,115 @@
-<section class="intro"><h2>Labeling floor</h2><p>Queue depth, agreement, and dispute resolution.</p></section>
-<div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div>
-<div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div>
-<article class="card chart-card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#72BAA9" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample datasets on this board</h2>
+  <p>
+    The counts match the dataset list, the three queue rows, and the three quality rows. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Dataset filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three datasets
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'active'"
+    (click)="setFilter('active')"
+  >
+    Active
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'paused'"
+    (click)="setFilter('paused')"
+  >
+    Paused
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'review'"
+    (click)="setFilter('review')"
+  >
+    Review
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample dataset bars</h3>
+    <p>Bar widths follow the datasets in the current filter. They are not live agreement scores.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample datasets</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Dataset</th>
+        <th scope="col">Lead</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleDatasets(); track row.dataset) {
+        <tr>
+          <td>{{ row.dataset }}</td>
+          <td>{{ row.lead }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample queue rows</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Batch</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Assignee</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of queue; track row.batch) {
+        <tr>
+          <td>{{ row.batch }}</td>
+          <td>{{ row.priority }}</td>
+          <td>{{ row.assignee }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
