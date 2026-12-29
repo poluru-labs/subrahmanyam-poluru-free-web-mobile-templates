@@ -1,4 +1,117 @@
-<section class="intro"><h2>Records desk</h2><p>Review queue, approvals, and signature backlog.</p></section>
-<div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div>
-<div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div>
-<article class="card chart-card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#0F766E" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample documents on this board</h2>
+  <p>
+    The counts match the document list, the three reviews, and the three templates. They are sample
+    rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Document filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three documents
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'review'"
+    (click)="setFilter('review')"
+  >
+    In review
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'approved'"
+    (click)="setFilter('approved')"
+  >
+    Approved
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'draft'"
+    (click)="setFilter('draft')"
+  >
+    Draft
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample document bars</h3>
+    <p>Bar widths follow the documents in the current filter. They are not live review times.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample documents</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Document</th>
+        <th scope="col">Version</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleDocuments(); track row.document) {
+        <tr>
+          <td>{{ row.document }}</td>
+          <td>{{ row.version }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample reviews</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Document</th>
+        <th scope="col">Reviewer</th>
+        <th scope="col">Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of reviews; track row.doc) {
+        <tr>
+          <td>{{ row.doc }}</td>
+          <td>{{ row.reviewer }}</td>
+          <td>{{ row.outcome }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
