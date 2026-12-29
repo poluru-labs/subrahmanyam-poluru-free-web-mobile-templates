@@ -1,3 +1,23 @@
-<section class="intro"><h2>Skus</h2><p>Sample data for demonstration only.</p></section>
-<article class="card"><table><thead><tr><th scope="col">SKU</th><th scope="col">Variance</th><th scope="col">FC</th><th scope="col">Risk</th></tr></thead>
-<tbody>@for (row of rows; track $index) {<tr><td>{{ row.sKU }}</td><td>{{ row.variance }}</td><td>{{ row.fC }}</td><td>{{ row.risk }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample SKUs</h2>
+  <p>Sample SKU rows on this board. These rows do not load live variance or stock counts.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">SKU</th>
+        <th scope="col">Risk on this board</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.sku) {
+        <tr>
+          <td>{{ row.sku }}</td>
+          <td>{{ row.risk }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
