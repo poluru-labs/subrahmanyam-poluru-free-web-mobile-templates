@@ -2,7 +2,7 @@
   "name": "ai-expense-categorization",
   "version": "1.0.0",
   "private": true,
-  "description": "Angular SSR starter with routing, strict TypeScript, Prettier, ESLint, and the Poluru Labs design system.",
+  "description": "Spendsort expense categorization dashboard (Angular SSR).",
   "license": "MIT",
   "author": "Subrahmanyam Poluru",
   "packageManager": "npm@11.6.2",
