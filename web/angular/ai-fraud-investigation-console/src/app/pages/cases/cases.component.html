@@ -1,1 +1,27 @@
-<section class="intro"><h2>Cases</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Case</th><th scope="col">Priority</th><th scope="col">Analyst</th><th scope="col">Status</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.case }}</td><td>{{ row.priority }}</td><td>{{ row.analyst }}</td><td>{{ row.status }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample cases</h2>
+  <p>Sample case rows on this board. Opening a row does not open a live case.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Case</th>
+        <th scope="col">Priority</th>
+        <th scope="col">Analyst</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.caseId) {
+        <tr>
+          <td>{{ row.caseId }}</td>
+          <td>{{ row.priority }}</td>
+          <td>{{ row.analyst }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

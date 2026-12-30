@@ -1,1 +1,25 @@
-<section class="intro"><h2>Dispositions</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Case</th><th scope="col">Outcome</th><th scope="col">Loss</th><th scope="col">Reviewer</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.case }}</td><td>{{ row.outcome }}</td><td>{{ row.loss }}</td><td>{{ row.reviewer }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample dispositions</h2>
+  <p>Each disposition names one sample case on this board. These rows are not live outcomes.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Case</th>
+        <th scope="col">Outcome</th>
+        <th scope="col">Reviewer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.caseId) {
+        <tr>
+          <td>{{ row.caseId }}</td>
+          <td>{{ row.outcome }}</td>
+          <td>{{ row.reviewer }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
