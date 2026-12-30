@@ -1,74 +1,51 @@
-# Angular starter
+# Pixelflow — Image generation gallery
 
-Copy this project when you start a new Angular template. It is a small, strict Angular 21 app with server-side rendering, lazy routes, and the shared design system already wired in.
+Fictional Angular board with three sample assets, three sample collections, and three sample usage rows. Brand color **#0891B2**.
 
-Created by [Subrahmanyam Poluru](https://polurus.com). Built with [`@poluru-labs/enterprise-design-system-angular`](https://www.npmjs.com/package/@poluru-labs/enterprise-design-system-angular).
+Created by [Subrahmanyam Poluru](https://polurus.com).
 
-## Stack
+## Preview
 
-- Angular 21, standalone components, `OnPush`
-- Server rendering with Express (`src/server.ts`)
-- Vitest through `ng test`
-- Prettier and ESLint (flat config)
-- SCSS, with design tokens imported in `src/styles.scss`
+```bash
+cd web/angular/ai-image-generation-gallery
+npm install
+npm start
+```
 
-Node `22` is recorded in `.nvmrc` and used in CI. Angular also accepts Node `^20.19`, `^24`, and `^25`.
+Open the URL the CLI prints (default [http://localhost:4200](http://localhost:4200)).
+
+## Screens
+
+| Path           | What it shows                                                    |
+| -------------- | ---------------------------------------------------------------- |
+| `/`            | Three sample assets, status filters, and counts that match lists |
+| `/gallery`     | The three sample asset rows                                      |
+| `/collections` | Three sample collection rows                                     |
+| `/usage`       | Three sample usage rows                                          |
+
+Keep a gallery note stays on this page. Nothing is published.
 
 ## Scripts
 
-```bash
-npm install          # install dependencies
-npm start            # dev server at http://localhost:4200/
-npm run build        # production SSR build in dist/
-npm test             # unit tests
-npm run lint         # ESLint
-npm run format       # write Prettier formatting
-npm run serve:ssr:ng-boilerplate
-```
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm start`     | Dev server           |
+| `npm run build` | Production SSR build |
+| `npm test`      | Unit tests           |
+| `npm run lint`  | ESLint               |
 
-After a production build, the last command serves `dist/ng-boilerplate`.
-
-## Layout
+## Files
 
 ```text
-src/
-  main.ts                 browser bootstrap
-  main.server.ts          server bootstrap
-  server.ts               Express host and /api/health
-  styles.scss             global styles and design-system tokens
-  environments/           public build-time config (no secrets)
-  app/
-    app.ts                shell: header, nav, router outlet
-    app.config.ts         router, HTTP, hydration
-    app.routes.ts         lazy routes — add pages here
-    pages/                one folder per screen
-public/                   static files copied as-is (favicon)
+src/app/app.ts                 shell, nav, local note
+src/app/pages/overview/        sample counts and asset filter
+src/app/pages/gallery/         three sample assets
+src/app/pages/collections/     three sample collections
+src/app/pages/usage/           three sample usage rows
 ```
 
-`ng serve` swaps `environment.ts` for `environment.development.ts`. Production builds keep `environment.ts`.
+## Author
 
-## Add a page
+**Subrahmanyam Poluru** — [https://polurus.com](https://polurus.com)
 
-1. Generate a component: `ng generate component pages/reports --type=component`
-2. Register a lazy route in `src/app/app.routes.ts`.
-3. Add a link in `src/app/app.html` if it belongs in the main nav.
-4. If the page cannot be prerendered, set its `renderMode` in `app.routes.server.ts`.
-
-## API routes
-
-Add Express handlers in `src/server.ts` **before** the Angular catch-all. `GET /api/health` is the working example. The browser calls that origin with `environment.apiBaseUrl`.
-
-## Checks
-
-```bash
-npm run format:check
-npm run lint
-npm test -- --watch=false
-npm run build
-```
-
-The same steps run in `.github/workflows/ci.yml`.
-
-## License
-
-[MIT](LICENSE)
+Assets, collections, and usage rows are fictional samples.
