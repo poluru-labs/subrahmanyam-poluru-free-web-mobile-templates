@@ -1,3 +1,27 @@
-<section class="intro"><h2>Expenses</h2><p>Sample data for demonstration only.</p></section>
-<article class="card"><table><thead><tr><th scope="col">Merchant</th><th scope="col">Amount</th><th scope="col">Category</th><th scope="col">Owner</th></tr></thead>
-<tbody>@for (row of rows; track $index) {<tr><td>{{ row.merchant }}</td><td>{{ row.amount }}</td><td>{{ row.category }}</td><td>{{ row.owner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample expenses</h2>
+  <p>Sample expense rows on this board. Opening a row does not import a feed.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Merchant</th>
+        <th scope="col">Amount</th>
+        <th scope="col">Category</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.merchant) {
+        <tr>
+          <td>{{ row.merchant }}</td>
+          <td>{{ row.amount }}</td>
+          <td>{{ row.category }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
