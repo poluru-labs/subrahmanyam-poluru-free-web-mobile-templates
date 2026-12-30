@@ -1,3 +1,25 @@
-<section class="intro"><h2>Categories</h2><p>Sample data for demonstration only.</p></section>
-<article class="card"><table><thead><tr><th scope="col">Rule</th><th scope="col">Match</th><th scope="col">Category</th><th scope="col">Updated</th></tr></thead>
-<tbody>@for (row of rows; track $index) {<tr><td>{{ row.rule }}</td><td>{{ row.match }}</td><td>{{ row.category }}</td><td>{{ row.updated }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample categories</h2>
+  <p>Sample category rows on this board. These rows do not apply a live rule.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Rule</th>
+        <th scope="col">Match</th>
+        <th scope="col">Category</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.rule) {
+        <tr>
+          <td>{{ row.rule }}</td>
+          <td>{{ row.match }}</td>
+          <td>{{ row.category }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
