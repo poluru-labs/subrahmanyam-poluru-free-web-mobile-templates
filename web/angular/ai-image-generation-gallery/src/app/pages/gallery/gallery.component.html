@@ -1,1 +1,27 @@
-<section class="intro"><h2>Gallery</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Asset</th><th scope="col">Format</th><th scope="col">Author</th><th scope="col">Status</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.asset }}</td><td>{{ row.format }}</td><td>{{ row.author }}</td><td>{{ row.status }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample assets</h2>
+  <p>Sample asset rows on this board. Opening a row does not publish an asset.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Asset</th>
+        <th scope="col">Format</th>
+        <th scope="col">Author</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.asset) {
+        <tr>
+          <td>{{ row.asset }}</td>
+          <td>{{ row.format }}</td>
+          <td>{{ row.author }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
