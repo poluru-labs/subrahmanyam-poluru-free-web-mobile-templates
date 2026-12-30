@@ -1,4 +1,117 @@
-<section class="intro"><h2>Spend control</h2><p>Transaction flow, rules, and policy exceptions.</p></section>
-<div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div>
-<div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div>
-<article class="card chart-card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#CA8A04" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample expenses on this board</h2>
+  <p>
+    The counts match the expense list, the three categories, and the three policy rows. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Expense filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three expenses
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'infrastructure'"
+    (click)="setFilter('infrastructure')"
+  >
+    Infrastructure
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'travel'"
+    (click)="setFilter('travel')"
+  >
+    Travel
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'supplies'"
+    (click)="setFilter('supplies')"
+  >
+    Supplies
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample expense bars</h3>
+    <p>Bar widths follow the expenses in the current filter. They are not live spend totals.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of categoryBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample expenses</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Merchant</th>
+        <th scope="col">Amount</th>
+        <th scope="col">Category</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleExpenses(); track row.merchant) {
+        <tr>
+          <td>{{ row.merchant }}</td>
+          <td>{{ row.amount }}</td>
+          <td>{{ row.category }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample categories</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Rule</th>
+        <th scope="col">Match</th>
+        <th scope="col">Category</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of categories; track row.rule) {
+        <tr>
+          <td>{{ row.rule }}</td>
+          <td>{{ row.match }}</td>
+          <td>{{ row.category }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
