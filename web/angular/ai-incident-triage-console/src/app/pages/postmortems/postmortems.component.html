@@ -1,1 +1,25 @@
-<section class="intro"><h2>Postmortems</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Incident</th><th scope="col">Due</th><th scope="col">Owner</th><th scope="col">State</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.incident }}</td><td>{{ row.due }}</td><td>{{ row.owner }}</td><td>{{ row.state }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample postmortems</h2>
+  <p>Each postmortem names one sample incident on this board. These rows are not published reports.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Incident</th>
+        <th scope="col">Owner</th>
+        <th scope="col">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.incident) {
+        <tr>
+          <td>{{ row.incident }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.state }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
