@@ -1,1 +1,25 @@
-<section class="intro"><h2>Inventory</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">SKU</th><th scope="col">On hand</th><th scope="col">DOH</th><th scope="col">Owner</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.sKU }}</td><td>{{ row.onHand }}</td><td>{{ row.dOH }}</td><td>{{ row.owner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample SKUs</h2>
+  <p>Sample SKU rows on this board. Opening a row does not change live stock.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">SKU</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.sku) {
+        <tr>
+          <td>{{ row.sku }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

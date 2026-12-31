@@ -1,9 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-@Component({ selector: 'app-warehouses', templateUrl: './warehouses.component.html', styleUrl: './warehouses.component.scss', changeDetection: ChangeDetectionStrategy.OnPush })
+@Component({
+  selector: 'app-warehouses',
+  templateUrl: './warehouses.component.html',
+  styleUrl: './warehouses.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
 export class WarehousesComponent {
-  protected readonly rows: Array<{ site: string; utilization: string; sKUs: string; lead: string }> = [
-    { site: 'West DC', utilization: '78%', sKUs: '1,402', lead: 'Nila Poluru' },
-    { site: 'East DC', utilization: '64%', sKUs: '1,102', lead: 'Aarav Poluru' },
+  protected readonly rows: { site: string; lead: string; status: string }[] = [
+    { site: 'West DC', lead: 'Nila Poluru', status: 'Listed' },
+    { site: 'East DC', lead: 'Aarav Poluru', status: 'Listed' },
+    { site: 'North DC', lead: 'Meera Poluru', status: 'Listed' },
   ];
 }

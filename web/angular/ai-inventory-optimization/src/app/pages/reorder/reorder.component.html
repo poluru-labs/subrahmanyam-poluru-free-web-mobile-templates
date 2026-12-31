@@ -1,1 +1,25 @@
-<section class="intro"><h2>Reorder</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">SKU</th><th scope="col">ROP</th><th scope="col">Suggest qty</th><th scope="col">Planner</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.sKU }}</td><td>{{ row.rOP }}</td><td>{{ row.suggestQty }}</td><td>{{ row.planner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample reorder rows</h2>
+  <p>Each reorder row names one sample SKU on this board. These rows do not place an order.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">SKU</th>
+        <th scope="col">Planner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.sku) {
+        <tr>
+          <td>{{ row.sku }}</td>
+          <td>{{ row.planner }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
