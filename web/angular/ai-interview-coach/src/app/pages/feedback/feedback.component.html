@@ -1,1 +1,27 @@
-<section class="intro"><h2>Feedback</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Session</th><th scope="col">Strength</th><th scope="col">Gap</th><th scope="col">Reviewer</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.session }}</td><td>{{ row.strength }}</td><td>{{ row.gap }}</td><td>{{ row.reviewer }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample feedback rows</h2>
+  <p>Each feedback row names one sample session on this board. These rows are not live reviews.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Session</th>
+        <th scope="col">Strength</th>
+        <th scope="col">Gap</th>
+        <th scope="col">Reviewer</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.session) {
+        <tr>
+          <td>{{ row.session }}</td>
+          <td>{{ row.strength }}</td>
+          <td>{{ row.gap }}</td>
+          <td>{{ row.reviewer }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
