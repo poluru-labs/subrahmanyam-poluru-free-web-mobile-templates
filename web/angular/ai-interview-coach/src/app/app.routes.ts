@@ -24,7 +24,8 @@ export const routes: Routes = [
   },
   {
     path: 'rubrics',
-    loadComponent: () => import('./pages/rubrics/rubrics.component').then((m) => m.RubricsComponent),
+    loadComponent: () =>
+      import('./pages/rubrics/rubrics.component').then((m) => m.RubricsComponent),
     title: 'Interviewlab — Three sample rubrics',
     data: { heading: 'Three sample rubrics' },
   },

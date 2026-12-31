@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path          | What it shows                                                       |
-| ------------- | ------------------------------------------------------------------- |
-| `/`           | Three sample projects, phase filters, and counts that match lists   |
-| `/projects`   | The three sample project rows                                       |
-| `/moodboards` | Three sample moodboard rows                                         |
-| `/vendors`    | Three sample vendor rows                                            |
+| Path          | What it shows                                                     |
+| ------------- | ----------------------------------------------------------------- |
+| `/`           | Three sample projects, phase filters, and counts that match lists |
+| `/projects`   | The three sample project rows                                     |
+| `/moodboards` | Three sample moodboard rows                                       |
+| `/vendors`    | Three sample vendor rows                                          |
 
 Keep a project note stays on this page. Nothing is created.
 

@@ -17,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'reorder',
-    loadComponent: () => import('./pages/reorder/reorder.component').then((m) => m.ReorderComponent),
+    loadComponent: () =>
+      import('./pages/reorder/reorder.component').then((m) => m.ReorderComponent),
     title: 'Stockline — Three sample reorder rows',
     data: { heading: 'Three sample reorder rows' },
   },

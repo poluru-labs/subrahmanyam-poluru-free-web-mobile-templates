@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path        | What it shows                                                     |
-| ----------- | ----------------------------------------------------------------- |
-| `/`         | Three sample sessions, role filters, and counts that match lists  |
-| `/sessions` | The three sample session rows                                     |
-| `/feedback` | Three sample feedback rows                                        |
-| `/rubrics`  | Three sample rubric rows                                          |
+| Path        | What it shows                                                    |
+| ----------- | ---------------------------------------------------------------- |
+| `/`         | Three sample sessions, role filters, and counts that match lists |
+| `/sessions` | The three sample session rows                                    |
+| `/feedback` | Three sample feedback rows                                       |
+| `/rubrics`  | Three sample rubric rows                                         |
 
 Keep a session note stays on this page. Nothing is booked.
 

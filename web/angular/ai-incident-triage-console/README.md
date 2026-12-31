@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path           | What it shows                                                         |
-| -------------- | --------------------------------------------------------------------- |
-| `/`            | Three sample incidents, status filters, and counts that match lists   |
-| `/incidents`   | The three sample incident rows                                        |
-| `/on-call`     | Three sample on-call rows                                             |
-| `/postmortems` | Three sample postmortem rows                                          |
+| Path           | What it shows                                                       |
+| -------------- | ------------------------------------------------------------------- |
+| `/`            | Three sample incidents, status filters, and counts that match lists |
+| `/incidents`   | The three sample incident rows                                      |
+| `/on-call`     | Three sample on-call rows                                           |
+| `/postmortems` | Three sample postmortem rows                                        |
 
 Keep an incident note stays on this page. Nothing is declared.
 

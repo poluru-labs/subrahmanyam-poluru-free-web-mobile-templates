@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path          | What it shows                                                     |
-| ------------- | ----------------------------------------------------------------- |
-| `/`           | Three sample SKUs, status filters, and counts that match lists    |
-| `/inventory`  | The three sample SKU rows                                         |
-| `/reorder`    | Three sample reorder rows                                         |
-| `/warehouses` | Three sample warehouse rows                                       |
+| Path          | What it shows                                                  |
+| ------------- | -------------------------------------------------------------- |
+| `/`           | Three sample SKUs, status filters, and counts that match lists |
+| `/inventory`  | The three sample SKU rows                                      |
+| `/reorder`    | Three sample reorder rows                                      |
+| `/warehouses` | Three sample warehouse rows                                    |
 
 Keep a stock note stays on this page. Nothing is optimized.
 
