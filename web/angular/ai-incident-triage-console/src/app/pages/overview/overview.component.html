@@ -1,1 +1,117 @@
-<section class="intro"><h2>Command view</h2><p>Severity mix, on-call load, and resolution times.</p></section><div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div><div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div><article class="card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#DC2626" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample incidents on this board</h2>
+  <p>
+    The counts match the incident list, the three on-call rows, and the three postmortems. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Incident filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three incidents
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'mitigating'"
+    (click)="setFilter('mitigating')"
+  >
+    Mitigating
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'monitoring'"
+    (click)="setFilter('monitoring')"
+  >
+    Monitoring
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'listed'"
+    (click)="setFilter('listed')"
+  >
+    Listed
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample incident bars</h3>
+    <p>Bar widths follow the incidents in the current filter. They are not live severity scores.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample incidents</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Incident</th>
+        <th scope="col">Severity</th>
+        <th scope="col">Commander</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleIncidents(); track row.incident) {
+        <tr>
+          <td>{{ row.incident }}</td>
+          <td>{{ row.severity }}</td>
+          <td>{{ row.commander }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample on-call rows</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Rotation</th>
+        <th scope="col">Primary</th>
+        <th scope="col">Backup</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of onCall; track row.rotation) {
+        <tr>
+          <td>{{ row.rotation }}</td>
+          <td>{{ row.primary }}</td>
+          <td>{{ row.backup }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
