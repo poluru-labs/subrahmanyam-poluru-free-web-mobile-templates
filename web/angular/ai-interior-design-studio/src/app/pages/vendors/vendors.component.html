@@ -1,1 +1,25 @@
-<section class="intro"><h2>Vendors</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Vendor</th><th scope="col">Quote</th><th scope="col">ETA</th><th scope="col">Status</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.vendor }}</td><td>{{ row.quote }}</td><td>{{ row.eTA }}</td><td>{{ row.status }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample vendor rows</h2>
+  <p>Each vendor row names one sample quote on this board. These rows are not live orders.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Vendor</th>
+        <th scope="col">Quote</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.vendor) {
+        <tr>
+          <td>{{ row.vendor }}</td>
+          <td>{{ row.quote }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
