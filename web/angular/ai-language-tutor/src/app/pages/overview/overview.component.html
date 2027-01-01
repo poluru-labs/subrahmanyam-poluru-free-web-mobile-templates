@@ -1,1 +1,115 @@
-<section class="intro"><h2>Learning pulse</h2><p>Active learners, lesson completion, and quiz performance.</p></section><div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div><div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div><article class="card"><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#16A34A" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample lessons on this board</h2>
+  <p>
+    The counts match the lesson list, the three learner rows, and the three progress rows. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Lesson filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three lessons
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'b1'"
+    (click)="setFilter('b1')"
+  >
+    B1
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'b2'"
+    (click)="setFilter('b2')"
+  >
+    B2
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'a2'"
+    (click)="setFilter('a2')"
+  >
+    A2
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample lesson bars</h3>
+    <p>Bar widths follow the lessons in the current filter. They are not live completion rates.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample lessons</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Lesson</th>
+        <th scope="col">Level</th>
+        <th scope="col">Tutor</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleLessons(); track row.lesson) {
+        <tr>
+          <td>{{ row.lesson }}</td>
+          <td>{{ row.level }}</td>
+          <td>{{ row.tutor }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample learner rows</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Learner</th>
+        <th scope="col">Level</th>
+        <th scope="col">Coach</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of learners; track row.learner) {
+        <tr>
+          <td>{{ row.learner }}</td>
+          <td>{{ row.level }}</td>
+          <td>{{ row.coach }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
