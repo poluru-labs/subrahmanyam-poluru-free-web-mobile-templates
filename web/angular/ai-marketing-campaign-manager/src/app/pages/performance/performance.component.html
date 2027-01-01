@@ -1,1 +1,25 @@
-<section class="intro"><h2>Performance</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Campaign</th><th scope="col">CTR</th><th scope="col">Conv</th><th scope="col">Period</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.campaign }}</td><td>{{ row.cTR }}</td><td>{{ row.conv }}</td><td>{{ row.period }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample performance rows</h2>
+  <p>Each performance row names one sample campaign on this board. These rows are not live rates.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Campaign</th>
+        <th scope="col">Status</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.campaign) {
+        <tr>
+          <td>{{ row.campaign }}</td>
+          <td>{{ row.status }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

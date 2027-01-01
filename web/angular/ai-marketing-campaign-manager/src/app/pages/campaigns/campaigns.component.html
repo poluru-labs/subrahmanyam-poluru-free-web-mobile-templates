@@ -1,1 +1,27 @@
-<section class="intro"><h2>Campaigns</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Campaign</th><th scope="col">Channel</th><th scope="col">Budget</th><th scope="col">Owner</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.campaign }}</td><td>{{ row.channel }}</td><td>{{ row.budget }}</td><td>{{ row.owner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample campaigns</h2>
+  <p>Sample campaign rows on this board. Opening a row does not launch a draft.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Campaign</th>
+        <th scope="col">Channel</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.campaign) {
+        <tr>
+          <td>{{ row.campaign }}</td>
+          <td>{{ row.channel }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
