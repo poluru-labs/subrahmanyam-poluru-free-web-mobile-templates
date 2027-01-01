@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path        | What it shows                                 |
-| ----------- | --------------------------------------------- |
-| `/`         | Three sample menus, day filters, and counts   |
-| `/menus`    | The three sample menu rows                    |
-| `/recipes`  | Three sample recipe rows                      |
-| `/shopping` | Three sample shopping rows                    |
+| Path        | What it shows                               |
+| ----------- | ------------------------------------------- |
+| `/`         | Three sample menus, day filters, and counts |
+| `/menus`    | The three sample menu rows                  |
+| `/recipes`  | Three sample recipe rows                    |
+| `/shopping` | Three sample shopping rows                  |
 
 Keep a menu note stays on this page. Nothing is planned.
 

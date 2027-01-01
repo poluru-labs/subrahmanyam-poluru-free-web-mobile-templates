@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path          | What it shows                                      |
-| ------------- | -------------------------------------------------- |
+| Path          | What it shows                                       |
+| ------------- | --------------------------------------------------- |
 | `/`           | Three sample articles, category filters, and counts |
-| `/articles`   | The three sample article rows                      |
-| `/categories` | Three sample category rows                         |
-| `/analytics`  | Three sample search terms                          |
+| `/articles`   | The three sample article rows                       |
+| `/categories` | Three sample category rows                          |
+| `/analytics`  | Three sample search terms                           |
 
 Keep an article note stays on this page. Nothing is published.
 

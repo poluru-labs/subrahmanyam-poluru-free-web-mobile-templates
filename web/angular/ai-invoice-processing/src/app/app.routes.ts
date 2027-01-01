@@ -17,7 +17,8 @@ export const routes: Routes = [
   },
   {
     path: 'vendors',
-    loadComponent: () => import('./pages/vendors/vendors.component').then((m) => m.VendorsComponent),
+    loadComponent: () =>
+      import('./pages/vendors/vendors.component').then((m) => m.VendorsComponent),
     title: 'Invoiceline — Three sample vendor rows',
     data: { heading: 'Three sample vendor rows' },
   },

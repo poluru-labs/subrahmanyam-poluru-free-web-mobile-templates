@@ -16,12 +16,12 @@ Open the URL the CLI prints (default [http://localhost:4200](http://localhost:42
 
 ## Screens
 
-| Path          | What it shows                                                       |
-| ------------- | ------------------------------------------------------------------- |
-| `/`           | Three sample invoices, match filters, and counts that match lists   |
-| `/invoices`   | The three sample invoice rows                                       |
-| `/vendors`    | Three sample vendor rows                                            |
-| `/exceptions` | Three sample exception rows                                         |
+| Path          | What it shows                                                     |
+| ------------- | ----------------------------------------------------------------- |
+| `/`           | Three sample invoices, match filters, and counts that match lists |
+| `/invoices`   | The three sample invoice rows                                     |
+| `/vendors`    | Three sample vendor rows                                          |
+| `/exceptions` | Three sample exception rows                                       |
 
 Keep an invoice note stays on this page. Nothing is uploaded.
 
