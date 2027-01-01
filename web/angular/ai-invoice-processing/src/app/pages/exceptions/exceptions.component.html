@@ -1,1 +1,27 @@
-<section class="intro"><h2>Exceptions</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Reason</th><th scope="col">Invoice</th><th scope="col">Assignee</th><th scope="col">Status</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.reason }}</td><td>{{ row.invoice }}</td><td>{{ row.assignee }}</td><td>{{ row.status }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample exceptions</h2>
+  <p>Each exception names one sample invoice on this board. These rows are not live holds.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Reason</th>
+        <th scope="col">Invoice</th>
+        <th scope="col">Assignee</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.invoice) {
+        <tr>
+          <td>{{ row.reason }}</td>
+          <td>{{ row.invoice }}</td>
+          <td>{{ row.assignee }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
