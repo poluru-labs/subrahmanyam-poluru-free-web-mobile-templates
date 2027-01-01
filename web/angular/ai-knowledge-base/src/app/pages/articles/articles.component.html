@@ -1,1 +1,25 @@
-<section class="intro"><h2>Articles</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Views</th><th scope="col">Owner</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.title }}</td><td>{{ row.category }}</td><td>{{ row.views }}</td><td>{{ row.owner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample articles</h2>
+  <p>Sample article rows on this board. Opening a row does not publish an article.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Category</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.title) {
+        <tr>
+          <td>{{ row.title }}</td>
+          <td>{{ row.category }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

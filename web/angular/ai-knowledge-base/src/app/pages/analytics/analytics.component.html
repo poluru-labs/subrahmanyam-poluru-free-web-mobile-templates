@@ -1,1 +1,25 @@
-<section class="intro"><h2>Analytics</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Search term</th><th scope="col">Hits</th><th scope="col">Trend</th><th scope="col">Period</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.searchTerm }}</td><td>{{ row.hits }}</td><td>{{ row.trend }}</td><td>{{ row.period }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample search terms</h2>
+  <p>Each search term names one sample row on this board. These rows are not live hit counts.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Search term</th>
+        <th scope="col">Status</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.searchTerm) {
+        <tr>
+          <td>{{ row.searchTerm }}</td>
+          <td>{{ row.status }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

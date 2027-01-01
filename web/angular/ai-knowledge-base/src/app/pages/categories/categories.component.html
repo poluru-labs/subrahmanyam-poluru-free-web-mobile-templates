@@ -1,1 +1,23 @@
-<section class="intro"><h2>Categories</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Category</th><th scope="col">Articles</th><th scope="col">Coverage</th><th scope="col">Lead</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.category }}</td><td>{{ row.articles }}</td><td>{{ row.coverage }}</td><td>{{ row.lead }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample category rows</h2>
+  <p>Sample category rows on this board. These rows do not count live article totals.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Category</th>
+        <th scope="col">Lead</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.category) {
+        <tr>
+          <td>{{ row.category }}</td>
+          <td>{{ row.lead }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
