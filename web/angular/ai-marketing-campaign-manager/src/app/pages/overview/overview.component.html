@@ -1,1 +1,115 @@
-<section class="intro"><h2>Campaign desk</h2><p>Live programs, spend, conversion, and tests.</p></section><div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div><div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div><article class="card"><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#F97316" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample campaigns on this board</h2>
+  <p>
+    The counts match the campaign list, the three audience rows, and the three performance rows. They
+    are sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Campaign filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three campaigns
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'scheduled'"
+    (click)="setFilter('scheduled')"
+  >
+    Scheduled
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'draft'"
+    (click)="setFilter('draft')"
+  >
+    Draft
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'listed'"
+    (click)="setFilter('listed')"
+  >
+    Listed
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample campaign bars</h3>
+    <p>Bar widths follow the campaigns in the current filter. They are not live click rates.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample campaigns</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Campaign</th>
+        <th scope="col">Channel</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleCampaigns(); track row.campaign) {
+        <tr>
+          <td>{{ row.campaign }}</td>
+          <td>{{ row.channel }}</td>
+          <td>{{ row.owner }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample audience rows</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Segment</th>
+        <th scope="col">Lead</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of audiences; track row.segment) {
+        <tr>
+          <td>{{ row.segment }}</td>
+          <td>{{ row.lead }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
