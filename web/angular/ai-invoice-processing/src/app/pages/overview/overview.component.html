@@ -1,1 +1,117 @@
-<section class="intro"><h2>AP intake</h2><p>Matching rate, exceptions, and payment calendar.</p></section><div class="period" role="group" aria-label="Time period"><button type="button" class="period-btn active">7d</button><button type="button" class="period-btn">30d</button></div><div class="stats">@for (s of stats; track s.label) {<article class="card stat"><p class="label">{{ s.label }}</p><p class="value">{{ s.value }}</p><p class="trend" [class.up]="s.up">{{ s.trend }}</p></article>}</div><article class="card"><header><h3>Trend</h3></header><svg class="chart" viewBox="0 0 400 100" role="img" aria-label="Trend"><path fill="none" stroke="#1F2937" stroke-width="3" d="M0 72 80 65 160 58 240 42 320 35 400 28"/></svg></article>
+<section class="intro">
+  <h2>Three sample invoices on this board</h2>
+  <p>
+    The counts match the invoice list, the three vendor rows, and the three exceptions. They are
+    sample rows on this page.
+  </p>
+</section>
+
+<div class="period" role="group" aria-label="Invoice filter">
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'all'"
+    (click)="setFilter('all')"
+  >
+    All three invoices
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'auto'"
+    (click)="setFilter('auto')"
+  >
+    Auto
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'manual'"
+    (click)="setFilter('manual')"
+  >
+    Manual
+  </button>
+  <button
+    type="button"
+    class="period-btn"
+    [class.active]="filter() === 'listed'"
+    (click)="setFilter('listed')"
+  >
+    Listed
+  </button>
+</div>
+
+<div class="stats">
+  @for (s of stats(); track s.label) {
+    <article class="card stat">
+      <p class="label">{{ s.label }}</p>
+      <p class="value">{{ s.value }}</p>
+      <p class="trend">{{ s.note }}</p>
+    </article>
+  }
+</div>
+
+<article class="card chart-card">
+  <header>
+    <h3>Sample invoice bars</h3>
+    <p>Bar widths follow the invoices in the current filter. They are not live match rates.</p>
+  </header>
+  <ul class="breakdown">
+    @for (item of statusBars(); track item.name) {
+      <li>
+        <span>{{ item.name }}</span>
+        <strong>{{ item.count }}</strong>
+        <div class="bar"><i [style.width.%]="item.pct"></i></div>
+      </li>
+    }
+  </ul>
+</article>
+
+<article class="card">
+  <header>
+    <h3>Sample invoices</h3>
+    <p>{{ filterCountLabel() }}</p>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Invoice</th>
+        <th scope="col">Vendor</th>
+        <th scope="col">Amount</th>
+        <th scope="col">Match</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleInvoices(); track row.invoice) {
+        <tr>
+          <td>{{ row.invoice }}</td>
+          <td>{{ row.vendor }}</td>
+          <td>{{ row.amount }}</td>
+          <td>{{ row.match }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
+
+<article class="card">
+  <header><h3>Sample vendor rows</h3></header>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Vendor</th>
+        <th scope="col">Terms</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of vendors; track row.vendor) {
+        <tr>
+          <td>{{ row.vendor }}</td>
+          <td>{{ row.terms }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
