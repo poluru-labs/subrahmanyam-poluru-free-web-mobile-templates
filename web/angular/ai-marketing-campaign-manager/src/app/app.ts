@@ -1,23 +1,63 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs/operators';
+
 import { environment } from '../environments/environment';
-@Component({ selector: 'app-root', imports: [RouterOutlet, RouterLink, RouterLinkActive], templateUrl: './app.html', styleUrl: './app.scss', changeDetection: ChangeDetectionStrategy.OnPush })
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
 export class App {
   private readonly router = inject(Router);
+
   protected readonly brand = environment.brand;
   protected readonly tagline = environment.tagline;
   protected readonly eyebrow = environment.eyebrow;
   protected readonly leadName = environment.leadName;
   protected readonly leadRole = environment.leadRole;
+  protected readonly boardNote = signal(
+    'Three sample campaigns, three audience rows, and three performance rows. Counts match the lists on this board.',
+  );
+
   protected readonly nav = [
     { path: '/', label: 'Overview', exact: true },
     { path: '/campaigns', label: 'Campaigns', exact: false },
     { path: '/audiences', label: 'Audiences', exact: false },
     { path: '/performance', label: 'Performance', exact: false },
   ];
-  protected readonly heading = toSignal(this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd), map(() => this.resolveHeading()), startWith(this.resolveHeading())), { initialValue: 'Overview' });
-  protected initials(n: string): string { return n.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase(); }
-  private resolveHeading(): string { let r = this.router.routerState.root; while (r.firstChild) r = r.firstChild; return (r.snapshot.data['heading'] as string) ?? 'Overview'; }
+
+  protected readonly heading = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map(() => this.resolveHeading()),
+      startWith(this.resolveHeading()),
+    ),
+    { initialValue: 'Three sample campaigns' },
+  );
+
+  protected initials(name: string): string {
+    return name
+      .split(' ')
+      .map((p) => p[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+  }
+
+  protected keepCampaignNote(): void {
+    this.boardNote.set('Campaign note kept on this page. Nothing was launched.');
+  }
+
+  private resolveHeading(): string {
+    let route = this.router.routerState.root;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return (route.snapshot.data['heading'] as string) ?? 'Three sample campaigns';
+  }
 }
