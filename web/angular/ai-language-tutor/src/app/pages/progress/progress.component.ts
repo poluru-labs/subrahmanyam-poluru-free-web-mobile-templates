@@ -1,6 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-@Component({ selector: 'app-progress', templateUrl: './progress.component.html', styleUrl: './progress.component.scss', changeDetection: ChangeDetectionStrategy.OnPush })
-export class ProgressComponent { protected readonly rows = [
-    { cohort: 'Evening B1', completion: '74%', quizAvg: '81%', week: 'W44' },
-    { cohort: 'Morning A2', completion: '68%', quizAvg: '79%', week: 'W44' },
-  ]; }
+
+@Component({
+  selector: 'app-progress',
+  templateUrl: './progress.component.html',
+  styleUrl: './progress.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProgressComponent {
+  protected readonly rows: { cohort: string; status: string; owner: string }[] = [
+    { cohort: 'Evening B1', status: 'Listed', owner: 'Mira Poluru' },
+    { cohort: 'Morning A2', status: 'Listed', owner: 'Meera Poluru' },
+    { cohort: 'Weekend B2', status: 'Listed', owner: 'Rohan Poluru' },
+  ];
+}
