@@ -1,1 +1,25 @@
-<section class="intro"><h2>Recipes</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Recipe</th><th scope="col">Tags</th><th scope="col">Prep</th><th scope="col">Author</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.recipe }}</td><td>{{ row.tags }}</td><td>{{ row.prep }}</td><td>{{ row.author }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample recipe rows</h2>
+  <p>Sample recipe rows on this board. These rows do not count live prep times.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Recipe</th>
+        <th scope="col">Tags</th>
+        <th scope="col">Author</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.recipe) {
+        <tr>
+          <td>{{ row.recipe }}</td>
+          <td>{{ row.tags }}</td>
+          <td>{{ row.author }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>

@@ -1,1 +1,23 @@
-<section class="intro"><h2>Menus</h2><p>Sample data for demonstration only.</p></section><article class="card"><table><thead><tr><th scope="col">Day</th><th scope="col">Meals</th><th scope="col">Calories</th><th scope="col">Owner</th></tr></thead><tbody>@for (row of rows; track $index) {<tr><td>{{ row.day }}</td><td>{{ row.meals }}</td><td>{{ row.calories }}</td><td>{{ row.owner }}</td></tr>}</tbody></table></article>
+<section class="intro">
+  <h2>Three sample menus</h2>
+  <p>Sample menu rows on this board. Opening a row does not plan a week.</p>
+</section>
+
+<article class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Day</th>
+        <th scope="col">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track row.day) {
+        <tr>
+          <td>{{ row.day }}</td>
+          <td>{{ row.owner }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</article>
